@@ -54,7 +54,7 @@ jobs:
             sleep 3
           done
           test "$ok" -eq 1 || { echo "PREVIEW_STALE_OR_NOT_DEPLOYED"; exit 1; }
-          curl -fsS --max-time 20 "$base/owner-preview.html" >/tmp/gw-preview.html
+          curl -fsSL --max-time 20 "$base/owner-preview.html" >/tmp/gw-preview.html
           grep -qi "Get Wired AutoWorx" /tmp/gw-preview.html
           for item in audio-catalogue-primary-preview.json audio-catalogue-secondary-preview.json auto-electrical-owner-preview.json product-image-treatment-sample.json; do
             curl -fsS --max-time 20 "$base/assets/$item?sha=$CF_PAGES_COMMIT_SHA" -o "/tmp/$item"
