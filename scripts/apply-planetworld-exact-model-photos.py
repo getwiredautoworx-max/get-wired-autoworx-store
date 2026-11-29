@@ -10,6 +10,14 @@ from PIL import Image, UnidentifiedImageError
 
 EVIDENCE = Path("/tmp/planetworld-batch-image-evidence.json")
 PHOTOS = {
+    "GWA-ONE-ON4989-X": (
+        "https://assets.planetworld.co.za/onex/products/ON4989-X/assets/primary.webp?width=1200&format=webp",
+        "https://nxtleveltech.co.za/product/onex-new-966inch-rear-view-monitor-with-dvr",
+    ),
+    "GWA-ONE-3E5040F": (
+        "https://assets.planetworld.co.za/onex/products/3E5040F/assets/primary.webp?width=1200&format=webp",
+        "https://assets.planetworld.co.za/onex/products/3E5040F/assets/primary.webp?width=1200&format=webp",
+    ),
     "GWA-ONE-TOYOTA5-H": (
         "https://assets.planetworld.co.za/one/products/TOYOTA5-H/assets/primary.webp?width=1200&format=webp",
         "https://assets.planetworld.co.za/one/products/TOYOTA5-H/assets/primary.webp?width=1200&format=webp",
@@ -65,6 +73,8 @@ PHOTOS = {
 }
 
 INSPECTED_DIGESTS = {
+    "GWA-ONE-ON4989-X": "cd225fe06c24aeaa47cb6e11ead221e84ac18ab3c8292f4f5dffd1d5004babfc",
+    "GWA-ONE-3E5040F": "66dc9cce271af5d4ade9e12e27b1376ed3e19d484f83ae9de9d0afbbb5184b9b",
     "GWA-ONE-TOYOTA1-HC": "ba64b9805a8c4d0e775267839db2a8589118ee3a91af1d9476d6ac78fb41c5d7",
     "GWA-ONE-TOYOTA5-H": "86910fd1a906123537636f8580ec7d48a1395e745356bd1f88f39d03b2468727",
 }
