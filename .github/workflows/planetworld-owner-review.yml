@@ -66,6 +66,31 @@ jobs:
           print("PLANETWORLD_IMAGE_GATE", stage["image_gate_pending"], stage["shared_photo_groups"], stage["deployable"])
           PY
           test -z "$(find pages-public -type f -iname '*.xlsx' -print -quit)"
+      - name: Exclude unconfirmed listings from the owner review storefront
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("pages-public/assets/audio-catalogue-primary-preview.json")
+          payload = json.loads(path.read_text())
+          qa = json.loads(Path("/tmp/planetworld-workbook-repair-report.json").read_text())
+          excluded = {entry["gwa"] for entry in qa["exceptions"]}
+          excluded.update(sku for group in qa["shared_groups"] for sku in group)
+          records = payload["records"]
+          skus = [record["getWiredSku"] for record in records]
+          assert all(skus) and len(set(skus)) == len(skus) == 693
+          assert excluded <= set(skus)
+          retained = [record for record in records if record["getWiredSku"] not in excluded]
+          assert len(retained) + len(excluded) == len(records)
+          assert retained and all(
+              row["brand"] == "Kicker" or row.get("imageGatePassed") is True
+              for row in retained
+          )
+          payload["records"] = retained
+          path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+          print(f"PLANETWORLD_CONFIRMED_REVIEW retained={len(retained)} withheld={len(excluded)}")
+          PY
       - name: Validate the catalogue in a local browser
         env:
           URL: http://127.0.0.1:8765
