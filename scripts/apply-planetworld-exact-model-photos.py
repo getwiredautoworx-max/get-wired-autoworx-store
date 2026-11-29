@@ -1,5 +1,4 @@
 """Apply exact-model photos reviewed against manufacturer or model-specific retail pages."""
-from collections import Counter
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -102,6 +101,13 @@ def main():
         if sku in INSPECTED_DIGESTS and digest != INSPECTED_DIGESTS[sku]:
             print("EXACT_MODEL_PHOTO_CHANGED", sku, flush=True)
             continue
+        shared_with = [
+            other["gwa"] for other in rows
+            if other["gwa"] != sku and other.get("digest") == digest
+        ]
+        if shared_with:
+            print("EXACT_MODEL_PHOTO_SHARED", sku, json.dumps(shared_with), flush=True)
+            continue
         repaired.append(sku)
         row.update(
             status="REPLACEMENT_APPROVED",
@@ -110,9 +116,6 @@ def main():
             source=source,
             approvalBasis="Exact-model product photo inspected against the linked source",
         )
-    digests = Counter(row["digest"] for row in rows if row.get("digest"))
-    for sku in repaired:
-        assert digests[by_sku[sku]["digest"]] == 1, sku
     EVIDENCE.write_text(json.dumps(rows, indent=2))
     print("EXACT_MODEL_PHOTO_REPAIRS", json.dumps(repaired), flush=True)
 
