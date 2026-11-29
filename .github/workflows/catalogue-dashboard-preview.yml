@@ -1,0 +1,44 @@
+name: Deploy catalogue dashboard preview
+on:
+  push:
+    branches: [review/supplier-catalogue-dashboard]
+    paths: [.github/workflows/catalogue-dashboard-preview.yml]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    env:
+      PROJECT: get-wired-autoworx-store
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm Cloudflare production protections
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          curl -fsS -H "Authorization: Bearer $TOKEN" "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/pages/projects/$PROJECT" | python -c 'import json,sys; d=json.load(sys.stdin); assert d["success"]; p=d["result"]; assert p["production_branch"]=="main"; assert p["source"]["config"]["production_deployments_enabled"] is False'
+      - name: Package dashboard route
+        run: |
+          mkdir -p dashboard-preview
+          cp catalogue-review.html dashboard-preview/index.html
+          touch dashboard-preview/.assetsignore
+      - name: Deploy to an isolated preview alias
+        id: pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dashboard-preview --project-name=get-wired-autoworx-store --branch=catalogue-dashboard-owner-review
+      - name: Verify hosted dashboard and deployment environment
+        env:
+          URL: ${{ steps.pages.outputs.deployment-url }}
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          curl -fsS -H "Authorization: Bearer $TOKEN" "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/pages/projects/$PROJECT/deployments" | python -c 'import json,os,sys; d=json.load(sys.stdin); assert d["success"]; assert any(x["environment"]=="preview" and x["url"].rstrip("/")==os.environ["URL"].rstrip("/") for x in d["result"])'
+          curl --retry 6 --retry-all-errors -fsSL "$URL" -o /tmp/dashboard.html
+          cmp catalogue-review.html /tmp/dashboard.html
+          echo "$URL"
