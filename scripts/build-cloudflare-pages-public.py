@@ -37,7 +37,7 @@ PREVIEW_ASSET_FILES = [
     "audio-catalogue-primary-preview.json", "auto-electrical-owner-preview.json",
     "product-image-treatment-sample.json",
     "audio-catalogue-secondary-preview.json",
-    "brand-logos/jbl.svg", "brand-logos/denon.svg", "brand-logos/hertz.svg", "brand-logos/sony.svg",
+    "brand-logos/jbl.svg", "brand-logos/denon.svg", "brand-logos/hertz.svg", "brand-logos/sony.svg", "brand-logos/amplified.png",
     "audio-types/speakers.svg", "audio-types/subwoofers.svg", "audio-types/amplifiers.svg",
     "audio-types/head-units.svg", "audio-types/cameras-monitors.svg", "audio-types/signal-processing.svg",
     "audio-types/harnesses-trims.svg", "audio-types/aerials.svg",

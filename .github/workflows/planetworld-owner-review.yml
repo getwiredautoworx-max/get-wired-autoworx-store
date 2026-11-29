@@ -40,7 +40,6 @@ jobs:
           run-id: 45598423453
           github-token: ${{ github.token }}
       - run: python scripts/enrich-planetworld-specifications.py
-      - run: python scripts/localize-amplified-logo.py
       - name: Verify approved workbook repairs preserve all other cells and original archive
         run: python scripts/verify-planetworld-workbook-repairs.py
       - name: Check review scope
