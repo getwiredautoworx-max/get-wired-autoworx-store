@@ -1,3 +1,10 @@
+## Planetworld closure checkpoint — 29 November 2026 UTC
+
+- Verified successful validation job 141271948935 in run 46239202165. Technical data passed for 693 products. Image acceptance still has 11 individual exceptions and 10 shared-image groups.
+- Rechecked public sources for exact-model photos. Audison APG 5 and APG 6.5 listings confirm different dimensions, but the APG 5 retailer gallery also uses an APG 6.5 image. OneX confirms the OX-4991DVR bracket-mount SKU without new evidence establishing the bracket in the listing photo. No replacement was approved in this pass.
+- Removed Cloudflare publishing steps from `planetworld-load-preview.yml` on the catalogue dashboard review branch. The earlier public Planetworld snapshot remains unsuitable for customer review because post-build staging added internal supplier fields. Require final-package verification or a verified access-controlled review before publishing the loaded catalogue. This branch edit does not verify or change the state of any earlier deployment.
+- Electrocity Converters remains on hold pending Planetworld closure and owner reupload.
+
 ## Owner priority — Planetworld Car Audio first (29 November 2026 UTC)
 
 - Electrocity Converters is on hold. Exclude the batch from catalogue intake, storefront data, and preview deployments. Resume only after Planetworld Car Audio is closed and the owner reuploads the catalogue.
