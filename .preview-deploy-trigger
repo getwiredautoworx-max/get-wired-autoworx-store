@@ -1,9 +1,3 @@
-OWNER-AUTHORISED NON-PRODUCTION EMPTY STOREFRONT PREVIEW — 2026-11-24
-Canonical main source: c8ca5482bec9f69089cc0ba4411ffa607b7dad55
-Build checkout ref main with GW_INCLUDE_PREVIEW_ROUTES=1.
-Deploy only the isolated Cloudflare Pages branch approved-storefront-preview.
-Verify qa-build-result.json commit equals checked-out main and all four public catalogue assets contain zero records.
-Checkout/order writes must remain blocked in owner preview. Never deploy production, restore stock, or modify Supabase.
-This is a deployment trigger for the existing staging branch only, not a second storefront code branch.
-
-Owner-requested preview refresh: 2026-11-29 SAST, audited main 328e8883e5076e761135683e116fac7747f4161a.
+Owner-authorised non-production empty storefront preview — 29 November 2026 SAST
+Canonical main: c70980ec2ba3d854250878c3ae343b228d50c8e8
+Publish only approved-storefront-preview. Verify the build marker and four empty public catalogue assets. Follow Cloudflare's canonical owner preview redirect for the hosted check.
