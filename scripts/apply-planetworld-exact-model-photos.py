@@ -11,6 +11,14 @@ from PIL import Image, UnidentifiedImageError
 
 EVIDENCE = Path("/tmp/planetworld-batch-image-evidence.json")
 PHOTOS = {
+    "GWA-ONE-TOYOTA5-H": (
+        "https://assets.planetworld.co.za/one/products/TOYOTA5-H/assets/primary.webp?width=1200&format=webp",
+        "https://assets.planetworld.co.za/one/products/TOYOTA5-H/assets/primary.webp?width=1200&format=webp",
+    ),
+    "GWA-ONE-TOYOTA1-HC": (
+        "https://assets.planetworld.co.za/one/products/TOYOTA1-HC/assets/primary.webp?width=1200&format=webp",
+        "https://nxtleveltech.co.za/product/standard-toyota-with-can-bus",
+    ),
     "GWA-ONE-OX-4990DVR": (
         "https://onenav.co.za/wp-content/uploads/2025/09/OX-4990DVR-%E2%80%93-OneX-Smart-Mirror-with-4K-DVR-Wi-Fi-600x600.png",
         "https://onenav.co.za/product/onex-universal-mount-smart-mirror-dvr-wifi-4k-camera/",
@@ -57,6 +65,11 @@ PHOTOS = {
     ),
 }
 
+INSPECTED_DIGESTS = {
+    "GWA-ONE-TOYOTA1-HC": "ba64b9805a8c4d0e775267839db2a8589118ee3a91af1d9476d6ac78fb41c5d7",
+    "GWA-ONE-TOYOTA5-H": "86910fd1a906123537636f8580ec7d48a1395e745356bd1f88f39d03b2468727",
+}
+
 
 def main():
     rows = json.loads(EVIDENCE.read_text())
@@ -85,11 +98,15 @@ def main():
         except (URLError, OSError, ValueError) as error:
             print("EXACT_MODEL_PHOTO_PENDING", sku, str(error), flush=True)
             continue
+        digest = sha256(content).hexdigest()
+        if sku in INSPECTED_DIGESTS and digest != INSPECTED_DIGESTS[sku]:
+            print("EXACT_MODEL_PHOTO_CHANGED", sku, flush=True)
+            continue
         repaired.append(sku)
         row.update(
             status="REPLACEMENT_APPROVED",
             resolved=url,
-            digest=sha256(content).hexdigest(),
+            digest=digest,
             source=source,
             approvalBasis="Exact-model product photo inspected against the linked source",
         )

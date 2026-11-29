@@ -34,6 +34,12 @@ def main():
     review_mode=os.getenv("GW_BATCH_OWNER_REVIEW")=="1"
     if evidence_path.exists():
         evidence={x["gwa"]:x for x in json.loads(evidence_path.read_text())}
+    accepted_digests = collections.Counter(
+        item.get("digest") for item in evidence.values()
+        if item.get("status") in ("ORIGINAL_AVAILABLE", "REPLACEMENT_APPROVED")
+        and re.fullmatch(r"[0-9a-f]{64}", item.get("digest") or "")
+    )
+    shared_photo_groups = sum(count > 1 for count in accepted_digests.values())
     with zipfile.ZipFile(ARCHIVE) as z:
         assert len(z.namelist())==11
         for name in z.namelist():
@@ -65,7 +71,8 @@ def main():
                     component="Wiring Kits"
                 item=evidence.get(gwa,{})
                 # Only original available or explicitly reviewed replacements can pass release.
-                verified=item.get("status") in ("ORIGINAL_AVAILABLE","REPLACEMENT_APPROVED")
+                verified=(item.get("status") in ("ORIGINAL_AVAILABLE","REPLACEMENT_APPROVED")
+                          and accepted_digests[item.get("digest")] > 0)
                 candidate=item.get("status")=="REPLACEMENT_CANDIDATE"
                 if review_mode:
                     assert item and item["sku"]==sku and item["brand"]==vendor and item["title"]==title, (gwa,"evidence mismatch")
@@ -100,7 +107,8 @@ def main():
     for p in ROOT.glob("kicker-*.xlsx"): p.unlink()
     assert not list(ROOT.rglob("*.xlsx"))
     pending=sum(not p["imageGatePassed"] for p in rows)
-    report={"kicker":172,"new":521,"total":693,"brands":dict(collections.Counter(x["brand"] for x in rows)),"image_gate_pending":pending,"deployable":pending==0}
+    report={"kicker":172,"new":521,"total":693,"brands":dict(collections.Counter(x["brand"] for x in rows)),"image_gate_pending":pending,"shared_photo_groups":shared_photo_groups,
+            "deployable":pending==0 and shared_photo_groups==0}
     Path("/tmp/planetworld-stage-result.json").write_text(json.dumps(report))
     print("PLANETWORLD_STAGE_RESULT",json.dumps(report),flush=True)
     assert json.loads(target.read_text())["records"][:172]==kicker

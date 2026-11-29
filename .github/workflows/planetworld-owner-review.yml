@@ -6,6 +6,8 @@ on:
       - '.github/workflows/planetworld-owner-review.yml'
       - 'scripts/enrich-planetworld-specifications.py'
       - 'scripts/apply-planetworld-exact-model-photos.py'
+      - 'scripts/stage-planetworld-batch.py'
+      - 'scripts/verify-planetworld-workbook-repairs.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,7 +46,25 @@ jobs:
         run: python scripts/verify-planetworld-workbook-repairs.py
       - name: Check review scope
         run: |
-          python -c 'import json; d=json.load(open("pages-public/assets/audio-catalogue-primary-preview.json"))["records"]; assert len(d)==693 and sum(p["brand"]=="Kicker" for p in d)==172; assert sum(p.get("specificationStatus")=="manufacturer_verified" for p in d)>=190; assert sum(p.get("imageReviewState")=="photo_pending" for p in d) in range(10,14); assert sum(p.get("imageReviewState")=="candidate_pending_review" for p in d)==3; assert next(p for p in d if p.get("getWiredSku")=="GWA-ONE-OX-CPAA3")["imageGatePassed"]; assert next(p for p in d if p.get("getWiredSku")=="GWA-ONE-OX-4990DVR")["imageGatePassed"]'
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def read(path):
+              return json.loads(Path(path).read_text())
+          records = read("pages-public/assets/audio-catalogue-primary-preview.json")["records"]
+          stage = read("/tmp/planetworld-stage-result.json")
+          workbook = read("/tmp/planetworld-workbook-repair-report.json")
+          assert len(records) == stage["total"] == 693
+          assert sum(row["brand"] == "Kicker" for row in records) == 172
+          accepted = {"manufacturer_verified", "source_corroborated", "supplier_description_accepted"}
+          assert all(row.get("specificationStatus") in accepted for row in records)
+          assert stage["image_gate_pending"] == workbook["image_exceptions"]
+          assert stage["shared_photo_groups"] == workbook["shared_photo_groups"]
+          assert stage["deployable"] == workbook["final_image_acceptance"]
+          for sku in ("GWA-ONE-OX-CPAA3", "GWA-ONE-OX-4990DVR"):
+              assert next(row for row in records if row.get("getWiredSku") == sku)["imageGatePassed"]
+          print("PLANETWORLD_IMAGE_GATE", stage["image_gate_pending"], stage["shared_photo_groups"], stage["deployable"])
+          PY
           test -z "$(find pages-public -type f -iname '*.xlsx' -print -quit)"
       - name: Validate the catalogue in a local browser
         env:
