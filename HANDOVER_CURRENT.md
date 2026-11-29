@@ -1,3 +1,10 @@
+## Store preview and checkout audit closeout — 29 November 2026 SAST
+
+- [Isolated Cloudflare preview](https://approved-storefront-preview.get-wired-autoworx-store.pages.dev/owner-preview) published from storefront source `f1b64a51b1fe4b41c532f74061fac93b978447e0`. [Run 46237607512](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/46237607512) completed successfully after checking the exact hosted SHA and four empty catalogue assets. The approved storefront shell has three customer categories and disabled checkout and order submission.
+- Recovered the previously verified official Amplified logo and bundled it in the preview. The hosted PNG was byte-identical to the verified asset. Audio brand tile and brand page now reference the same local logo. The empty Car Audio navigation uses its curated fallback brand list.
+- Read-only live Supabase audit found zero product records. Closed #102 as completed for the originally reported delivery-quote authentication defect: signed-quote validation is in deployed shipping-quote v5 and store-checkout v6, the unique nonce index and order RPC v3 exist, and delivery quote security CI passed. Carrier credentials and live end-to-end order placement were not tested.
+- #30 remains open: deployed part-image-search v2 uses its in-memory limiter and the durable limiter table is absent. Main contains the staged hardening and local Node tests pass. #103 remains open: deployed payment-gateway v2 still has its merchant-verification hold. No production configuration or data changed. Planetworld photo acceptance and the two Electrocity converter images remain pending.
+
 ## Store file audit and isolated preview refresh — 29 November 2026 SAST
 
 - Checked out and inventoried all 248 tracked files at `328e8883e5076e761135683e116fac7747f4161a`. Git integrity, tracked JSON/Python parsing, 27 Node checks, three Python configuration checks, owner source parity (41 Harness & Trims, 209 ONE), automation queue validation and the public SKU audit passed. The customer-only preview package contained zero public product rows across all four gated assets.
