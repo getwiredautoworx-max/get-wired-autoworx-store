@@ -1,3 +1,9 @@
+## Owner decision — proceed with confirmed Planetworld products (29 November 2026 UTC)
+
+- Exclude all products with outstanding individual photo exceptions and all products in unresolved shared-image groups from the Planetworld storefront candidate. Preserve the original catalogue and workbook evidence for later recovery. These withheld listings are outside the current release scope and no longer require resolution to advance the confirmed subset.
+- The validation-only storefront workflow now filters using the workbook QA exception and shared-group SKU lists before browser checks. Verify exact retained and withheld counts from the new run. Customer-facing publication still requires the final payload to pass the preview data policy and hosted verification.
+- Electrocity Converters remains excluded until the owner reuploads the catalogue.
+
 ## Planetworld shared-photo evidence follow-up — 29 November 2026 UTC
 
 - Searched all ten shared-image groups by exact models, with separate follow-up for the Ford, Isuzu and Toyota head-unit listings. No new image met the existing exact-variant acceptance standard.
