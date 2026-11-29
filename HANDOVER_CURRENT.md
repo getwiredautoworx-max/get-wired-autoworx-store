@@ -1,3 +1,24 @@
+## Planetworld supplier photo request register — 29 November 2026 SAST
+
+Recovered the 521-row reviewed image evidence from GitHub Actions artifact 15021929433 and reconciled it with the 11 exact-model overrides and rejected Toyota candidates in successful [run 46238408417](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/46238408417). This identifies every currently blocked shared-image group by model. Counts remain 13 individual exceptions and 10 shared groups. No new image met the exact-model criterion in this session.
+
+| Shared-image group | Model-specific evidence required |
+| --- | --- |
+| Alpine I905-LC70 / I905-LC70-24 | Separate regional kit or package labels with the supplied fascia and harness. The Australian I905-LC70-24 listing and South African I905-LC70 listing show the same fascia design from different angles and do not establish variant-specific kit contents. |
+| Audison 69040110 (AV 12 D4 II) / 69040115 (AV 12 D2 II) | Rear or packaging photos with clear impedance/model labels. Audison's distinct rear-image URLs return identical SHA-256 content. |
+| Audison 69081050 (APG 5) / 69081060 (APG 6.5) | Model-labelled packaging or clearly measured 130 mm and 165 mm grilles. |
+| DrArtex DEV25.2024 / DEV25.2025 | Model or revision-labelled packaging for both 2.5 mm Silver variants. |
+| DrArtex DEV50.2024 / DEV50.2025 | Model or revision-labelled packaging for both 5.0 mm Blue variants. |
+| ONE FORD2-HC / FORD4-HC | Harness and CAN bus module labels and visible plug faces. |
+| ONE ISUZU1-H / ISUZU2-H | Visible radio-side and vehicle-side connectors, including the Fakra connector where applicable. |
+| ONE NISSAN2-HC / NISSAN3-HC / NISSAN4-HC / NISSAN5-HC | Full kit with visible connector faces and CAN bus module identifiers for each SKU. |
+| ONE ON019-A121M / ON019-A14 | Packaging/model label and exact included fascia, controls and harness. |
+| ONE TOYOTA2-H / TOYOTA2-HC | Exact harness photos showing whether the CAN bus module is included. |
+
+Individual model requests: **3E2040F, 3E5040F, ON014-F5-12-3, ON017-2A11, ON115-F3, ON1812-A13, ON4989-X, ON669-A14-LCD, ON669-A14-T, OX-4991DVR, TOYOTA1-HC, TOYOTA5-H and TRIM8**. For TOYOTA1-HC and TOYOTA5-H, request both plug faces and the labelled SKU so they can be distinguished from TOYOTA3-HC and TOYOTA1-H, respectively. For the monitor ON4989-X, the exact-SKU Bob Shop image proxy returns the generic missing-image icon and its underlying image URL returns 404. Request the labelled 9.66-inch monitor and included accessories. For TRIM8, ask for an explicit right-hand-drive part and orientation confirmation. For the Volkswagen LCD and touch-screen parts, request photos that identify the individual component.
+
+The request is prepared here for Planetworld's catalogue team. No supplier message has been sent. The existing validation-only workflow remains the path for applying and checking accepted replacements when exact images arrive. The stocked preview and catalogue release remain pending image acceptance.
+
 ## Planetworld exact-photo reconciliation and acceptance gate — 29 November 2026 SAST
 
 - [Validation-only owner review 46238408417](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/46238408417), job 141269500992, passed on `e41944cdeba623c31d68479fa8312c92fe1412cc`. Desktop and mobile browser checks passed, all 693 technical records passed (422 manufacturer verified, 21 corroborated, 250 accepted supplier descriptions), and all 126 approved repairs across 11 workbooks were preserved.
