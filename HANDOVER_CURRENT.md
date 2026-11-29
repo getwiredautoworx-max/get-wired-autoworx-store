@@ -1,3 +1,8 @@
+## Owner priority — Planetworld Car Audio first (29 November 2026 UTC)
+
+- Electrocity Converters is on hold. Exclude the batch from catalogue intake, storefront data, and preview deployments. Resume only after Planetworld Car Audio is closed and the owner reuploads the catalogue.
+- Continue the existing Planetworld Car Audio review in the current store project. The open Planetworld acceptance checks still apply.
+
 ## ASC DAILY MONITOR — 2026-11-29 09:48 SAST
 
 ### Task start, authority and comparison
