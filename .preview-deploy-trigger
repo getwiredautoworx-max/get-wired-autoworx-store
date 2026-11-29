@@ -1,3 +1,3 @@
 Owner-authorised non-production empty storefront preview — 29 November 2026 SAST
-Canonical main: c70980ec2ba3d854250878c3ae343b228d50c8e8
-Publish only approved-storefront-preview. Verify the build marker and four empty public catalogue assets. Follow Cloudflare's canonical owner preview redirect for the hosted check.
+Canonical main: f1b64a51b1fe4b41c532f74061fac93b978447e0
+Publish only approved-storefront-preview. This build includes the verified local Amplified logo.
