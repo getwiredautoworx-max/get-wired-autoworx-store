@@ -5,3 +5,5 @@ Deploy only the isolated Cloudflare Pages branch approved-storefront-preview.
 Verify qa-build-result.json commit equals checked-out main and all four public catalogue assets contain zero records.
 Checkout/order writes must remain blocked in owner preview. Never deploy production, restore stock, or modify Supabase.
 This is a deployment trigger for the existing staging branch only, not a second storefront code branch.
+
+Owner-requested preview refresh: 2026-11-29 SAST, audited main 328e8883e5076e761135683e116fac7747f4161a.
