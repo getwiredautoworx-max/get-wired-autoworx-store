@@ -1,3 +1,10 @@
+## Planetworld OneX photo repairs — 29 November 2026 SAST
+
+- Recovered and visually checked official model-specific product photos from the supplier's OneX image namespace. Approved **3E5040F** (four plastic sensors and buzzer) and **ON4989-X** (wide rear-view monitor and camera). Both are digest-pinned. The existing owner-review workflow applied the replacements and verified they were unique in the staged catalogue.
+- [Validation-only review 46239202165](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/46239202165), job 141271948935, verified all 693 technical records, 128 approved workbook repairs, preservation across all 11 workbooks and desktop/mobile navigation. **11 individual photo exceptions and 10 shared groups remain.**
+- Further candidates rejected: the exact-path 3E2040F still shows two sensors for a four-sensor kit; ON017-2A11 repeats the Fortuner front rendering from other variants; the exact-path OX-4991DVR is visually the same as the accepted OX-4990DVR front photo and does not show the bracket.
+- Remaining individual models: 3E2040F, ON014-F5-12-3, ON017-2A11, ON115-F3, ON1812-A13, ON669-A14-LCD, ON669-A14-T, OX-4991DVR, TOYOTA1-HC, TOYOTA5-H and TRIM8. The owner advised that Planetworld will not authorise a supplier photo request for the converted store files. Continue using independently verifiable evidence and owner-supplied labelled photos where available.
+
 ## Planetworld supplier photo request register — 29 November 2026 SAST
 
 Recovered the 521-row reviewed image evidence from GitHub Actions artifact 15021929433 and reconciled it with the 11 exact-model overrides and rejected Toyota candidates in successful [run 46238408417](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/46238408417). This identifies every currently blocked shared-image group by model. Counts remain 13 individual exceptions and 10 shared groups. No new image met the exact-model criterion in this session.
