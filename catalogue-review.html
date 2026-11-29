@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Catalogue review | Get Wired AutoWorx</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c111b;color:#ecf2ff;font:16px system-ui}header{background:#101a2b;border-bottom:1px solid #293751;padding:20px max(5vw,16px);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}strong.brand{letter-spacing:.06em}header span,.muted{color:#a9b7cd}main{max-width:1240px;margin:auto;padding:32px 16px}h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 8px}h2{margin-top:0}section,.tile{border:1px solid #293751;background:#121b2b;border-radius:14px;padding:20px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.tile{margin:0}.tile strong{display:block;font-size:1.8rem;color:#80b6ff}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:grid;gap:6px;flex:1;min-width:160px}button,input,select,textarea{font:inherit;color:inherit;background:#0c1423;border:1px solid #405371;border-radius:7px;padding:9px;max-width:100%}button{cursor:pointer}button.primary{background:#3888ff;color:#081221;font-weight:700}button:disabled{opacity:.45;cursor:default}a{color:#8dbdff}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #293751;vertical-align:top}th{color:#a9b7cd}td img{width:64px;height:55px;object-fit:contain;background:white;border-radius:6px}dialog{width:min(680px,95vw);max-height:90vh;color:inherit;background:#121b2b;border:1px solid #405371;border-radius:14px;padding:20px}dialog::backdrop{background:#000a}form label{margin:8px 0}.warn{color:#ffbf78}.ok{color:#79daa8}small{color:#a9b7cd}
+</style>
+<header><strong class="brand">GET WIRED AUTOWORX</strong><span>Store operations / Catalogue review</span></header>
+<main><h1>Supplier catalogue review</h1><p class="muted">Validate products, resolve blockers and review the customer view before release.</p>
+<div class="grid" id="metrics"></div>
+<section><h2>Upload a catalogue</h2><div class="row"><label>Supplier<select id="supplier"><option>Electrocity</option><option>Planetworld</option><option>Audio Connections</option></select></label><label>Excel workbook<input id="workbook" type="file" accept=".xlsx"></label><label>Linked image files<input id="images" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif"></label><button class="primary" id="import">Read workbook</button></div>
+<p class="muted">Select the workbook and its image files together. Match products by image filename or use HTTPS image links. ASC is excluded. Audio uploads are kept in review drafts. Drafts are saved in this browser.</p><div id="mapping"></div><p id="message" role="status"></p></section>
+<section><h2>Review dashboard</h2><div class="row"><label>Batch<select id="batch"></select></label><label>Search products<input id="search" type="search" placeholder="SKU, name or category"></label><label>Review status<select id="filter"><option value="">All products</option><option>Blocked</option><option>Pending</option><option>Approved</option></select></label></div><div id="blockers"></div><div class="scroll"><table><thead><tr><th>Image</th><th>Product</th><th>Category path</th><th>Price</th><th>Review and next action</th></tr></thead><tbody id="products"></tbody></table></div></section>
+<section><h2>Customer preview</h2><p class="muted">Open a customer view for the selected batch. Export a standalone snapshot for manual review in the existing Cloudflare Pages project.</p><div class="row"><button id="preview">Open customer view</button><button id="export">Export approved snapshot</button><a href="https://approved-storefront-preview.get-wired-autoworx-store.pages.dev/owner-preview" target="_blank" rel="noopener">Existing Cloudflare store preview</a></div><p id="gate"></p></section>
+</main><dialog id="editor"><form id="edit"></form></dialog>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+"use strict";
+const allowedSuppliers=new Set(["Electrocity","Planetworld","Audio Connections"]);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fields={sku:"Product code / SKU",name:"Product title",category:"Category path",cost:"Cost excl. VAT",price:"Selling price / source RRP",image:"Image reference",specs:"Technical specifications",fitment:"Vehicle compatibility",evidence:"Source evidence"};
+const aliases={sku:/^(sku|productcode|model|code|partnumber|suppliercode|gwa sku|gwasku)$/,name:/^(name|productname|producttitle|title|description|productdescription)$/,category:/^(category|categorypath|subcategory|storecategory)$/,cost:/^(cost|suppliercost|costexvat|costexclvat|costexcludingvat)$/,price:/^(price|sellingprice|vatinclusiveprice|rrp|retailprice)$/,image:/^(image|imageref|imagefilename|imagefile|imagepath|imageurl|photo|filename)$/,specs:/^(specs|specifications|technicalspecifications|technicaldata|features)$/,fitment:/^(fitment|vehiclefitment|vehiclecompatibility|compatibility|application|applications)$/,evidence:/^(source|evidence|sourceurl|sourcepage|page)$/};
+const norm=v=>String(v??"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
+const money=v=>Intl.NumberFormat("en-ZA",{style:"currency",currency:"ZAR"}).format(v);
+const numeric=v=>{const s=String(v??"").trim().replace(/^R\s*/i,"").replace(/\s/g,"").replace(",",".");return /^\d+(?:\.\d+)?$/.test(s)?Number(s):NaN};
+const expected=v=>Math.round((numeric(v)*1.15*1.35+Number.EPSILON)*100)/100;
+const parts=v=>String(v??"").split(">").map(s=>s.trim());
+const filename=v=>String(v??"").trim().split(/[\\/]/).pop().toLowerCase();
+const photo=v=>/^(https:\/\/|data:image\/(?:png|jpeg|webp|gif);base64,)/i.test(v||"")?v:"";
+const msg=v=>$("message").textContent=v;
+let state={batches:[],selected:""}, db, input, editing;
+const request=indexedDB.open("gwa-catalogue-review",1);
+request.onupgradeneeded=()=>request.result.createObjectStore("review");
+request.onsuccess=()=>{db=request.result;const read=db.transaction("review").objectStore("review").get("state");read.onsuccess=()=>{if(read.result)state=read.result;render()};};
+request.onerror=()=>msg("Browser storage is unavailable. Drafts cannot be saved.");
+function save(){if(!db)return;const tx=db.transaction("review","readwrite");tx.objectStore("review").put(state,"state");tx.onerror=()=>msg("Draft could not be saved. Browser storage may be full.");}
+const active=()=>state.batches.find(b=>b.id===state.selected);
+function inspect(b){
+ const counts=new Map(), spelling=new Map();
+ for(const p of b.rows){const sku=p.sku.trim().toLowerCase();counts.set(sku,(counts.get(sku)||0)+1);
+ const path=parts(p.category);path.forEach((_,i)=>{const shown=path.slice(0,i+1).join(" > "), key=shown.toLowerCase().replace(/\s+/g," ");if(!spelling.has(key))spelling.set(key,new Set());spelling.get(key).add(shown);});}
+ return b.rows.map(p=>{
+ const errors=[],path=parts(p.category),price=numeric(p.price);
+ if(path.some(x=>/^(asc|auto supply company)$/i.test(x)))errors.push("Remove ASC category mapping");
+ if(!p.sku||!p.name)errors.push("Add the SKU and product title");
+ if(p.sku&&counts.get(p.sku.trim().toLowerCase())>1)errors.push("Resolve duplicate SKU");
+ if(path.length<2||path.some(x=>!x))errors.push("Map a category and subcategory");
+ if(path.some((_,i)=>spelling.get(path.slice(0,i+1).join(" > ").toLowerCase().replace(/\s+/g," "))?.size>1)||new Set(path.map(x=>x.toLowerCase())).size<path.length)errors.push("Standardise duplicate category labels");
+ if(p.imageStatus!=="valid")errors.push("Supply a loadable linked image");
+ if(!p.specs||!p.specsVerified)errors.push("Complete and verify specifications");
+ if(!p.fitment||!p.fitmentVerified)errors.push("Verify vehicle fitment or mark it not applicable with evidence");
+ if(!p.evidence)errors.push("Record workbook page or exact-model evidence");
+ if(b.supplier==="Electrocity"){
+ if(!p.cost&&!p.price){}else if(!Number.isFinite(expected(p.cost))||expected(p.cost)<=0||!Number.isFinite(price)||Math.round(price*100)!==Math.round(expected(p.cost)*100))errors.push("Check price against cost × 1.15 × 1.35");
+ }else if(!Number.isFinite(price)||price<=0)errors.push("Verify the supplier RRP");
+ return {p,errors,status:errors.length?"Blocked":p.approved?"Approved":"Pending"};
+ });
+}
+const displayed=(p,b)=>Number.isFinite(numeric(p.price))&&numeric(p.price)>0?money(numeric(p.price)):b.supplier==="Electrocity"&&!p.cost&&!p.price?"Price On Request Due to Stock Availability":"Price pending review";
+function render(){
+ const b=active(), checked=b?inspect(b):[], approved=checked.filter(x=>x.status==="Approved"), blocked=checked.filter(x=>x.status==="Blocked"), pending=checked.length-approved.length;
+ $("metrics").innerHTML=[["Products",checked.length],["Approved",approved.length],["Pending review",pending],["Blocked",blocked.length]].map(([k,v])=>'<div class="tile"><strong>'+v+'</strong>'+k+'</div>').join("");
+ $("batch").innerHTML=state.batches.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.supplier+" / "+x.file+" / "+x.sheet)+'</option>').join("")||'<option>No catalogue loaded</option>';
+ $("batch").value=state.selected;
+ const reasons=new Map();blocked.forEach(x=>x.errors.forEach(e=>reasons.set(e,(reasons.get(e)||0)+1)));
+ const empty=b?[...new Set(checked.map(x=>parts(x.p.category).filter(Boolean).join(" > ")).filter(Boolean))].filter(c=>!approved.some(x=>parts(x.p.category).join(" > ")===c)):[];
+ $("blockers").innerHTML=(reasons.size?'<p class="warn">'+[...reasons].map(([k,n])=>esc(k)+" ("+n+")").join(" · ")+'</p>':"")+(empty.length?'<p class="warn">Empty approved category pages: '+esc(empty.join(", "))+'</p>':"");
+ const q=$("search").value.trim().toLowerCase(),f=$("filter").value;
+ $("products").innerHTML=checked.filter(({p,status})=>(!f||f===status)&&[p.sku,p.name,p.category].some(v=>v.toLowerCase().includes(q))).map(({p,errors,status})=>'<tr><td>'+(p.imageStatus==="valid"?'<img alt="" src="'+esc(photo(p.image))+'">':'<small>Missing</small>')+'</td><td><strong>'+esc(p.name||"Untitled")+'</strong><br><small>'+esc(p.sku||"SKU missing")+' · Row '+p.row+'</small></td><td>'+esc(p.category||"Unmapped")+'</td><td>'+esc(displayed(p,b))+'</td><td><strong class="'+(errors.length?"warn":"ok")+'">'+status+'</strong><br><small>'+esc(errors[0]||(p.approved?"Owner approved":"Review evidence and approve"))+'</small><br><button data-id="'+p.id+'">Review</button></td></tr>').join("")||'<tr><td colspan="5">'+(b?"No matching products.":"Upload and map a workbook to start.")+'</td></tr>';
+ $("preview").disabled=!checked.length;$("export").disabled=!checked.length||pending>0||empty.length>0;
+ $("gate").textContent=!checked.length?"Storefront page is empty. Load a catalogue first.":pending?"Cloudflare snapshot is held until every row is approved and mapped pages have products.":"Approved batch ready to export for manual Cloudflare review.";
+}
+$("batch").onchange=e=>{state.selected=e.target.value;save();render()};$("filter").onchange=render;$("search").oninput=render;
+$("import").onclick=async()=>{
+ try{
+ const file=$("workbook").files[0];if(!file)throw Error("Select an .xlsx workbook.");
+ if(!window.XLSX)throw Error("Excel reader could not load. Check the connection and reload.");
+ const book=XLSX.read(await file.arrayBuffer(),{type:"array",cellText:true});
+ input={book,file,supplier:$("supplier").value,images:[...$("images").files]};
+ $("mapping").innerHTML='<div class="row"><label>Worksheet<select id="sheet">'+book.SheetNames.map(n=>'<option>'+esc(n)+'</option>').join("")+'</select></label><label>Header row<input id="header" type="number" min="1" value="1"></label><button id="columns">Read columns</button></div><div id="columnsMap"></div>';
+ $("columns").onclick=columns;columns();
+ }catch(e){msg(e.message);}
+};
+function columns(){
+ try{
+ const sheet=input.book.Sheets[$("sheet").value], start=Number($("header").value);
+ if(!sheet["!ref"]||!Number.isInteger(start)||start<1)throw Error("Choose a populated worksheet and valid header row.");
+ const range=XLSX.utils.decode_range(sheet["!ref"]);range.s.r=start-1;
+ const rows=XLSX.utils.sheet_to_json(sheet,{header:1,range:XLSX.utils.encode_range(range),defval:"",raw:false,blankrows:true});
+ if(!rows[0]?.some(Boolean))throw Error("The chosen header row is empty.");
+ const headers=rows[0], options=headers.map((h,i)=>'<option value="'+i+'">'+esc(XLSX.utils.encode_col(range.s.c+i)+" · "+(h||"Unnamed column"))+'</option>').join("");
+ $("columnsMap").innerHTML='<div class="grid">'+Object.entries(fields).map(([k,label])=>'<label>'+label+'<select id="col-'+k+'"><option value="">Unmapped</option>'+options+'</select></label>').join("")+'</div><div class="row"><label>Default category path<input id="defaultCategory" placeholder="Auto Electrical Spares & Parts > Converters"></label><button class="primary" id="validate">Validate and stage draft</button></div>';
+ for(const k of Object.keys(fields)){const i=headers.findIndex(h=>aliases[k].test(norm(h)));if(i>=0)$("col-"+k).value=i;}
+ const sheetName=$("sheet").value;
+ $("validate").onclick=()=>{if(sheetName!==$("sheet").value||start!==Number($("header").value)){msg("Read columns again after changing the sheet or header.");return;}stage(sheet,rows,range,sheetName);};msg("");
+ }catch(e){$("columnsMap").replaceChildren();msg(e.message);}
+}
+function fileData(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});}
+function loadable(url){return new Promise(resolve=>{if(!photo(url)){resolve(false);return;}const im=new Image(),timer=setTimeout(()=>resolve(false),6000);im.onload=()=>{clearTimeout(timer);resolve(Boolean(im.naturalWidth));};im.onerror=()=>{clearTimeout(timer);resolve(false);};im.referrerPolicy="no-referrer";im.src=url;});}
+async function stage(sheet,rows,range,sheetName){
+ const button=$("validate");button.disabled=true;
+ try{
+ const mapping=Object.fromEntries(Object.keys(fields).map(k=>[k,$("col-"+k).value]));
+ if(mapping.sku===""||mapping.name==="")throw Error("Map the SKU and title columns.");
+ const cfg=input;if(!allowedSuppliers.has(cfg.supplier)||/^(asc|auto[ _-]*supply[ _-]*company)(?:[ _.-]|$)/i.test(cfg.file.name))throw Error("ASC catalogues are excluded.");
+ const defaultCategory=$("defaultCategory").value.trim(), local=new Map();
+ for(const f of cfg.images){const key=filename(f.name);local.set(key,local.has(key)?null:await fileData(f));}
+ const draft={id:crypto.randomUUID(),supplier:cfg.supplier,file:cfg.file.name,sheet:sheetName,rows:[]};
+ for(let i=1;i<rows.length;i++){
+ const values=rows[i];if(!values.some(x=>String(x).trim()))continue;
+ const p={id:String(i),row:range.s.r+i+1,specsVerified:false,fitmentVerified:false,approved:false};
+ for(const k of Object.keys(fields)){const c=mapping[k];const cell=c===""?null:sheet[XLSX.utils.encode_cell({r:range.s.r+i,c:range.s.c+Number(c)})];p[k]=String((k==="image"?cell?.l?.Target:undefined)??(c===""?"":values[c]??"")).trim();}
+ if(/^(asc|auto supply company)$/i.test((p.category||defaultCategory).trim()))throw Error("ASC rows cannot be staged.");
+ p.category=p.category||defaultCategory;p.imageRef=p.image;p.image=local.get(filename(p.image))??p.image;draft.rows.push(p);
+ }
+ if(!draft.rows.length)throw Error("The selected worksheet has no product rows below the header.");
+ msg("Checking "+draft.rows.length+" rows and linked images…");
+ const checks=new Map();
+ for(let i=0;i<draft.rows.length;i+=20)await Promise.all(draft.rows.slice(i,i+20).map(async p=>{if(!checks.has(p.image))checks.set(p.image,loadable(p.image));p.imageStatus=await checks.get(p.image)?"valid":"missing";}));
+ state.batches.push(draft);state.selected=draft.id;save();render();msg("Staged "+draft.rows.length+" rows from "+draft.file+".");
+ }catch(e){msg(e.message||"Could not read the selected files.");}finally{button.disabled=false;}
+}
+$("products").onclick=e=>{const button=e.target.closest("[data-id]");if(!button)return;const b=active(), item=inspect(b).find(x=>x.p.id===button.dataset.id);editing={b,p:item.p};const p=item.p;
+ $("edit").innerHTML='<h2>'+esc(p.name||"Review product")+'</h2><p class="muted">'+esc(b.file+" / "+b.sheet+" / row "+p.row)+'</p><p class="warn">'+esc(item.errors.join(" · "))+'</p><div class="grid">'+Object.entries(fields).filter(([k])=>k!=="image").map(([k,label])=>'<label>'+label+(k==="specs"||k==="fitment"?'<textarea name="'+k+'">'+esc(p[k])+'</textarea>':'<input name="'+k+'" value="'+esc(p[k])+'">')+'</label>').join("")+'</div>'+(b.supplier==="Electrocity"&&Number.isFinite(expected(p.cost))?'<p>Expected VAT-inclusive price '+esc(money(expected(p.cost)))+'</p>':'')+'<label>Replacement HTTPS image URL<input name="image" placeholder="'+esc(p.imageRef)+'"></label><label>Or choose an image file<input name="photo" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><p><label><span><input type="checkbox" name="specsVerified" '+(p.specsVerified?"checked":"")+'> Specifications verified against evidence</span></label><label><span><input type="checkbox" name="fitmentVerified" '+(p.fitmentVerified?"checked":"")+'> Fitment or non-applicability verified against evidence</span></label></p><div class="row"><button type="button" id="close">Cancel</button><button value="save">Save as pending</button><button class="primary" value="approve">Save and approve</button></div><p id="editStatus" role="status"></p>';
+ $("close").onclick=()=>$("editor").close();$("editor").showModal();
+};
+$("edit").onsubmit=async e=>{
+ e.preventDefault();const form=e.currentTarget,requestApproval=e.submitter?.value==="approve", data=new FormData(form),{b,p}=editing,draft={...p,approved:false};
+ const buttons=[...form.querySelectorAll("button")];buttons.forEach(x=>x.disabled=true);
+ try{
+ for(const k of Object.keys(fields))if(k!=="image")draft[k]=String(data.get(k)||"").trim();
+ draft.specsVerified=data.has("specsVerified");draft.fitmentVerified=data.has("fitmentVerified");
+ const file=data.get("photo"), url=String(data.get("image")||"").trim();
+ if(file?.size||url){draft.image=file?.size?await fileData(file):url;draft.imageRef=file?.size?file.name:url;}
+ draft.imageStatus=await loadable(draft.image)?"valid":"missing";
+ Object.assign(p,draft);
+ const result=inspect(b).find(x=>x.p===p);
+ if(requestApproval&&!result.errors.length)p.approved=true;
+ save();render();
+ if(requestApproval&&result.errors.length)$("editStatus").textContent="Saved as pending. "+result.errors.join(" · ");
+ else $("editor").close();
+ }catch(err){$("editStatus").textContent=err.message;}finally{buttons.forEach(x=>x.disabled=false);}
+};
+function snapshot(b,all){
+ const items=inspect(b).filter(x=>all||x.status==="Approved");
+ const categories=[...new Set(items.map(({p})=>parts(p.category).filter(Boolean).join(" > ")||"Unmapped"))].sort();
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Get Wired AutoWorx | Store preview</title><style>body{margin:0;color:#eaf3ff;background:#0c111b;font:16px system-ui}header,main,footer{padding:22px max(5vw,16px)}header,footer{background:#17233a}main{max-width:1250px;margin:auto}h1{font-size:clamp(2rem,5vw,3.4rem)}nav a{color:#9bc8ff;display:inline-block;margin:6px 16px 6px 0}article{border:1px solid #3a4d6c;border-radius:12px;padding:16px;background:#152139;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:16px}img{background:white;width:100%;height:180px;object-fit:contain;border-radius:6px}a{color:#9bc8ff}p{white-space:pre-line}</style><header><strong>GET WIRED AUTOWORX</strong><p>Non-production catalogue preview · '+(all?'Draft review':'Owner-approved batch')+' · Checkout disabled</p></header><main><h1>Browse '+esc(b.supplier)+'</h1><nav>'+categories.map((c,i)=>'<a href="#category-'+i+'">'+esc(c)+'</a>').join("")+'</nav>'+categories.map((c,i)=>'<section id="category-'+i+'"><h2>'+esc(c)+'</h2><div class="grid">'+items.filter(({p})=>(parts(p.category).filter(Boolean).join(" > ")||"Unmapped")===c).map(({p})=>'<article>'+(p.imageStatus==="valid"?'<img loading="lazy" alt="'+esc(p.name)+'" src="'+esc(photo(p.image))+'">':'<p>Product image pending</p>')+'<h3>'+esc(p.name||"Product title pending")+'</h3><strong>'+esc(displayed(p,b))+'</strong>'+(p.specsVerified?'<p>'+esc(p.specs)+'</p>':'')+(p.fitmentVerified?'<p>'+esc(p.fitment)+'</p>':'')+'<p><a href="https://wa.me/27744884234">Ask us about fitment</a></p></article>').join("")+'</div></section>').join("")+'</main><footer>29 Wattlebrook Crescent, Brookdale, Phoenix, Durban · 074 4884 234</footer></html>';
+}
+function output(download){const b=active();if(!b||!b.rows.length)return;if(download&&inspect(b).some(x=>x.status!=="Approved"))return;const url=URL.createObjectURL(new Blob([snapshot(b,!download)],{type:"text/html"}));const a=document.createElement("a");a.href=url;if(download)a.download="index.html";else{a.target="_blank";a.rel="noopener";}a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+$("preview").onclick=()=>output(false);$("export").onclick=()=>output(true);
+render();
+</script></html>
