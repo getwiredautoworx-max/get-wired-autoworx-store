@@ -1,3 +1,10 @@
+## Store closure check — 29 November 2026 SAST
+
+- Reviewed owner directives and current main. Closed GitHub #29 and #182 as superseded by the approved three-root rebuild and the Electrocity converters priority, respectively. Checkout/payment issues #102 and #103 and image-search issue #30 remain open.
+- Planetworld validation-only run 46170238721 remains the latest verified result: 693 technical records passed, 126 approved photo edits preserved, 13 individual photo exceptions and 10 shared-image groups still open. Connects2 confirms CT23TY31 for Hilux 2012–2015, but an exact TRIM8 cross-reference was not established. The OneX bracket-mount listing did not supply independently verified mounting-hardware imagery. No new photo accepted.
+- Live checkout HTML returned HTTP 200 and contained Direct EFT; PayFast and PayJustNow were absent from that response. The legacy Cloudflare owner-review HTML responded to an HTTP GET, but direct requests for its catalogue JSON returned 403 during this check. The earlier reported payload exposure therefore remains unresolved and this URL is not an approved customer preview.
+- The previously supplied Electrocity converters workbook path on main returned 404. Production remains on hold. No new deployment or live data changes were made.
+
 ## Planetworld validation-only workflow verified — 28 November 2026 UTC
 
 - Commit f9bd7292c9f41dd8e3fdfbfd58ab3949ac98dd79 removed the Cloudflare deployment and credentials from the Planetworld review workflow. The workflow serves the staged catalogue on runner loopback for desktop and mobile browser checks. It publishes neither the catalogue nor a review artifact.
