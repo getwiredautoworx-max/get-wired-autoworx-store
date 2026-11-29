@@ -1,3 +1,10 @@
+## Planetworld shared-photo evidence follow-up — 29 November 2026 UTC
+
+- Searched all ten shared-image groups by exact models, with separate follow-up for the Ford, Isuzu and Toyota head-unit listings. No new image met the existing exact-variant acceptance standard.
+- [FORD4-HC](https://nxtleveltech.co.za/product/harness-and-canbus-for-ford-vehicle-tbc) confirms a CAN bus kit, but the retailer labels vehicle fitment TBC. [ISUZU2-H](https://www.bobshop.co.za/search/isuzu%2Baccessories) is listed as the Fakra variant. These are identification leads; matching connector and module photos are still required.
+- [ON019-A121M](https://www.caraudiowarehouse.co.za/product/onenav-7inch-custom-for-toyota-universal-2005-2/) has inconsistent screen dimensions between the title and spec table. [ON019-A14](https://uzurionline.co.za/products/onenav-custom-for-toyota-universal-2005-on019-a14) confirms the SKU but leaves the kit differences unproven. [DrArtex retailer catalogue](https://nxtleveltech.co.za/brands/drartex) confirms the revision codes without resolving their shared photos.
+- Keep the technical validation and photo acceptance statuses separate. No photo approval or storefront deployment followed these searches.
+
 ## Planetworld closure checkpoint — 29 November 2026 UTC
 
 - Verified successful validation job 141271948935 in run 46239202165. Technical data passed for 693 products. Image acceptance still has 11 individual exceptions and 10 shared-image groups.
