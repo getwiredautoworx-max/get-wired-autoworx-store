@@ -2958,3 +2958,43 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Preserve the historical 978-row evidence and empty customer-facing preview arrays. Do not restore the six PDFs or restart ASC extraction until the owner supplies or explicitly reauthorises those six sources.
 - If source recovery is reauthorised, reconcile the Car Mats report discrepancy, rebuild review-only registers, complete title/description/fitment/specification review, correct the image processor to remove the original ASC watermark, visually verify exact product-image matches across all 50 samples, and run fresh deterministic QA against the exact current head.
 - This monitor changed only this handover. No product/image files, task queue, PR, branch, workflow run, customer-facing payload, deployment, Axxess upload, live database, supplier activation or Cloudflare-credit state was changed. Production remains HOLD.
+
+
+## STOREFRONT / AUDIO RECOVERY MONITOR — 2026-12-01 08:55 SAST
+
+### Task start, authority and exact main state
+- Task start: 2026-12-01 08:55 SAST. Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` first from `main` (blob `7335e2c4ef60a7e4305fb42424b3342500b93700`), then `HANDOVER_CURRENT.md` from `main` (pre-update blob `f2c135ba3546d1c001a52a91631fad5ca38c0977`), then live PR, branch, workflow and asset evidence.
+- Repository remains PUBLIC; default branch `main`. Main at inspection: `559aae947408e69c199cc7a95ef9266d88f28054`. Compared with the previous 2026-11-30 monitor head `e970c7456b5647c86f8af116d0b49e784889bb44`, main is 2 commits ahead / 0 behind; both commits change only `HANDOVER_CURRENT.md` (+37 lines). No storefront, product, image, catalogue or workflow source changed in those two commits.
+- Live open-PR list: **0**. PR #178, #183, #189, #194, #208 and #213 are closed without merge. PR #190, #193, #199, #201 and #204 are merged. PR #185 is merged into `integration/store-consolidated-2026-11-14`, not directly into `main`; its merge commit is `9b18697e40427e0dd7cde29810af6c69762cdeeb`. No PR metadata was changed.
+
+### Exact branch heads and divergence against current main
+- OneNav `work/audio-one-nav-current-main-2026-11-11`: `7427f1bd4d1b2723e6cf5762b5dc01757f9c8052`, **24 ahead / 623 behind**.
+- Old audio integration `integration/audio-video-enrichment-current-main-2026-11-13`: `29c59f7a6972622209a292bcc9b514618d64595f`, **8 ahead / 545 behind**.
+- Consolidated integration `integration/store-consolidated-2026-11-14`: `295d42c4285cde570a547f2c0f7586cd7a7d1edc`, **0 ahead / 480 behind**.
+- ASC preview evidence `integration/asc-preview-population-mainline-2026-11-12`: `77d63379b25da1ce2932c13ba2e7ef287a3c5b17`, **3 ahead / 604 behind**.
+- These are not clean current-main integration candidates. No branch was created, edited, rebased, pushed or merged.
+
+### Current-main customer-facing data snapshot
+- `assets/category-tree.json` blob `5bb792b704558b28bd9bd43c1e079aef2a91f015`: **29 categories**, exactly **3 root categories** — Auto Electrical Spares, Car Audio / Home Entertainment, Car Care & Accessories. All 29 records report `direct_active_products=0`.
+- `assets/audio-catalogue-primary-preview.json`: 0 records.
+- `assets/audio-catalogue-secondary-preview.json`: 0 records.
+- `assets/auto-electrical-owner-preview.json`: 0 products.
+- These are current-main repository asset findings, not a fresh Supabase/database query.
+
+### Sole audio worker and Planetworld recovery
+- Separate automation **Advance Get Wired audio and video catalogue** (ID `6aed6a45c2f881918fa463b65cd2c8c0`) is **ENABLED**. Latest completed worker run `c2734179-7e0c-8320-b447-ad29141ce7df` ran 2026-11-30 11:10–11:20 SAST. It made no repository changes and did not rerun GitHub Actions.
+- The worker's latest evidence confirms Planetworld run [#58 / 46278567447](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/46278567447) failed on source SHA `1fc5e674d2982bfc257e8dbf40e043c683e4df8d`, job `141395328913`, at **Exclude unconfirmed listings from the owner review storefront**. Worker diagnosis: `KeyError: 'getWiredSku'`. The Kicker builder contributed 172 records without that key; the other 521 staged records have it.
+- Fresh run #58 image QA: 693 records processed before the final exclusion failure; **12 individual image exceptions**, **11 unresolved shared-image groups**. Kicker's image audit also found 7 unavailable images; the prior pipeline exempted Kicker from image acceptance. No confirmed subset was produced.
+- The audio worker prepared a local, uncommitted repair component and reported **6/6 synthetic regression tests passed**. This does not prove the actual 693-row workbook pipeline or customer package passes. The repair is not on `main`; the workflow has not been rerun. Keep all 693 records review-only and outside the live storefront until the sole audio worker completes the actual pipeline checks.
+- The worker remains the sole audio catalogue editor. This monitor made no product-enrichment changes and did not touch its branch or local patch.
+
+### Latest relevant workflow evidence on exact current main
+- [Category snapshot refresh #46428516086](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/46428516086): SUCCESS on `559aae947408e69c199cc7a95ef9266d88f28054`. Current category JSON still has 29 categories / 3 roots / zero direct active products.
+- [Storefront Read-Only Browser Smoke QA #46496755067](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/46496755067): SUCCESS on the same SHA; **6/6 checks passed**, 0 console errors, 0 page errors, 0 failed requests; desktop/mobile HTTP 200 and mobile viewport width 390 with no horizontal overflow. This is a read-only smoke test of the live production domain, **not** an owner-facing hosted staging preview.
+- [Live Release Gates #46557011933](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/46557011933): **FAILURE** on the same SHA; job `142334527760`. All 8 checked live routes returned HTTP 200, and the legacy VERSION marker matched, but the five live source-hash checks all failed: `index.html`, `store.html`, `category.html`, `checkout-v2.html`, `assets/category-tree.json`. Live navigation rendered **8** category cards on both desktop and mobile instead of the approved 3. Checkout exposes only **Direct EFT / bank payment**; PayFast/PayJustNow integration and payment readiness are unconfirmed. Test order submissions were intercepted; no real order was sent.
+- The last successful Cloudflare public-package QA in the retrieved run history is older than current main; no exact-current-SHA hosted staging deployment and hosted mobile/desktop owner-preview verification were found. Do not call the preview ready or reuse an older URL.
+
+### Safety, handover update and next action
+- Confirmed the Cloudflare production-deploy workflow is `workflow_dispatch` only. The Cloudflare package QA, live-release gate, production QA, public-SKU audit, category refresh and browser-smoke push filters do not include `HANDOVER_CURRENT.md`; this documentation-only update therefore does not request a deployment or spend release credits.
+- This monitor changed only `HANDOVER_CURRENT.md`. No product/image files, task queue, PR, branch, workflow run, preview deployment, production deployment, live database/catalogue/price/stock/active flag, Axxess, DNS, checkout/payment, supplier activation or Cloudflare-credit state was changed. Production remains **HOLD**.
+- Next action: the sole audio worker must apply and validate its schema/exclusion repair against the real 693-row source, including Kicker image exceptions, then report retained/withheld counts and exact test evidence. Separately, the production live-source mismatch (five files) and eight-versus-three category discrepancy require a separately authorised, controlled release process; do not repair by writing to production. No owner decision is required in this monitor pass.
