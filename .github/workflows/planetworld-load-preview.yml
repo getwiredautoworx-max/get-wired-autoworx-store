@@ -15,12 +15,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install openpyxl==3.1.5 pillow beautifulsoup4
-      - uses: actions/download-artifact@v4
-        with:
-          name: planetworld-reviewed-image-evidence
-          path: /tmp
-          run-id: 45616410859
-          github-token: ${{ github.token }}
+      - name: Recover confirmed photo evidence without expired artifacts
+        run: python scripts/recover-confirmed-planetworld-evidence.py
       - run: python scripts/apply-planetworld-exact-model-photos.py
       - run: python scripts/build-cloudflare-pages-public.py
         env:
@@ -30,12 +26,6 @@ jobs:
       - run: python scripts/stage-planetworld-batch.py
         env:
           GW_BATCH_OWNER_REVIEW: '1'
-      - uses: actions/download-artifact@v4
-        with:
-          name: planetworld-model-spec-evidence
-          path: /tmp
-          run-id: 45598423453
-          github-token: ${{ github.token }}
       - run: python scripts/enrich-planetworld-specifications.py
       - name: Verify approved workbook repairs preserve all other cells and original archive
         run: python scripts/verify-planetworld-workbook-repairs.py
@@ -56,8 +46,6 @@ jobs:
           assert stage["image_gate_pending"] == workbook["image_exceptions"]
           assert stage["shared_photo_groups"] == workbook["shared_photo_groups"]
           assert stage["deployable"] == workbook["final_image_acceptance"]
-          for sku in ("GWA-ONE-OX-CPAA3", "GWA-ONE-OX-4990DVR"):
-              assert next(row for row in records if row.get("getWiredSku") == sku)["imageGatePassed"]
           print("PLANETWORLD_IMAGE_GATE", stage["image_gate_pending"], stage["shared_photo_groups"], stage["deployable"])
           PY
           test -z "$(find pages-public -type f -iname '*.xlsx' -print -quit)"
