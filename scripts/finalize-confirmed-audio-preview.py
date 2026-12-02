@@ -25,6 +25,9 @@ def main():
     report=read("/tmp/planetworld-workbook-repair-report.json")
     blocked={r["gwa"] for r in report["exceptions"]}
     blocked.update(sku for group in report["shared_groups"] for sku in group)
+    historical=read("catalogue-review/planetworld-retained-photo-log-evidence.json")
+    excluded_models={m.casefold() for m in historical["known_individual_exclusions"]}
+    excluded_models.update(m.casefold() for group in historical["known_shared_groups"]+historical["additional_known_shared_rejections"] for m in group)
     audit=load_workbook("/tmp/kicker-image-audit.xlsx",read_only=True,data_only=True)
     available={str(r[0]):str(r[1]) for r in list(audit.active.values)[1:] if r[2]=="AVAILABLE"}
     audit.close()
@@ -37,7 +40,7 @@ def main():
         image=p.get("imageUrl")
         if p.get("brand")=="Kicker":
             if available.get(model)!=image: excluded["kicker_image_unavailable"]+=1;continue
-        elif p.get("getWiredSku") in blocked or p.get("imageGatePassed") is not True:
+        elif model.casefold() in excluded_models or p.get("getWiredSku") in blocked or p.get("imageGatePassed") is not True:
             excluded["unconfirmed_or_shared_image"]+=1;continue
         if p.get("division")!="Car Audio" or p.get("collection")=="Marine Audio":
             excluded["outside_current_car_audio_scope"]+=1;continue
