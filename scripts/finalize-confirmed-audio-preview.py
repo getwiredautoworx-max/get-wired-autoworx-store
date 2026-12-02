@@ -59,18 +59,22 @@ def main():
             imageGatePassed=True,publicationStatus="PREVIEW_ONLY_NOT_LIVE",technicalSpecifications=specs,
             specificationStatus=p["specificationStatus"],priceDisplay="Price On Request",availabilityDisplay="Availability to confirm"))
     assert kept and len(kept)+sum(excluded.values())==len(rows)
+    assert excluded["other_validation_failure"]==0, excluded
     write(TARGET,{"records":kept})
     # Staging scripts formerly modified customer pages and added a fourth root.
     # Restore the approved shell and taxonomy; retain only the enriched product
     # page's technical specification renderer, removing cached price and source links.
     for name in ("index-new.html","preview-category.html","preview-audio.html","preview-audio-brand.html","owner-preview.html"):
         shutil.copy2(name,ROOT/name)
+        if name.startswith("preview-audio"):
+            p=ROOT/name
+            p.write_text(p.read_text(encoding="utf-8").replace("One (unverified family)","ONE"),encoding="utf-8")
     shutil.copy2("assets/category-tree.json",ASSETS/"category-tree.json")
     product=ROOT/"preview-audio-products.html"
     s=product.read_text(encoding="utf-8")
     s=re.sub(r"price\.textContent=Number\.isFinite\(p\.indicativePrice\).*?;'?","price.textContent='Price On Request';",s,count=1)
     s=s.replace("if(['manufacturer_verified','source_corroborated','exact_model_source_pending_review'].includes(p.specificationStatus)&&p.specificationSource)","if(false)")
-    s=s.replace("workbook_image_candidate_review_only","owner_authorized_exact_supplier_image_verified_review_only")
+    s=s.replace("workbook_image_candidate_review_only","owner_authorized_exact_supplier_image_verified_review_only").replace("One (unverified family)","ONE")
     assert "price.textContent='Price On Request'" in s and "Number.isFinite(p.indicativePrice)" not in s
     product.write_text(s,encoding="utf-8")
     for name,key in (("auto-electrical-owner-preview.json","products"),("product-image-treatment-sample.json","records")):
