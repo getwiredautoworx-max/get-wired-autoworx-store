@@ -55,7 +55,7 @@ def main():
         kept.append(dict(brand=text(p["brand"]),brandDisplayName=text(p.get("brandDisplayName") or p["brand"]),
             title=text(p.get("customerDisplayTitle") or p["title"]),description=text(p.get("customerDisplayDescription") or p["description"]),
             modelNumber=text(model),component=text(p["component"]),collection="Car Audio & Video",division="Car Audio",
-            imageUrl=image,imageStatus="official_manufacturer_image_owner_authorized_for_store_preview",
+            imageUrl=image,imageStatus="owner_authorized_exact_supplier_image_verified_review_only",
             imageGatePassed=True,publicationStatus="PREVIEW_ONLY_NOT_LIVE",technicalSpecifications=specs,
             specificationStatus=p["specificationStatus"],priceDisplay="Price On Request",availabilityDisplay="Availability to confirm"))
     assert kept and len(kept)+sum(excluded.values())==len(rows)
@@ -70,7 +70,7 @@ def main():
     s=product.read_text(encoding="utf-8")
     s=re.sub(r"price\.textContent=Number\.isFinite\(p\.indicativePrice\).*?;'?","price.textContent='Price On Request';",s,count=1)
     s=s.replace("if(['manufacturer_verified','source_corroborated','exact_model_source_pending_review'].includes(p.specificationStatus)&&p.specificationSource)","if(false)")
-    s=s.replace("workbook_image_candidate_review_only","official_manufacturer_image_owner_authorized_for_store_preview")
+    s=s.replace("workbook_image_candidate_review_only","owner_authorized_exact_supplier_image_verified_review_only")
     assert "price.textContent='Price On Request'" in s and "Number.isFinite(p.indicativePrice)" not in s
     product.write_text(s,encoding="utf-8")
     for name,key in (("auto-electrical-owner-preview.json","products"),("product-image-treatment-sample.json","records")):
