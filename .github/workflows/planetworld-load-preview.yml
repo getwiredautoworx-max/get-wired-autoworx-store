@@ -26,6 +26,7 @@ jobs:
         env:
           GW_INCLUDE_PREVIEW_ROUTES: '1'
       - run: python scripts/build-kicker-owner-preview.py
+      - run: cp pages-public/kicker-image-audit.xlsx /tmp/kicker-image-audit.xlsx
       - run: python scripts/stage-planetworld-batch.py
         env:
           GW_BATCH_OWNER_REVIEW: '1'
@@ -60,6 +61,8 @@ jobs:
           print("PLANETWORLD_IMAGE_GATE", stage["image_gate_pending"], stage["shared_photo_groups"], stage["deployable"])
           PY
           test -z "$(find pages-public -type f -iname '*.xlsx' -print -quit)"
+      - name: Finalize confirmed products and strip internal data
+        run: python scripts/finalize-confirmed-audio-preview.py
       - name: Validate the catalogue in a local browser
         env:
           URL: http://127.0.0.1:8765
@@ -81,7 +84,16 @@ jobs:
             await page.locator('iframe').first().waitFor();
             const data=await (await page.request.get(base+'/assets/audio-catalogue-primary-preview.json')).json();
             const names=[...new Set(data.records.map(x=>x.brand))];
-            assert.equal(names.length,12);
+            const summary=await (await page.request.get(base+'/confirmed-catalogue-result.json')).json();
+            assert.equal(data.records.length,summary.retained);
+            assert.equal(summary.source_records,summary.retained+Object.values(summary.excluded).reduce((a,b)=>a+b,0));
+            assert.ok(names.length>0);
+            assert.ok(data.records.every(p=>p.imageGatePassed===true&&p.priceDisplay==='Price On Request'&&p.availabilityDisplay==='Availability to confirm'&&!('indicativePrice' in p)&&!('stockSnapshot' in p)&&!('supplierBrand' in p)));
+            const frame=page.frameLocator('iframe').first();
+            await frame.locator('#categoryGrid a[href*="preview-audio.html?department=Car"]').waitFor({timeout:20000});
+            assert.equal(await frame.locator('#categoryGrid .rootCategoryLink').count(),1);
+            assert.ok(await frame.locator('#categoryGrid').evaluate(e=>e.scrollWidth<=e.clientWidth+2));
+            console.log('CONFIRMED_HOME_NAV_OK',viewport.width,summary.retained);
             for(const name of names){
               await page.goto(base+'/preview-audio.html?department=Car%20Audio');
               const link=page.locator('#brands a[aria-label="'+name+'"]').first();
@@ -108,16 +120,25 @@ jobs:
               await page.locator('#products article.product').first().waitFor({timeout:15000});
               console.log('LOCAL_BRAND_NAV_OK',viewport.width,name);
             }
+            if(data.records.some(p=>p.modelNumber==='BBX-F1200'&&p.brand==='Alpine')){
             await page.goto(base+'/preview-audio-brand.html?department=Car%20Audio&brand=Alpine');
             await page.getByText('Amplifiers',{exact:true}).first().click();
             const bbx=page.locator('article.product').filter({hasText:'BBX-F1200'}).first();
             await bbx.getByText('Technical specifications & features',{exact:true}).waitFor();
             await bbx.getByText('4 × 50 W',{exact:true}).waitFor();
             console.log('TECHNICAL_SPEC_UI_OK',viewport.width);
+            }
             await page.close();
           }
           await browser.close();
           console.log('PLANETWORLD_LOCAL_REVIEW_OK',base+'/owner-preview.html');
           JS
+      - name: Preserve tested non-production preview package
+        uses: actions/upload-artifact@v4
+        with:
+          name: confirmed-customer-preview
+          path: pages-public/
+          retention-days: 7
+          if-no-files-found: error
 
-# Diagnose unmatched exact specification keys without lowering the coverage gate.
+# No deployment until the exact-head validation and final package are verified.
