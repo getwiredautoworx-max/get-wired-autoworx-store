@@ -54,7 +54,55 @@ for p in result:
 for name in ['gw-logo.png','brand-logos/amplified.png','brand-logos/hertz.svg']:
     target=out/'assets'/name; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(review/'assets'/name,target)
 (out/'catalogue.js').write_text('window.catalogue='+json.dumps(result,ensure_ascii=True).replace('<','\\u003c')+';',encoding='utf8')
-shutil.copyfile('preview-control/preview-stocked.html',out/'index.html')
-(out/'_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n')
+
+# Restore the reviewed multi-page storefront, not the temporary single-page interface.
+for f in review.iterdir():
+    if f.is_file() and f.suffix in ('.html','.js','.css'):
+        shutil.copyfile(f,out/f.name)
+shutil.copytree(review/'assets',out/'assets',dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.xlsx','*.csv','*.pdf'))
+original_by_key={key(p['brand'],p['modelNumber']):p for p in original}
+merged=[]
+for p in result:
+    q={**original_by_key[key(p['brand'],p['modelNumber'])],**p}
+    q['priceDisplay']=f"R{p['reviewPrice']:,.2f} incl. VAT"+(' / '+p['unit'] if p.get('unit') else '')
+    merged.append(q)
+(out/'assets/audio-catalogue-primary-preview.json').write_text(json.dumps({'records':merged},ensure_ascii=False))
+assert len(merged)==619
+# Preserve original route hierarchy and use shared styling overrides only.
+css="""
+:root{--gw-shell-blue:#087fce;--gw-shell-ink:#132b45;--gw-shell-line:#dce5ef}
+body{font-family:Arial,Helvetica,sans-serif!important}
+.gw-header,.header{box-shadow:0 3px 16px #07182c20!important}
+.gw-head,.head{max-width:1440px!important;gap:16px!important}
+.gw-logo,.logo{object-fit:contain!important}
+.gw-navin,.navin{gap:24px!important}
+.heroCard{border-radius:16px!important;box-shadow:0 12px 36px #07182c24!important}
+.catWrap,.audioTile,.brandHero,.typeCard,.product{border-radius:12px!important;box-shadow:0 3px 14px #132b4510!important}
+.typeCard img,.product img{object-fit:contain!important;background:#fff!important}
+.productDetails{text-align:left!important}
+.productPrice{font-size:23px!important;font-weight:800!important;color:#075b99!important}
+.gw-rrp{color:#63768a;font-size:14px;margin:6px 0}.gw-saving{color:#b91c1c;font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0b91eb!important;outline-offset:3px}
+@media(max-width:700px){.gw-head,.head{gap:8px!important}.productPrice{font-size:19px!important}.wrap{padding:12px!important}}
+"""
+(out/'assets/gw-premium-shell.css').write_text(css)
+for f in out.glob('*.html'):
+    h=f.read_text()
+    h=h.replace('</head>','<link rel="stylesheet" href="assets/gw-premium-shell.css"></head>',1)
+    # Block all remote application writes before any original page scripts run.
+    guard="""<script>(function(){const f=window.fetch.bind(window);window.fetch=(i,o)=>{const m=String(o?.method||i?.method||'GET').toUpperCase();return ['GET','HEAD','OPTIONS'].includes(m)?f(i,o):Promise.reject(new Error('Preview writes disabled'))};const x=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,...a){if(!['GET','HEAD','OPTIONS'].includes(String(m).toUpperCase()))throw Error('Preview writes disabled');return x.call(this,m,...a)};document.addEventListener('submit',e=>e.preventDefault(),true)})();</script>"""
+    h=re.sub(r'<head\b[^>]*>',lambda m:m.group(0)+guard,h,count=1,flags=re.I)
+    if f.name=='preview-audio-products.html':
+        h=h.replace("price.textContent='Price On Request';","price.textContent=p.priceDisplay||'Price On Request';if(p.discountPercent===5){const saving=document.createElement('p');saving.className='gw-rrp';saving.textContent='RRP R'+p.recommendedPrice.toFixed(2)+' · Save 5%';body.append(saving)}")
+    if f.name=='preview-audio.html':
+        h=h.replace('function audioPriceLabel(p){','function audioPriceLabel(p){if(p.priceDisplay)return p.priceDisplay;')
+    if f.name=='preview-audio-brand.html':
+        h=h.replace('No products are currently listed. Browse product types to see the empty store layout.','Browse available product types.')
+    f.write_text(h)
+# Same-origin owner iframe needs SAMEORIGIN, not DENY.
+(out/'index.html').write_text('<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=owner-preview.html"></head><body><a href="owner-preview.html">Browse Get Wired AutoWorx</a></body></html>')
+assert all((out/n).is_file() for n in ['owner-preview.html','index-new.html','preview-category.html','preview-audio.html','preview-audio-brand.html','preview-audio-products.html'])
+
+(out/'_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: SAMEORIGIN\n')
 (out/'qa-build-result.json').write_text(json.dumps({'commit':os.environ['GITHUB_SHA'],'result':'PASS','preview_only':True,'products':619,'discounted':464,'unchanged':155,'catalogue_sha256':hashlib.sha256((out/'catalogue.js').read_bytes()).hexdigest()}))
 print('RRP_REVIEW_PASS',len(result),'excluded',rejected)
