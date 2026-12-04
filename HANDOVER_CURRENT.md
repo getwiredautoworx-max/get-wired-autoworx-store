@@ -3184,3 +3184,31 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Treat the stocked preview as a critical policy mismatch. Before sharing or relying on it as the owner preview, the owner must decide whether to withdraw/replace this non-production deployment with an empty or Price-On-Request-only preview. Do not alter the deployed Pages branch, delete deployment, change price payload, or rerun the deployment without explicit owner approval. Do not create branches or PRs.
 - Investigate who authorised the 4 Dec trigger and whether Cloudflare credit usage occurred; the GitHub run proves a Cloudflare Pages deployment command succeeded but does not expose billing/credit consumption. Do not claim zero credit expenditure.
 - This monitor made no repository, branch, PR, product, workbook, source, queue, price, stock, active-flag, database, checkout, DNS or production changes. This handover-only update is documentation. Production remains **HOLD**.
+
+
+## ASC DAILY MONITOR — 2026-12-04 09:17 SAST
+
+### Task start, authority and comparison
+- Task start: 2026-12-04 09:17 SAST. Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` first (main blob `7335e2c4ef60a7e4305fb42424b3342500b93700`), then this handover (pre-update blob `8172f8cdf65cb2b7e8910ff430c9131c0fe0f1c8`), then inspected the current-main ASC README/task queue, latest commits, PRs, six PDF paths, and historical review artifacts. No Buyers Guides were accessed.
+- Repository remains public. Latest main is `4afa0270b98ad887af813ced7b676329cd4af5ec`, a handover-only commit recording the 4 Dec stocked-preview mismatch. The prior ASC checkpoint was `c220c005161d70f6a645078d88bbc27ab7fa9c5a`; no ASC source, product, image, extraction or QA file changed between these checkpoints. Open PR search returned 0. No PR or branch action was taken.
+
+### Current-main source and task state
+- All six approved PDF paths under `suppliers/ASC/` return GitHub 404 on current main. The folder README is present but stale: it claims the PDFs were uploaded on 1 Nov and extraction is underway. Do not rely on that README as evidence of current availability.
+- `automation/task-queue.json` remains dated 24 Nov. `asc-six-catalogue-source-extraction` and `asc-50-image-regeneration-and-visual-qa` are paused. No fresh ASC extraction or exact-current-main ASC QA was found. The 978-row historical review branch remains accessible.
+
+### Historical review package — independently re-parsed 4 Dec
+- Master CSV has 977 data rows; staging CSV has 977 data rows. Catalogue source-file counts in the master: {"ASC- Aerials (1).pdf":78,"ASC- Automotive globes (1).pdf":158,"ASC- Automotive Sensors (1).pdf":106,"ASC- Automotive Switches (1).pdf":368,"ASC- Car Mats (1).pdf":139,"ASC- Fuel Pumps (1).pdf":129}. These are historical review records, not current-main source files or customer-facing listings.
+- Staging audit: 977 rows; 977 exact ASC price labels; 0 nonblank numeric price fields; 977 `STAGED_REVIEW_ONLY`; 977 `DO_NOT_IMPORT` controls.
+- Historical baseline remains six PDFs / 72 pages and 978 physical cards: Aerials 78; Sensors 106; Switches 368; Globes 158; Car Mats 139; Fuel Pumps 129. The historical source-verification report's 144 Car Mats discrepancy remains wrong; do not revive 983 or invent five cards.
+- Pilot CSV: 49 records; 41 nonblank printed fitments; 0 nonblank technical-spec fields. The historical pilot is not a completed editorial pass for all 978 products; separate customer-description approvals are not established for all rows.
+- Image manifest: 49 samples; 0 owner-accepted; 49 owner-acceptance-pending; 49 explicitly record Get Wired watermark overlaid on source watermark. Original ASC watermark removal remains unproven/not implemented in the historical processor. All samples remain review-only. Historical inventory remains 952 photographed cards and 26 Car Mats without source photos.
+
+### QA, publication and exceptions
+- Last actual extraction remains [run 43613604557](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/43613604557), 14 Nov, SUCCESS (six files / 72 pages). Last actual 978-row validation remains [run 43613604610](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/43613604610), 14 Nov, PASS 978/978 on historical integration SHA `295d42c4285cde570a547f2c0f7586cd7a7d1edc`; neither is current-main QA.
+- No ASC customer-facing listings are evidenced on current main; all historical 978 rows are review-only. Exact staging wording remains “Price On Request due to Limited Stock and Availability”; no numeric prices or physical stock values were added.
+- Exceptions remain: Car Mats 144 vs 139 in old source report; MA648, S5-16053 and S5-16087 clipped-caption issues; M7-HY100 production-stopped; 26 Car Mats without photos; dense Globes codes require source-page transcription.
+- Separate urgent release-policy context: the handover records a 4 Dec non-production Cloudflare preview deployment containing 619 Planetworld records with numeric RRP/discounts, conflicting with the task queue's empty customer-facing product-array policy and current all-supplier Price On Request instruction. This is not an ASC listing, but is a storefront-wide policy mismatch. No change/withdrawal was attempted in this ASC run; no credit usage was independently established.
+
+### Next actions and safety
+- Keep ASC work paused until source recovery is explicitly authorised; then recover only the six approved PDFs, correct Car Mats to 139, rebuild review-only registers, verify titles/descriptions and fitments/specifications, fix original-watermark removal, visually accept 50 samples and run exact-head QA.
+- This monitor changed only `HANDOVER_CURRENT.md`. No source/product/image files, queue, PR, branch, workflow, live data, customer-facing payload, supplier activation, deployment, Axxess upload or Cloudflare-credit state was changed. Production remains **HOLD**.
