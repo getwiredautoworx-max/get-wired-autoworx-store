@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {webcrypto} from 'node:crypto';
+import {generateCollectionPin,collectionDigest,evaluateCollection} from '../supabase/functions/_shared/secure-collection.mjs';
+const secret=new Uint8Array(32).fill(19), now='2026-12-04T11:00:00Z';
+const order={id:'o1',fulfilment:'pickup',payment:{verified:true,source:'BANK_CLEARED',status:'PAID'},hold:false,fraudReview:'CLEARED',releaseStatus:'READY',ownerApproved:true,collectorId:'c1',appointmentId:'a1',currentIssuanceId:'i1',appointmentStart:'2026-12-04T10:00:00Z',appointmentEnd:'2026-12-04T12:00:00Z'};
+const pin='012345',actor={id:'staff1',authorisedRelease:true},identity={verifiedInPerson:true,collectorId:'c1',actorId:'staff1'};
+const digest=await collectionDigest({secret,orderId:order.id,collectorId:'c1',appointmentId:'a1',issuanceId:'i1',pin},webcrypto);
+const pass={orderId:'o1',collectorId:'c1',appointmentId:'a1',issuanceId:'i1',status:'ISSUED',failedAttempts:0,expiresAt:'2026-12-04T11:30:00Z',digest};
+const base={order,pass,actor,identity,pin,secret,now};
+test('PIN format and order binding',async()=>{assert.match(generateCollectionPin(webcrypto),/^\d{6}$/);assert.notEqual(digest,await collectionDigest({secret,orderId:'other',collectorId:'c1',appointmentId:'a1',issuanceId:'i1',pin},webcrypto))});
+test('verified collection consumes pass without exposing PIN',async()=>{const r=await evaluateCollection(base,webcrypto);assert.equal(r.released,true);assert.equal(r.passStatus,'CONSUMED');assert.equal(r.orderStatus,'RELEASED');assert.equal('pin' in r,false)});
+test('unverified or reversed payment, fraud hold and unauthorised staff blocked',async()=>{for(const [patch,error] of [[{order:{...order,payment:{verified:true,source:'UPLOADED_PROOF',status:'PAID'}}},/PAYMENT_NOT_VERIFIED/],[{order:{...order,payment:{...order.payment,status:'REVERSED'}}},/PAYMENT_NOT_VERIFIED/],[{order:{...order,hold:true}},/ORDER_ON_HOLD/],[{actor:{id:'other',authorisedRelease:false}},/STAFF_NOT_AUTHORISED/]])await assert.rejects(evaluateCollection({...base,...patch},webcrypto),error)});
+test('wrong PIN increments count and fifth attempt locks',async()=>{const r=await evaluateCollection({...base,pin:'111111',pass:{...pass,failedAttempts:4}},webcrypto);assert.equal(r.released,false);assert.equal(r.failedAttempts,5);assert.equal(r.passStatus,'LOCKED');await assert.rejects(evaluateCollection({...base,pass:{...pass,failedAttempts:5}},webcrypto),/PASS_LOCKED/)});
+test('expired, superseded, wrong collector and replay rejected',async()=>{for(const [patch,error] of [[{now:pass.expiresAt},/OUTSIDE_COLLECTION_WINDOW/],[{order:{...order,currentIssuanceId:'i2'}},/PASS_SUPERSEDED/],[{identity:{...identity,collectorId:'other'}},/COLLECTOR_NOT_VERIFIED/],[{pass:{...pass,status:'CONSUMED',consumedAt:now}},/PASS_NOT_ACTIVE/]])await assert.rejects(evaluateCollection({...base,...patch},webcrypto),error)});
