@@ -1,3 +1,46 @@
+# MANDATORY SESSION START — OWNER PROJECT EXECUTION STANDARDS (2026-12-04)
+
+**Read this section before every Get Wired AutoWorx project session, including resumed chats, automated checks and development work.** Read the current owner directives and latest handover checkpoints, then reconcile the actual repository and deployment state. These execution standards supplement existing owner instructions; the latest explicit owner decision controls scope.
+
+## Required execution discipline
+
+- Execution first: identify the concrete issue, implement the correction, test it, resolve failures, deploy to the authorised non-production environment, verify the actual hosted result, update the handover, close the task and proceed to the next authorised task.
+- Advance independent workstreams in parallel where safe; do not hold unrelated tasks behind an unrelated blocker. Coordinate edits to shared files and avoid conflicting deployments.
+- Reuse verified findings and prior completed work. Perform only targeted checks needed to establish current state or acceptance; do not repeat broad audits instead of implementing fixes.
+- Preserve approved store architecture, navigation, catalogue data, pricing, branding and functionality. Upgrade visual styling without replacing the approved layout. Do not create unnecessary rework, duplicate projects or branches.
+- Use standing owner authorisation for reversible, in-scope development and preview work. Do not repeatedly ask the owner to continue or approve routine steps. Escalate only genuine access blockers, material business decisions, expenditure, or required production approval.
+- Report evidence, not intentions: record exact commit, workflow run, test result and verified hosted URL where applicable. Distinguish planned, committed, running, deployed, verified and owner-accepted states. A successful workflow alone does not establish untested visual or functional acceptance.
+- Fix failed checks rather than merely listing them. If a real blocker prevents completion, record the exact attempted action, error and actionable dependency; continue other authorised work where possible.
+- Update this handover at substantive checkpoints and task closure. Keep a single canonical project and a current actionable task register. Close verified tasks; do not reopen them without new evidence or a changed owner instruction.
+- Do not claim background development is occurring unless an actual execution environment is running the work. Monitoring notifications are not implementation. Do not promise completion later or invent results, citations, files or deployment evidence.
+
+## Mistakes to avoid (owner feedback and assistant lessons)
+
+1. Repeatedly describing problems without implementing their solutions.
+2. Ending sessions at audit, planning or tool-discovery stages when an authorised implementation can proceed.
+3. Reporting the same outstanding tasks repeatedly instead of reducing the backlog.
+4. Asking the owner to repeat instructions or authorise already-approved routine work.
+5. Serialising independent tasks unnecessarily.
+6. Repeating completed audits, reopening verified tasks without evidence, and creating unnecessary rework.
+7. Replacing the approved multi-page storefront with a simplified catalogue instead of improving its shell.
+8. Publishing unreliable logo mappings, unverified images or untested navigation; treating a successful build as visual verification.
+9. Claiming tasks are complete without exact supporting evidence, or treating an active deployment as a successful deployment.
+10. Implying work is continuing between turns when no execution environment is performing it.
+11. Ignoring prior owner restrictions, changing approved pricing, or exposing internal supplier data.
+12. Providing excessive status reports, apologies or promises in place of deliverables.
+
+## Current non-negotiable project constraints
+
+- Canonical repository: getwiredautoworx-max/get-wired-autoworx-store, main. Use existing isolated Cloudflare non-production preview route for testing; production remains on hold pending explicit owner approval.
+- No unauthorised hosting credits, paid runners, or extra providers. Keep supplier source and internal procurement information out of public packages.
+- Preserve Planetworld's current 619-product review subset and approved pricing (original VAT-inclusive RRP unchanged at R1,000 or less; 5% discount strictly above R1,000). Retain Audio Connections; exclude ASC; defer Electrocity Converters until owner reauthorises/reuploads.
+- Keep the original department → brand → product type → product navigation. Deliver professional marketplace-grade usability and authentic, consistently sized brand logos; never fabricate official logos. Use a category identity where no standalone brand exists.
+- Current open correction: complete all active brand logo sourcing, local asset mapping, redeployment and desktop/mobile visual verification. Other authorised independent workstreams include Audio Connections reconciliation, search/filtering, cart/checkout, delivery/packaging, fitment, catalogue dashboard, security/performance and repository maintenance. Verify actual current state before treating any as complete.
+
+**Session acceptance:** Deliver concrete verified results whenever feasible; when unable to finish, record the precise blocker and what actually changed. The owner should not need to repeatedly say “continue.”
+
+---
+
 ## Owner decision — proceed with confirmed Planetworld products (29 November 2026 UTC)
 
 - Exclude all products with outstanding individual photo exceptions and all products in unresolved shared-image groups from the Planetworld storefront candidate. Preserve the original catalogue and workbook evidence for later recovery. These withheld listings are outside the current release scope and no longer require resolution to advance the confirmed subset.
