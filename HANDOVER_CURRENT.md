@@ -1,3 +1,5 @@
+> **MANDATORY FIRST READ (4 December 2026):** [MASTER_EXECUTION_HANDOVER.md](MASTER_EXECUTION_HANDOVER.md) is the current operational contract and execution queue. Read it first; this file preserves historical evidence and supplementary instructions. Latest explicit owner instructions take precedence. Do not execute superseded historical restrictions.
+
 # MANDATORY SESSION START — OWNER PROJECT EXECUTION STANDARDS (2026-12-04)
 
 **Read this section before every Get Wired AutoWorx project session, including resumed chats, automated checks and development work.** Read the current owner directives and latest handover checkpoints, then reconcile the actual repository and deployment state. These execution standards supplement existing owner instructions; the latest explicit owner decision controls scope.
