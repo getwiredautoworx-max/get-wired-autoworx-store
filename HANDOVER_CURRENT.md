@@ -3349,7 +3349,7 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - User's current instruction identifies the separately enabled `Advance Get Wired audio and video catalogue` task as the sole audio editor. This monitor made no audio enrichment edits and did not alter that separate task's state. The repository's older task queue still labels the underlying audio task paused/subsumed; treat that queue status as stale against the user's current direct instruction and preserve the single-worker boundary.
 
 ### Audio branch state — read-only
-- `work/audio-one-nav-current-main-2026-11-11`: exact compare against main reports 24 commits ahead / 647 behind; merge base `daf2d08f46306ee7cf576f07` is not inferred (reported exact merge base: `daf2d08f46306ee7cf576f07`). Branch is highly divergent; do not merge, rebase, or wholesale integrate.
+- `work/audio-one-nav-current-main-2026-11-11`: exact compare against main reports 24 commits ahead / 647 behind; merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`. Branch is highly divergent; do not merge, rebase, or wholesale integrate.
 - `integration/audio-video-enrichment-current-main-2026-11-13`: 8 ahead / 569 behind; merge base `4f447a37a938ed3c44a2598bbbbdbd0f7c7c1c9e`. Do not use as an integration candidate without a separate exact-head selective review.
 - OneNav compare shows pending source/enrichment changes in the expected audio override and review evidence/tests. No branch writes or product edits were made. Continue to let the separately enabled audio worker own those edits.
 
