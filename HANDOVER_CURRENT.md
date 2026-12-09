@@ -3363,3 +3363,33 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Keep both divergent audio branches out of merge/rebase operations. Any future integration must be selective and based on current main.
 - Resolve the payment-readiness gate through the approved non-production preparation path; do not change banking/payment activation or submit a live order.
 - No production deployment, Axxess upload, DNS change, live Supabase/catalogue/price/stock/active-flag write, supplier activation, publication, or release-credit expenditure occurred. Production remains **HOLD**.
+
+
+
+## ASC DAILY MONITOR — 2026-12-09 09:49 SAST
+
+### Authority, repository and comparison
+- Read order followed: `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` first, then `HANDOVER_CURRENT.md`, then `MASTER_EXECUTION_HANDOVER.md`, task queue, ASC README, PR search and historical ASC registers/manifests. No ASC Buyers Guides accessed.
+- Repository remains public. Latest commit search identifies main head `d27ee36dd530ff32e0f194ed7de676efcdbf6ec4` (commit message: `docs: correct audio branch merge-base evidence`). Its only changed file is `HANDOVER_CURRENT.md`. Immediately preceding commit `3ba02fdd416700a42f1ea507b2239dfa2c79851a` also changed only `HANDOVER_CURRENT.md`. No ASC source, product, image, task or QA changes since the 8 Dec ASC checkpoint.
+- Open PR search: 0. ASC-related PR search shows historical PRs only; #183 closed unmerged, #199 merged as historical review-package integration, #191 closed unmerged, and later ASC-related work is closed. No current ASC PR or candidate.
+- `MASTER_EXECUTION_HANDOVER.md` defers additional catalogues under P15 until initial trading readiness and specific supplier authorisation. The task queue identifies no active task/workers and keeps stock-only work paused pending explicit owner instruction. Do not resume ASC processing from this monitor.
+
+### Current-main source availability and publication
+- Fetched all six expected source PDF paths individually from `main`; all returned HTTP 404: Aerials, Automotive Sensors, Automotive Switches, Automotive Globes, Car Mats and Fuel Pumps. Current-main ASC README has historical 1 Nov upload claims, but those claims do not establish current file presence. It is stale relative to the actual paths.
+- Current-main ASC page-text and pilot-review paths also returned 404. No ASC products are published; the owner-required empty customer-facing product state remains in force. Historical registers/manifests are review-only.
+- No PR, branch, task, workflow, product payload, live data, deployment, supplier activation, Axxess upload or Cloudflare-credit action performed.
+
+### Historical source registers — fetched and parsed again from integration branch
+- Master CSV blob `3de246df967dedfdd26ed2381e4d04c7dd878bc4`: 978 data rows and 978 unique source SKUs. Distribution: Aerials 78; Sensors 106; Switches 368; Globes 158; Car Mats 139; Fuel Pumps 129. Baseline remains six PDFs / 72 pages (7, 9, 22, 11, 11, 12 respectively). These are historical review counts only.
+- Staging CSV blob `eb395ad635348b285a5d3a59390bdd3bcf5c3ef8`: 978 rows; 978 exact labels `Price On Request due to Limited Stock and Availability`; 0 nonblank numeric prices; 978 `STAGED_REVIEW_ONLY`; 978 `DO_NOT_IMPORT_WITHOUT_EXPLICIT_OWNER_APPROVAL`.
+- Car Mats discrepancy remains: older source-verification report says 144; master and staging confirm 139. Correct total is 978, not 983. Do not invent five products.
+
+### Editorial and image verification
+- No new editorial pilot file is present on current main. Latest historical handover evidence remains 50 printed product titles verified; 42 printed-fitment cells populated; 0 technical-specification fields populated. Separate customer-description approvals for all 978 are not established; 928 titles remain unverified/OCR candidates. Eight pilot products have no printed vehicle fitment.
+- Image manifest blob `da430e68d24b805888582d4d9aa7eefc15e899e1`: 50 rows, all `REVIEW_ONLY_NOT_IMPORTED` and `OWNER_ACCEPTANCE_PENDING`. Treatment text explicitly states `GET_WIRED_WATERMARK_OVERLAID_ON_SOURCE_WATERMARK`; original ASC watermark removal is not demonstrated. External caption/code masking and contact-sheet/high-resolution spot checks are recorded. Accepted samples remain 0/50. Historical image inventory: 952 photographed product cards; 26 Car Mats without source photographs.
+- Unresolved exceptions remain: Car Mats report 144 vs 139; MA648, S5-16053 and S5-16087 clipped-caption exceptions; M7-HY100 production-stopped; 26 no-photo Car Mats; dense Globes codes needing source-page transcription; remaining title/description/fitment/specification work; original watermark removal and all 50 image acceptances.
+
+### QA and next actions
+- Last actual ASC extraction: [run 43613604557](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/43613604557), 14 Nov, SUCCESS. Last actual 978-row validation: [run 43613604610](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/43613604610), 14 Nov, PASS on historical integration SHA `295d42c4285cde570a547f2c0f7586cd7a7d1edc`. No fresh current-main ASC QA.
+- If explicitly reactivated: restore only the six approved PDFs through the authorised review process; reconcile Car Mats to 139; complete remaining title/description/fitment/specification review; repair original-watermark removal; visually verify and obtain owner acceptance for all 50 samples; then run deterministic QA against the exact candidate head.
+- This monitor changed only `HANDOVER_CURRENT.md`. Production remains **HOLD**.
