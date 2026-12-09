@@ -3337,3 +3337,29 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Exceptions unchanged: Car Mats 144 vs 139 in old report; MA648, S5-16053 and S5-16087 clipped-caption exceptions; M7-HY100 production-stopped; 26 Car Mats without photographs; dense Globes codes require source-page transcription; remaining title/description/fitment/specification work; original watermark removal and all 50 image acceptances outstanding.
 - If ASC is later reactivated under explicit owner direction, recover/use only the six approved PDFs, correct Car Mats to 139, rebuild review-only registers, complete editorial and technical checks, fix original-watermark removal, visually verify/accept 50 samples, then run exact-head QA. Until then preserve historical review evidence without resuming processing or publishing.
 - This monitor changed only this handover. No source/product/image files, task queue, PR, branch, workflow, customer-facing payload, live data, supplier activation, deployment, Axxess upload or Cloudflare-credit state was changed. Production remains **HOLD**.
+
+
+
+## STOREFRONT / AUDIO COORDINATION MONITOR — 2026-12-09 08:03 SAST
+
+### Authority and current-main reconciliation
+- Read order: `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from main, then `HANDOVER_CURRENT.md`, then the mandatory `MASTER_EXECUTION_HANDOVER.md`. The 4 Dec master handover remains the current execution contract; the older `automation/task-queue.json` is historical and must not override newer direct owner instructions.
+- Canonical main exact head: `8274ca0da0815e85586721b4c3c59a9bc42d2cb1` (commit message: `docs: record 8 Dec ASC verification monitor`, committed 2026-12-08 07:44:33Z). This is newer than the prior recorded `a55b39fdcbd48cb39436beda116b9017b85d7acf`.
+- Open PR search: 0. No PR, branch, product, catalogue, preview payload, live data, deployment, or workflow mutation performed by this monitor.
+- User's current instruction identifies the separately enabled `Advance Get Wired audio and video catalogue` task as the sole audio editor. This monitor made no audio enrichment edits and did not alter that separate task's state. The repository's older task queue still labels the underlying audio task paused/subsumed; treat that queue status as stale against the user's current direct instruction and preserve the single-worker boundary.
+
+### Audio branch state — read-only
+- `work/audio-one-nav-current-main-2026-11-11`: exact compare against main reports 24 commits ahead / 647 behind; merge base `daf2d08f46306ee7cf576f07` is not inferred (reported exact merge base: `daf2d08f46306ee7cf576f07`). Branch is highly divergent; do not merge, rebase, or wholesale integrate.
+- `integration/audio-video-enrichment-current-main-2026-11-13`: 8 ahead / 569 behind; merge base `4f447a37a938ed3c44a2598bbbbdbd0f7c7c1c9e`. Do not use as an integration candidate without a separate exact-head selective review.
+- OneNav compare shows pending source/enrichment changes in the expected audio override and review evidence/tests. No branch writes or product edits were made. Continue to let the separately enabled audio worker own those edits.
+
+### Latest current-main scheduled QA
+- Browser Smoke QA [run 48135424083](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/48135424083): SUCCESS on current main SHA. Category Snapshot [run 48079208886](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/48079208886): SUCCESS.
+- Live Release Gates [run 48223116922](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/48223116922): FAILURE. Job `148028030611`, `Public HTTPS, live navigation and safe checkout`: HTTPS/routes/version-marker verification, Playwright/Chromium setup, desktop/mobile category navigation and checkout UI (without submitting a real order) all SUCCESS. The separate payment-readiness release gate FAILED. Therefore the release gate is not green and production remains HOLD; this run does not establish payment readiness.
+- No scheduled ASC extraction or audio enrichment run is evidenced in the current-main scheduled run set. Historical ASC evidence remains review-only and excluded by the master execution handover.
+
+### Next action / controls
+- Keep the audio worker as the only audio editor; monitor its next committed head and exact-head checks without duplicating edits.
+- Keep both divergent audio branches out of merge/rebase operations. Any future integration must be selective and based on current main.
+- Resolve the payment-readiness gate through the approved non-production preparation path; do not change banking/payment activation or submit a live order.
+- No production deployment, Axxess upload, DNS change, live Supabase/catalogue/price/stock/active-flag write, supplier activation, publication, or release-credit expenditure occurred. Production remains **HOLD**.
