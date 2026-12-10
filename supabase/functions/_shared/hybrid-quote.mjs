@@ -13,8 +13,9 @@ export function classifyBasket(items,confirmations,now){
   for(const [sku,quantity] of grouped){const c=confirmations.get(sku);const ready=c?.priceConfirmed===true&&c?.stockConfirmed===true&&Number.isSafeInteger(c.unitCents)&&c.unitCents>0&&Number.isSafeInteger(c.availableQuantity)&&c.availableQuantity>=quantity&&Number.isFinite(Date.parse(c.validUntil))&&Date.parse(c.validUntil)>at;(ready?confirmed:pending).push({sku,quantity,...(ready?{unitCents:c.unitCents}:{})})}
   return {confirmed,pending};
 }
-export function quoteTotals({quote,latestRevision,customerId,selection,fulfilment,verifiedDelivery,now}){
+export function quoteTotals({quote,latestRevision,customerId,selection,fulfilment,verifiedDelivery,destinationHash,now}){
   need(quote&&typeof customerId==='string'&&customerId&&quote.customerId===customerId,'FORBIDDEN');
+  need(typeof quote.id==='string'&&quote.id.length>0,'INVALID_QUOTE_ID');
   integer(quote.revision,'INVALID_REVISION',1);need(quote.revision===latestRevision,'SUPERSEDED_QUOTE');
   need(quote.status==='SENT','QUOTE_NOT_ACCEPTABLE');
   const at=timestamp(now);need(timestamp(quote.expiresAt)>at,'QUOTE_EXPIRED');
@@ -26,6 +27,7 @@ export function quoteTotals({quote,latestRevision,customerId,selection,fulfilmen
     need(!seen.has(item.lineId),'DUPLICATE_SELECTION');seen.add(item.lineId);
     const l=lines.get(item.lineId);need(l&&l.status==='CONFIRMED','LINE_UNAVAILABLE');
     need(timestamp(l.validUntil)>at,'CONFIRMATION_EXPIRED');
+    need(skuValid(l.sku),'INVALID_SKU');
     const quantity=integer(item.quantity,'INVALID_QUANTITY',1,10000);
     need(quantity<=integer(l.confirmedQuantity,'INVALID_CONFIRMED_QUANTITY',1,10000),'QUANTITY_RECONFIRMATION_REQUIRED');
     need(quantity<=integer(l.requestedQuantity,'INVALID_REQUESTED_QUANTITY',1,10000),'QUANTITY_RECONFIRMATION_REQUIRED');
@@ -38,9 +40,14 @@ export function quoteTotals({quote,latestRevision,customerId,selection,fulfilmen
   const packaging=integer(units*3500,'TOTAL_OVERFLOW');
   let delivery=0;
   if(fulfilment==='delivery'){
+    // Both hashes must come from trusted server-side canonical destination verification.
+    need(typeof destinationHash==='string'&&/^[a-f0-9]{64}$/.test(destinationHash)&&verifiedDelivery?.destinationHash===destinationHash,'DELIVERY_REQUOTE_REQUIRED');
     need(verifiedDelivery?.binding===binding&&timestamp(verifiedDelivery.validUntil)>at,'DELIVERY_REQUOTE_REQUIRED');
     delivery=integer(verifiedDelivery.amountCents,'INVALID_DELIVERY',0,100000000);
-  }else need(fulfilment==='pickup','INVALID_FULFILMENT');
+  }else {
+    need(fulfilment==='pickup','INVALID_FULFILMENT');
+    need(verifiedDelivery==null&&destinationHash==null,'UNEXPECTED_DELIVERY_QUOTE');
+  }
   return {quoteId:quote.id,revision:quote.revision,accepted,subtotalCents:subtotal,packagingCents:packaging,deliveryCents:delivery,totalCents:integer(subtotal+packaging+delivery,'TOTAL_OVERFLOW'),binding};
 }
 export function assertAcceptedTotal(snapshot,expectedCents){need(integer(expectedCents,'INVALID_ACCEPTED_TOTAL')===snapshot.totalCents,'TOTAL_CHANGED');return snapshot}
