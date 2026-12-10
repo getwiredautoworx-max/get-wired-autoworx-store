@@ -1,0 +1,33 @@
+name: Prepare approved ASC production intake
+on:
+  push:
+    branches: [main]
+    paths: ['.asc-production-intake-trigger']
+permissions:
+  contents: write
+concurrency:
+  group: asc-production-intake
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Verify approved catalogue and recover public images
+        run: python scripts/prepare-asc-production.py
+      - name: Commit approved public manifest and exact images to canonical source
+        run: |
+          set -euo pipefail
+          git config user.name "Get Wired catalogue intake"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases/asc-revision2/public-manifest.json assets/products_webp/
+          if git diff --cached --quiet; then echo "Already committed"; exit 0; fi
+          git commit -m "Prepare owner-approved ASC revision 2 production assets (354 quote-only items)"
+          git push origin HEAD:main
+      - name: Record scope
+        run: echo "ASC production source prepared; no deployment, database mutation, DNS or payment activation"
