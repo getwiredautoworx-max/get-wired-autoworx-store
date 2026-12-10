@@ -216,6 +216,31 @@ jobs:
               assert.ok(style.font>=15&&style.opacity===1,JSON.stringify(style));
             };
             await readable(frame.locator('article.product [data-product-description]').first());
+            const savingsCents=p=>Math.round(p.recommendedPrice*100)-Math.round(p.reviewPrice*100);
+            const savingLabel=c=>'R'+Math.floor(c/100).toLocaleString('en-US')+(c%100?'.'+String(c%100).padStart(2,'0'):'')+' OFF';
+            const savingsCheck=await frame.locator('body').evaluate((records)=>{
+              const g=window.gwSavings,products=window.gwProducts;
+              const matching=records.every(p=>g.amount(p)===Math.round(p.recommendedPrice*100)-Math.round(p.reviewPrice*100));
+              const rendered=[...document.querySelectorAll('article.product[data-id^="owner-confirmed-audio-"]')].every(el=>{
+                const p=products.find(p=>p.id===el.dataset.id);if(!p)return false;
+                const n=g.amount(p),tag=el.querySelector('[data-saving-cents]');
+                return n?tag?.textContent===g.label(p)&&Number(tag.dataset.savingCents)===n:!tag;
+              });
+              return {matching,rendered,discounted:records.filter(p=>g.amount(p)>0).length};
+            },data.records);
+            assert.deepEqual(savingsCheck,{matching:true,rendered:true,discounted:464});
+            const sampleDiscount=data.records.find(p=>p.discountPercent===10);
+            await frame.locator('button.headerPartSearch').click();
+            await frame.locator('#partSearchQuery').fill(sampleDiscount.modelNumber);
+            const saveResult=frame.locator('#partSearchResults .partSearchResult').filter({has:frame.locator('[data-saving-cents="'+savingsCents(sampleDiscount)+'"]')}).first();
+            await saveResult.waitFor({timeout:15000});
+            assert.equal(await saveResult.locator('[data-saving-cents]').innerText(),savingLabel(savingsCents(sampleDiscount)));
+            await saveResult.locator('[data-view-part]').click();
+            await frame.locator('#productModal.open').waitFor();
+            assert.equal(await frame.locator('#detailContent .detailPrice + .gw-discount [data-saving-cents]').innerText(),savingLabel(savingsCents(sampleDiscount)));
+            await frame.locator('#modalClose').click();
+            console.log('PLANETWORLD_EXACT_RAND_SAVINGS_PASS',viewport.width,464);
+
             const parts=(await (await page.request.get(base+'/assets/new-parts-review.json')).json()).records;
             assert.equal(parts.length,354);
             await frame.locator('#categoryGrid a[href*="ba263c9f-d038-48bd-bca0-944f3ebdc5e9"]').waitFor();
@@ -269,6 +294,15 @@ jobs:
               await price.waitFor({timeout:15000});
               assert.match(await price.innerText(),/^R[\d,.]+ incl\. VAT/);
               await readable(page.locator('article.product [data-product-description]').first());
+              const brandRecords=data.records.filter(p=>p.brand===name);
+              for(const card of await page.locator('article.product').all()){
+                const model=await card.getAttribute('data-catalogue-model');
+                const p=brandRecords.find(p=>p.modelNumber===model);
+                assert.ok(p,'Missing model '+name+' '+model);
+                const n=savingsCents(p),tag=card.locator('[data-saving-cents]');
+                assert.equal(await tag.count(),n>0?1:0);
+                if(n>0)assert.equal(await tag.innerText(),savingLabel(n));
+              }
               console.log('STOCKED_ROUTE_PRICE_OK',viewport.width,name);
             }
             await page.close();
@@ -333,4 +367,6 @@ jobs:
           cmp stocked-preview/preview-audio.html /tmp/hosted-audio.html
           curl -fLsS "$base/assets/category-tree.json?sha=$GITHUB_SHA" -o /tmp/hosted-tree.json
           cmp stocked-preview/assets/category-tree.json /tmp/hosted-tree.json
+          curl -fLsS "$base/assets/gw-savings.js?sha=$GITHUB_SHA" -o /tmp/hosted-savings.js
+          cmp stocked-preview/assets/gw-savings.js /tmp/hosted-savings.js
           echo "STOCKED_PREVIEW_VERIFIED $base/ $GITHUB_SHA"

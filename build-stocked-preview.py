@@ -189,3 +189,6 @@ print('RRP_REVIEW_PASS',len(result),'excluded',rejected)
 # Add the newly supplied parts only after the verified 619-product audio build.
 import subprocess, sys
 subprocess.run([sys.executable, str(Path(__file__).with_name('build-new-parts-preview.py'))], check=True)
+
+# Add exact rand savings after native catalogue integration.
+subprocess.run([sys.executable, str(Path(__file__).with_name('add-rand-savings.py'))], check=True)
