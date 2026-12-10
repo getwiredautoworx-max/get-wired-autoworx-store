@@ -48,7 +48,9 @@ async function run() {
       });
 
       await page.goto(base + '/index-new.html?ownerPreview=1#part-search', { waitUntil: 'domcontentloaded' });
-      await page.waitForFunction(() => Array.isArray(window.gwProducts));
+      await page.waitForFunction(requireStocked => Array.isArray(window.gwProducts) &&
+        (!requireStocked || window.gwProducts.some(product => product.public_sku === 'GWRD-001')),
+        process.env.GW_QA_REQUIRE_STOCKED === '1');
       await page.evaluate(fixtures => { window.gwProducts = fixtures; }, products);
 
       const query = page.getByRole('searchbox', { name: 'Part or vehicle search' });
@@ -57,12 +59,12 @@ async function run() {
       const partIds = () => cards.locator('[data-view-part]').evaluateAll(nodes => nodes.map(node => node.dataset.viewPart));
 
       await query.fill('gw ab12cd34');
-      assert.deepEqual(await partIds(), ['focal']);
+      assert.deepEqual(await partIds(), ['focal'], await query.inputValue());
       assert.match(await cards.first().innerText(), /Availability to confirm · R1 499,00/);
       await query.fill('PS165');
-      assert.deepEqual(await partIds(), ['focal']);
+      assert.deepEqual(await partIds(), ['focal'], await query.inputValue());
       await query.fill('Focal PS165');
-      assert.deepEqual(await partIds(), ['focal']);
+      assert.deepEqual(await partIds(), ['focal'], await query.inputValue());
       await cards.first().getByRole('button', { name: 'View Part' }).click();
       assert.match(await page.locator('#detailContent').innerText(), /PS-165/);
       await page.locator('#modalClose').click();
@@ -70,7 +72,7 @@ async function run() {
       await query.fill('Volkswagen Polo 2018');
       assert.deepEqual(await partIds(), ['focal', 'title-only']);
       await vehicleMode.check();
-      assert.deepEqual(await partIds(), ['focal']);
+      assert.deepEqual(await partIds(), ['focal'], await query.inputValue());
       assert.match(await cards.first().innerText(), /Listed application: Volkswagen Polo 2018 · Confirm fitment before ordering/);
       await query.fill('Volkswagen Corolla 2018');
       assert.equal(await cards.count(), 0, 'Terms from separate vehicle applications must not combine');

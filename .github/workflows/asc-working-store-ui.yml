@@ -2,7 +2,7 @@ name: Verify stocked working-store search and header
 on:
   push:
     branches: [approved-storefront-preview-trigger]
-    paths: ['.asc-working-store-ui', '.github/workflows/asc-working-store-ui.yml']
+    paths: ['.asc-working-store-ui', '.github/workflows/asc-working-store-ui.yml', 'tests/part-search-browser-qa.cjs']
 permissions:
   contents: read
   actions: read
@@ -42,7 +42,7 @@ jobs:
           trap 'kill "$server_pid"' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
           if ! (node tests/asc-working-store-browser.mjs &&
-                GW_QA_BASE=http://127.0.0.1:8766 node tests/part-search-browser-qa.cjs) > /tmp/gw-browser.log 2>&1; then
+                GW_QA_REQUIRE_STOCKED=1 GW_QA_BASE=http://127.0.0.1:8766 node tests/part-search-browser-qa.cjs) > /tmp/gw-browser.log 2>&1; then
             cat /tmp/gw-browser.log
             while IFS= read -r line; do printf '::error::%s\n' "$line"; done < <(head -20 /tmp/gw-browser.log)
             exit 1
