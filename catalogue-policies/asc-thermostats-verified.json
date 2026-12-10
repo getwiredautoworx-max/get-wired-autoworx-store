@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sourceRecords": 313,
   "retainedCount": 179,
   "retainedBySource": {
@@ -458,7 +458,7 @@
     ]
   ],
   "policy": {
-    "department": "Engine & Cooling Spares",
+    "department": "Engine Spares",
     "preserveFilteredWorkbookCategoryMapping": true,
     "importOnlyPinnedFilteredArchives": true,
     "requireExactSkuAllowlist": true,
@@ -468,6 +468,35 @@
     "excludeOriginalUnfilteredArchives": true,
     "priceDisplay": "Price On Request due to Limited Stock and Availability",
     "hideSupplierCodes": true,
-    "noProductionActivation": true
+    "noProductionActivation": true,
+    "independentSiblingCategories": true,
+    "doNotCreateCombinedThermostatCategory": true
+  },
+  "department": {
+    "id": "owner-engine-spares",
+    "name": "Engine Spares",
+    "reuseMatchingExistingDepartment": true
+  },
+  "categoryRouting": [
+    {
+      "sourceCategory": "Thermostats & Cooling Components",
+      "id": "owner-thermostats",
+      "name": "Thermostats",
+      "parent": "owner-engine-spares",
+      "retainedCount": 117,
+      "preserveSourceSubcategories": true
+    },
+    {
+      "sourceCategory": "Thermostat Housings & Covers",
+      "id": "owner-thermostat-housings",
+      "name": "Thermostat Housings",
+      "parent": "owner-engine-spares",
+      "retainedCount": 62,
+      "preserveSourceSubcategories": true
+    }
+  ],
+  "displayCategoryCounts": {
+    "Thermostats": 117,
+    "Thermostat Housings": 62
   }
 }
