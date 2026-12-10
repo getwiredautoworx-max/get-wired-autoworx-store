@@ -1,0 +1,40 @@
+name: Verify hosted ASC working-store package
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.asc-working-store-verify']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .asc-working-store-verify
+            scripts/verify-asc-working-store-hosted.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-working-store-candidate
+          run-id: 48587603441
+          github-token: ${{ github.token }}
+          path: release
+      - name: Check the existing immutable preview and alias without redeploying
+        run: |
+          set -euo pipefail
+          expected=$(jq -er '.commit' .asc-working-store-verify)
+          jq -e --arg expected "$expected" 'select(.commit == $expected)' release/release-manifest.json >/dev/null
+          immutable=$(jq -er '.immutable' .asc-working-store-verify)
+          if ! python scripts/verify-asc-working-store-hosted.py release/release-manifest.json "$immutable" https://approved-storefront-preview.get-wired-autoworx-store.pages.dev > /tmp/gw-hosted-verification.log 2>&1; then
+            cat /tmp/gw-hosted-verification.log
+            printf '::error::%s\n' "$(tail -n 1 /tmp/gw-hosted-verification.log)"
+            exit 1
+          fi
+          cat /tmp/gw-hosted-verification.log

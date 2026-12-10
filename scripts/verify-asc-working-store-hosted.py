@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.error import URLError
@@ -50,8 +51,14 @@ def main():
     if manifest["preview_only"] is not True:
         raise ValueError("Expected a preview-only manifest")
     files = manifest["files"]
+    archive_path = args.manifest.with_name("Get-Wired-AutoWorx-Axxess-full-store.zip")
+    if hashlib.sha256(archive_path.read_bytes()).hexdigest() != manifest["zip_sha256"]:
+        raise ValueError("Package archive does not match the manifest")
+    with zipfile.ZipFile(archive_path) as archive:
+        parts = json.loads(archive.read("assets/new-parts-review.json"))["records"]
+    expected_images = {row["imageUrl"] for row in parts}
     images = {name for name in files if name.startswith("assets/new-parts/") and name.endswith(".webp")}
-    if len(images) != manifest["asc"] or not ROUTES <= files.keys():
+    if len(parts) != manifest["asc"] or len(expected_images) != len(parts) or not expected_images <= images or not ROUTES <= files.keys():
         raise ValueError("Package is missing ASC assets or required storefront routes")
     for base in args.preview:
         # Verify the build marker before scheduling the full image comparison.
