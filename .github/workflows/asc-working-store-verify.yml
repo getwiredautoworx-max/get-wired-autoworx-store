@@ -34,7 +34,7 @@ jobs:
           immutable=$(jq -er '.immutable' .asc-working-store-verify)
           if ! python scripts/verify-asc-working-store-hosted.py release/release-manifest.json "$immutable" https://approved-storefront-preview.get-wired-autoworx-store.pages.dev > /tmp/gw-hosted-verification.log 2>&1; then
             cat /tmp/gw-hosted-verification.log
-            while IFS= read -r line; do printf '::error::%s\n' "\$line"; done < <(sed -n '/^Build marker check /p;/^ValueError:/p' /tmp/gw-hosted-verification.log)
+            while IFS= read -r line; do printf '::error::%s\n' "$line"; done < <(sed -n '/^Build marker check /p;/^ValueError:/p' /tmp/gw-hosted-verification.log)
             exit 1
           fi
           cat /tmp/gw-hosted-verification.log
