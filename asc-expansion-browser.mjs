@@ -13,7 +13,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
  await page.goto(base+'/owner-preview.html');
  const frame=page.frameLocator('iframe').first();
  await frame.locator('#categoryGrid a[href*="owner-workshop-tools"]').waitFor({timeout:30000});
- assert.equal(await frame.locator('#categoryGrid .rootCategoryLink').count(),6);
+ assert.equal(await frame.locator('#categoryGrid .rootCategoryLink').count(),7);
  assert.equal(await frame.locator('body').evaluate(()=>window.gwProducts.length),parts.length+619);
  for(const p of parts.filter((x,i,arr)=>arr.findIndex(y=>y.category===x.category)===i)){
    await page.goto(base+'/index-new.html?ownerPreview=1');
@@ -29,10 +29,11 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
    assert.equal(await page.locator('#productCount').innerText(),parts.filter(x=>x.categoryId===p.categoryId).length+' products');
    await page.locator('article.product img').first().evaluate(img=>img.decode());
  }
+ const hasProducts=id=>tree.some(x=>x.id===id&&x.direct_active_products>0)||tree.some(x=>x.parent_id===id&&hasProducts(x.id));
  for(const c of tree.filter(c=>c.nativeBranch)){
    await page.goto(base+'/preview-category.html?id='+c.id);
    await page.locator('#grid a.card').first().waitFor({timeout:30000});
-   assert.equal(await page.locator('#grid a.card').count(),tree.filter(x=>x.parent_id===c.id&&(x.direct_active_products>0||tree.some(y=>y.parent_id===x.id&&y.direct_active_products>0))).length,c.name);
+   assert.equal(await page.locator('#grid a.card').count(),tree.filter(x=>x.parent_id===c.id&&hasProducts(x.id)).length,c.name);
  }
  for(const id of ['owner-marine','owner-trailer-towing']){await page.goto(base+'/preview-category.html?id='+id);await page.locator('#grid a.card').first().waitFor();assert.equal(await page.locator('#grid a.card').count(),tree.filter(x=>x.parent_id===id&&x.direct_active_products>0).length);}
  await page.close();

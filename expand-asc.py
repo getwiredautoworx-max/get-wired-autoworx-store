@@ -9,7 +9,7 @@ from reconcile_asc_helpers import clean,slug,sha,STOP,PRICE,replace
 C=json.loads(Path('asc-expansion-source.json').read_text())
 root=Path('source/suppliers/ASC')
 actual={p.name for p in root.glob('*.zip')}
-assert actual==set(C['files']) and len({x['sha'] for x in C['files'].values()})==len(actual)==26
+assert actual==set(C['files']) and len({x['sha'] for x in C['files'].values()})==len(actual)==29
 for n,pin in C['files'].items():
     raw=(root/n).read_bytes()
     assert len(raw)==pin['size'] and hashlib.sha1(('blob %d\0'%len(raw)).encode()+raw).hexdigest()==pin['sha'],n
@@ -44,7 +44,7 @@ for n in sorted(actual-set(C['incomplete'])):
 # The old and new sources are processed in canonical order so existing identities win.
 old=[n for n in books if not any(g['match'] in n for g in C['groups'])]
 new=[n for g in C['groups'] for n in books if g['match'] in n]
-assert len(old)==8 and len(new)==3
+assert len(old)==8 and len(new)==5
 for n in old+new:
     wb=load_workbook(io.BytesIO(books[n]),read_only=True,data_only=True)
     for v in wb['SKU Cross-Reference'].values:
@@ -56,7 +56,7 @@ for n in old+new:
             overlaps[s]=all_codes[code]
         else:all_codes[code]=s
     wb.close()
-assert len(all_skus)==1993 and overlaps==C['overlaps'] and len(all_codes)==1982
+assert len(all_skus)==2338 and overlaps==C['overlaps'] and len(all_codes)==2325
 assert base_skus<=all_skus
 policy=json.loads(Path('source/catalogue-policies/asc-marine-trailer-towing.json').read_text())['skuMapping'];assert len(policy)==377
 treepath=out/'assets/category-tree.json';tree=json.loads(treepath.read_text());cats=tree['categories'];by={c['id']:c for c in cats}
@@ -71,6 +71,7 @@ CARE='f98e7589-20a0-4825-9707-2680d29e5cb6'
 EXT='9bbc3d8e-5c54-4a36-839d-7658a681ac31'
 assert EXT in by and by[EXT]['parent_id']==CARE
 roots={'Marine':'owner-marine','Trailer & Towing':'owner-trailer-towing'}
+BODY='owner-body-exterior-spares'
 held={};counts=Counter();corrected=[];jobs=[];new_skus=set();image_seen={};new_rows=[]
 pack_ocr={'IL':'1L','SL':'5L','SOOML':'500ML','7S50ML':'750ML','1S5OML':'150ML','7S5ML':'75ML','7T50ML':'750ML','SO0OML':'500ML','S0OML':'500ML','1IL':'1L'}
 ocr_pattern=re.compile(r'(?<![A-Za-z0-9])(?:'+ '|'.join(sorted(map(re.escape,pack_ocr),key=len,reverse=True))+r')(?![A-Za-z0-9])',re.I)
@@ -118,8 +119,16 @@ for g in C['groups']:
             if sku in {'GWWC-081','GWWC-106'}:reason='Shared photo applicability'
             elif qa[sku]-{'Identical Description for Distinct SKUs'}:reason='Source image review'
             elif d['Verification Status']!='Verified' and not qa[sku]:reason='Unspecified review'
+        elif sku.startswith('GWPC-'):
+            if qa[sku]-{'Identical Description for Distinct SKUs'}:reason='Source review required'
+            elif d['Verification Status']!='Verified' and not qa[sku]:reason='Unspecified review'
+        elif sku.startswith('GWMR-'):
+            if sku in {'GWMR-088','GWMR-089'} and re.search(r'2015\s*[-–]\s*2017',clean(d['Product Description'])):pass
+            elif d['Verification Status']!='Verified':reason='Source review required'
         elif d['Verification Status']!='Verified':reason='Source review required'
         if sku in {'GWLC-066','GWLC-067'}:reason='Battery acid handling and SDS'
+        if sku in {'GWPC-042','GWPC-089','GWPC-090','GWMR-068'}:reason='Critical dimension or unusable image review'
+        if sku=='GWMT-174':reason='Unverified lock dimension'
         if sku in {'GWLC-021','GWMT-198','GWMT-311','GWMT-312'}:reason='Conflicting or malformed critical rating'
         if sku.startswith('GWLC-') and not reason:
             # Repair only OCR tokens corroborated by an unambiguous correct capacity elsewhere
@@ -153,6 +162,10 @@ for g in C['groups']:
             title=sub.split(' Wheel Covers')[0]+' '+title
         elif sku.startswith('GWLC-'):
             category='Lubricants, Chemicals & Cleaning Equipment';cid='owner-lubricants-cleaning';parent=CARE
+        elif sku.startswith('GWMR-'):
+            category='Mirrors';cid='owner-mirrors';parent=BODY;node(BODY,'Body & Exterior Spares',None,rel)['nativeBranch']=True
+        elif sku.startswith('GWPC-'):
+            category='Automotive Panel Clips';cid='owner-panel-clips';parent=BODY;node(BODY,'Body & Exterior Spares',None,rel)['nativeBranch']=True
         else:
             m=policy[sku];assert m['subcategory']==sub
             category=m['department'];cid=m['departmentId'];parent=None;assert roots[category]==cid
@@ -161,11 +174,15 @@ for g in C['groups']:
         c=node(leaf,sub,cid,rel);c['nativeParts']=True;c['direct_active_products']+=1
         specs={k:safe(d.get(k)) for k in ('Technical Specifications','Dimensions','Voltage','Wattage','Product Type') if safe(d.get(k))}
         fit={k:safe(d.get(k)) for k in ('Vehicle Make','Vehicle Model','Vehicle Year Range','Engine Compatibility') if safe(d.get(k))}
+        if sku.startswith('GWPC-'):
+            # Panel-clip dimensions and pack counts must not be presented as engines or wattage.
+            fit.pop('Engine Compatibility',None);specs.pop('Wattage',None)
+        if sku=='GWMR-128':fit.pop('Engine Compatibility',None)
         new_rows.append({'publicSku':sku,'category':category,'subcategory':sub,'categoryId':leaf,'title':title,'description':desc,'brand':safe(d['Brand']),'specifications':specs,'fitment':fit,'imageUrl':rel,'priceDisplay':PRICE,'availabilityDisplay':'Availability to confirm','warranty':'Product specific warranty'})
         new_skus.add(sku);counts[category]+=1;jobs.append((rel,raw))
     assert seen==set(cross) and len(seen)==g['source'] and used=={n for n in members if n.endswith('.png')}
     wb.close()
-assert len(new_rows)+len(held)==736 and len(new_skus)==len(new_rows) and counts['Wheel Covers']==85
+assert len(new_rows)+len(held)==1081 and len(new_skus)==len(new_rows) and counts['Wheel Covers']==85
 assert all(k in held for k in overlaps)
 def convert(job):
     rel,raw=job;dest=out/rel;dest.parent.mkdir(parents=True,exist_ok=True)
@@ -179,12 +196,12 @@ assert all((out/p['imageUrl']).is_file() for p in rows)
 data['records']=sorted(rows,key=lambda p:p['publicSku']);payload.write_text(json.dumps(data,ensure_ascii=False))
 treepath.write_text(json.dumps(tree,ensure_ascii=False))
 f=out/'index-new.html';h=f.read_text()
-h=replace(h,"'owner-workshop-tools'];","'owner-workshop-tools','owner-marine','owner-trailer-towing'];");f.write_text(h)
+h=replace(h,"'owner-workshop-tools'];","'owner-workshop-tools','owner-marine','owner-trailer-towing','owner-body-exterior-spares'];");f.write_text(h)
 f=out/'preview-category.html';h=f.read_text()
-h=replace(h,"['Workshop Tools & Equipment','owner-workshop-tools']];","['Workshop Tools & Equipment','owner-workshop-tools'],['Marine','owner-marine'],['Trailer & Towing','owner-trailer-towing']];");f.write_text(h)
+h=replace(h,"['Workshop Tools & Equipment','owner-workshop-tools']];","['Workshop Tools & Equipment','owner-workshop-tools'],['Marine','owner-marine'],['Trailer & Towing','owner-trailer-towing'],['Body & Exterior Spares','owner-body-exterior-spares']];");f.write_text(h)
 marker['commit']=os.environ['GITHUB_SHA']
-marker['new_parts']={'source_records':1993,'review_records':len(rows),'withheld':1993-len(rows),'categories':dict(Counter(p['category'] for p in rows)),'total_native_products':total,'catalogue_sha256':sha(payload.read_bytes())}
+marker['new_parts']={'source_records':2338,'review_records':len(rows),'withheld':2338-len(rows),'categories':dict(Counter(p['category'] for p in rows)),'total_native_products':total,'catalogue_sha256':sha(payload.read_bytes())}
 (out/'qa-build-result.json').write_text(json.dumps(marker))
-summary={'source_archives':26,'complete_groups':11,'new_source':736,'new_retained':len(new_rows),'new_withheld':len(held),'new_counts':dict(counts),'reasons':dict(Counter(held.values())),'corroborated_ocr_repairs':len(corrected),'total':total,'asc':len(rows),'audio':619,'incomplete_groups':['Mirrors','Panel Clips']}
+summary={'source_archives':29,'complete_groups':13,'new_source':1081,'new_retained':len(new_rows),'new_withheld':len(held),'new_counts':dict(counts),'reasons':dict(Counter(held.values())),'corroborated_ocr_repairs':len(corrected),'total':total,'asc':len(rows),'audio':619,'incomplete_groups':[]}
 print('ASC_EXPANSION_RESULT',json.dumps(summary),flush=True)
 Path('expansion-audit.json').write_text(json.dumps({**summary,'withheld_skus':held,'corrected_skus':corrected},indent=2))
