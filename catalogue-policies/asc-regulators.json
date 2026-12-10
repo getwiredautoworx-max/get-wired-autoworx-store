@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "source": {
+    "filename": "Get_Wired_Regulators_Store_Upload.zip",
+    "sha256": "f7482009c902d90750d3ad8b065116a473c0b67587c26e4ca2f021766e64df8b",
+    "sourceRecords": 156,
+    "parts": [
+      {
+        "filename": "ASC_Regulators_Part1.zip",
+        "gitBlob": "f8823a3edccb7c073af3d2d16ebe4f4f3b5d2478",
+        "bytes": 18168359
+      },
+      {
+        "filename": "ASC_Regulators_Part2.zip",
+        "gitBlob": "fc39ddafbc390fd3a3c766641ccc968ad18fdf91",
+        "bytes": 18201912
+      }
+    ]
+  },
+  "routing": [
+    {
+      "sourceSubcategory": "Alternator Voltage Regulators",
+      "department": "Auto Electrical Spares",
+      "category": "Alternator Voltage Regulators",
+      "sourceCount": 101
+    },
+    {
+      "sourceSubcategory": "Regulator Harnesses",
+      "department": "Auto Electrical Spares",
+      "category": "Regulator Harnesses",
+      "sourceCount": 1
+    },
+    {
+      "sourceSubcategory": "Window Regulators",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCount": 22
+    },
+    {
+      "sourceSubcategory": "Window Regulator Handles & Clips",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulator Handles & Clips",
+      "sourceCount": 26
+    },
+    {
+      "sourceSubcategory": "Marine Regulator / Rectifiers",
+      "department": "Marine",
+      "category": "Marine Regulator / Rectifiers",
+      "sourceCount": 2
+    },
+    {
+      "sourceSubcategory": "Gas & Pressure Regulators",
+      "department": "Camping & Outdoors",
+      "category": "Gas & Pressure Regulators",
+      "sourceCount": 4,
+      "sku": [
+        "GWRG-152",
+        "GWRG-153",
+        "GWRG-154",
+        "GWRG-155"
+      ],
+      "status": "HOLD_PENDING_SAFETY_SPECIFICATIONS"
+    }
+  ],
+  "canonicalDuplicates": {
+    "GWRG-125": "GWPC-131"
+  },
+  "policy": {
+    "preserveOriginalWorkbook": true,
+    "verifySourceSubcategoriesAndArchiveHashes": true,
+    "excludeMissingImagesDiscontinuedAndUnresolvedSafetySpecifications": true,
+    "allowGenericDescriptionsWhenIdentityEstablished": true,
+    "noAutomaticPublication": true,
+    "hideEmptyDepartments": true
+  }
+}
