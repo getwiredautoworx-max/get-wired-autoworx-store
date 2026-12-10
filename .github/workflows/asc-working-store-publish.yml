@@ -1,0 +1,90 @@
+name: Publish verified ASC working-store package
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.asc-working-store-publish']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .asc-working-store-publish
+            scripts/assemble-asc-working-store.py
+            scripts/verify-asc-working-store-hosted.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the exact successful candidate
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run_id=$(jq -er '.run | select(type == "number")' .asc-working-store-publish)
+          sha=$(jq -er '.commit | select(test("^[a-f0-9]{40}$"))' .asc-working-store-publish)
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" |
+            jq -e --arg sha "$sha" 'select(.head_sha == $sha and .head_branch == "approved-storefront-preview-trigger" and .conclusion == "success" and .path == ".github/workflows/asc-working-store-candidate.yml")' >/dev/null
+          echo "run=$run_id" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-working-store-candidate
+          run-id: ${{ steps.candidate.outputs.run }}
+          github-token: ${{ github.token }}
+          path: release
+      - name: Restore and verify the approved package bytes
+        env:
+          CANDIDATE_SHA: ${{ steps.candidate.outputs.sha }}
+        run: |
+          python -B - <<'PY'
+          import io
+          import os
+          import runpy
+          import zipfile
+          from pathlib import Path
+
+          api = runpy.run_path("scripts/assemble-asc-working-store.py")
+          release = Path("release")
+          manifest = api["load"](release / "release-manifest.json")
+          api["require"](manifest["commit"] == os.environ["CANDIDATE_SHA"] and manifest["preview_only"] is True,
+                         "Unexpected candidate package")
+          content = (release / api["ARCHIVE"]).read_bytes()
+          api["require"](api["digest"](content) == manifest["zip_sha256"], "Unexpected release archive hash")
+          files = manifest["files"]
+          with zipfile.ZipFile(io.BytesIO(content)) as archive:
+              api["require"](len(archive.namelist()) == len(files) and set(archive.namelist()) == set(files),
+                             "Unexpected release entries")
+              for name, expected in files.items():
+                  target = Path("stocked-preview") / api["safe_path"](name)
+                  data = archive.read(name)
+                  api["require"](api["digest"](data) == expected, f"Unexpected release asset hash: {name}")
+                  if name != ".htaccess":
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(data)
+          PY
+      - name: Deploy existing Cloudflare working-store preview
+        id: cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+          gitHubToken: ${{ github.token }}
+      - name: Verify immutable deployment and working-store alias
+        env:
+          IMMUTABLE_URL: ${{ steps.cloudflare.outputs.deployment-url }}
+        run: |
+          set -euo pipefail
+          test -n "$IMMUTABLE_URL"
+          python scripts/verify-asc-working-store-hosted.py release/release-manifest.json "$IMMUTABLE_URL" https://approved-storefront-preview.get-wired-autoworx-store.pages.dev
