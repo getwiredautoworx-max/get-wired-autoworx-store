@@ -1,0 +1,485 @@
+{
+  "version": 1,
+  "source": {
+    "filename": "Get_Wired_Automotive_Electrical_Ignition_Store_Upload(1).zip",
+    "originalPdf": "Automotive- Electrical-Igition.pdf",
+    "bytes": 34546327,
+    "gitBlob": "aadf5451d7964ab741cfb50a491924048cbd1f54",
+    "sha256": "594d04c057c8cffeb341e78c1dd44bd4f1abe03022cbe94941203eac6b4d458b",
+    "records": 216
+  },
+  "packages": [
+    {
+      "filename": "ASC_Automotive_Electrical_Ignition_Part1.zip",
+      "bytes": 17273376,
+      "gitBlob": "217a0e56139082e0f1bcf0f279f27658d21d56a7",
+      "images": 108,
+      "workbook": true
+    },
+    {
+      "filename": "ASC_Automotive_Electrical_Ignition_Part2.zip",
+      "bytes": 17272973,
+      "gitBlob": "df5de26aacb599baf0b5422396d04c4222e8ad79",
+      "images": 108,
+      "workbook": false
+    }
+  ],
+  "existingIdentityMatches": {
+    "GWIG-001": [
+      "GWCS-001"
+    ],
+    "GWIG-002": [
+      "GWCS-028"
+    ],
+    "GWIG-003": [
+      "GWCS-045"
+    ],
+    "GWIG-004": [
+      "GWCS-052"
+    ],
+    "GWIG-005": [
+      "GWCS-063"
+    ],
+    "GWIG-006": [
+      "GWCS-088"
+    ],
+    "GWIG-007": [
+      "GWCS-053"
+    ],
+    "GWIG-008": [
+      "GWCS-074"
+    ],
+    "GWIG-009": [
+      "GWCS-089"
+    ],
+    "GWIG-010": [
+      "GWCS-090"
+    ],
+    "GWIG-011": [
+      "GWCS-091"
+    ],
+    "GWIG-012": [
+      "GWCS-002"
+    ],
+    "GWIG-013": [
+      "GWCS-056"
+    ],
+    "GWIG-014": [
+      "GWCS-077"
+    ],
+    "GWIG-015": [
+      "GWCS-057"
+    ],
+    "GWIG-016": [
+      "GWCS-058"
+    ],
+    "GWIG-017": [
+      "GWCS-059"
+    ],
+    "GWIG-018": [
+      "GWCS-003"
+    ],
+    "GWIG-020": [
+      "GWCS-117"
+    ],
+    "GWIG-021": [
+      "GWCS-034"
+    ],
+    "GWIG-022": [
+      "GWCS-122"
+    ],
+    "GWIG-023": [
+      "GWCS-065"
+    ],
+    "GWIG-024": [
+      "GWCS-004"
+    ],
+    "GWIG-025": [
+      "GWCS-123"
+    ],
+    "GWIG-026": [
+      "GWCS-124"
+    ],
+    "GWIG-027": [
+      "GWCS-060"
+    ],
+    "GWIG-028": [
+      "GWCS-139"
+    ],
+    "GWIG-029": [
+      "GWCS-078"
+    ],
+    "GWIG-030": [
+      "GWCS-140"
+    ],
+    "GWIG-031": [
+      "GWCS-141"
+    ],
+    "GWIG-032": [
+      "GWCS-007"
+    ],
+    "GWIG-033": [
+      "GWCS-092"
+    ],
+    "GWIG-034": [
+      "GWCS-143"
+    ],
+    "GWIG-035": [
+      "GWCS-079"
+    ],
+    "GWIG-036": [
+      "GWCS-108"
+    ],
+    "GWIG-037": [
+      "GWCS-008"
+    ],
+    "GWIG-038": [
+      "GWCS-066"
+    ],
+    "GWIG-039": [
+      "GWCS-109"
+    ],
+    "GWIG-040": [
+      "GWCS-093"
+    ],
+    "GWIG-041": [
+      "GWCS-171"
+    ],
+    "GWIG-042": [
+      "GWCS-067"
+    ],
+    "GWIG-044": [
+      "GWCS-118"
+    ],
+    "GWIG-045": [
+      "GWCS-080"
+    ],
+    "GWIG-046": [
+      "GWCS-128",
+      "GWRD-061"
+    ],
+    "GWIG-047": [
+      "GWCS-176",
+      "GWSZ-057"
+    ],
+    "GWIG-048": [
+      "GWCS-177",
+      "GWSZ-058"
+    ],
+    "GWIG-049": [
+      "GWCS-172"
+    ],
+    "GWIG-050": [
+      "GWCS-014"
+    ],
+    "GWIG-051": [
+      "GWCS-085"
+    ],
+    "GWIG-053": [
+      "GWCS-015"
+    ],
+    "GWIG-054": [
+      "GWCS-016"
+    ],
+    "GWIG-055": [
+      "GWCS-017"
+    ],
+    "GWIG-056": [
+      "GWCS-096"
+    ],
+    "GWIG-057": [
+      "GWCS-018"
+    ],
+    "GWIG-058": [
+      "GWCS-097"
+    ],
+    "GWIG-060": [
+      "GWCS-049"
+    ],
+    "GWIG-061": [
+      "GWCS-062"
+    ],
+    "GWIG-062": [
+      "GWCS-042"
+    ],
+    "GWIG-063": [
+      "GWCS-099"
+    ],
+    "GWIG-064": [
+      "GWCS-100"
+    ],
+    "GWIG-065": [
+      "GWCS-149"
+    ],
+    "GWIG-066": [
+      "GWCS-101"
+    ],
+    "GWIG-067": [
+      "GWCS-069"
+    ],
+    "GWIG-068": [
+      "GWCS-182"
+    ],
+    "GWIG-069": [
+      "GWCS-150"
+    ],
+    "GWIG-070": [
+      "GWCS-102"
+    ],
+    "GWIG-071": [
+      "GWCS-133",
+      "GWRD-067"
+    ],
+    "GWIG-072": [
+      "GWCS-134",
+      "GWRD-068"
+    ],
+    "GWIG-073": [
+      "GWCS-178",
+      "GWSZ-059"
+    ],
+    "GWIG-074": [
+      "GWCS-184"
+    ],
+    "GWIG-075": [
+      "GWCS-170"
+    ],
+    "GWIG-077": [
+      "GWCS-137",
+      "GWRD-072"
+    ],
+    "GWIG-078": [
+      "GWCS-179",
+      "GWSZ-061"
+    ],
+    "GWIG-079": [
+      "GWCS-188"
+    ],
+    "GWIG-093": [
+      "GWSW-001"
+    ],
+    "GWIG-094": [
+      "GWSW-003"
+    ],
+    "GWIG-095": [
+      "GWSW-004"
+    ],
+    "GWIG-097": [
+      "GWSW-005"
+    ],
+    "GWIG-098": [
+      "GWSW-007"
+    ],
+    "GWIG-099": [
+      "GWSW-008"
+    ],
+    "GWIG-100": [
+      "GWSW-009"
+    ],
+    "GWIG-101": [
+      "GWSW-010"
+    ],
+    "GWIG-102": [
+      "GWSW-011"
+    ],
+    "GWIG-103": [
+      "GWSW-012"
+    ],
+    "GWIG-106": [
+      "GWSW-017"
+    ],
+    "GWIG-107": [
+      "GWSW-018"
+    ],
+    "GWIG-108": [
+      "GWSW-019"
+    ],
+    "GWIG-109": [
+      "GWSW-020"
+    ],
+    "GWIG-113": [
+      "GWSW-024"
+    ],
+    "GWIG-115": [
+      "GWSW-038"
+    ],
+    "GWIG-116": [
+      "GWSW-039"
+    ],
+    "GWIG-118": [
+      "GWSW-044"
+    ],
+    "GWIG-120": [
+      "GWSW-028"
+    ],
+    "GWIG-121": [
+      "GWSW-029"
+    ],
+    "GWIG-122": [
+      "GWSW-030"
+    ],
+    "GWIG-123": [
+      "GWSW-033"
+    ],
+    "GWIG-127": [
+      "GWSW-036"
+    ],
+    "GWIG-128": [
+      "GWSW-037"
+    ],
+    "GWIG-129": [
+      "GWSW-045"
+    ],
+    "GWIG-130": [
+      "GWSW-046"
+    ],
+    "GWIG-131": [
+      "GWSW-048"
+    ],
+    "GWIG-132": [
+      "GWSW-049"
+    ],
+    "GWIG-133": [
+      "GWSW-050"
+    ],
+    "GWIG-134": [
+      "GWSW-051"
+    ],
+    "GWIG-138": [
+      "GWSW-002"
+    ]
+  },
+  "additionalHolds": {
+    "GWIG-043": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-059": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-086": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-104": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-105": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-111": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-112": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-117": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-135": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-139": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-152": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-153": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-155": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-167": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-168": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-170": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-188": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-191": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-202": "Unresolved fitment/description or visually incomplete image; source verification required",
+    "GWIG-210": "Unresolved fitment/description or visually incomplete image; source verification required"
+  },
+  "candidateSkuAllowlist": [
+    "GWIG-019",
+    "GWIG-052",
+    "GWIG-076",
+    "GWIG-080",
+    "GWIG-081",
+    "GWIG-082",
+    "GWIG-083",
+    "GWIG-084",
+    "GWIG-085",
+    "GWIG-087",
+    "GWIG-088",
+    "GWIG-089",
+    "GWIG-090",
+    "GWIG-091",
+    "GWIG-092",
+    "GWIG-096",
+    "GWIG-110",
+    "GWIG-114",
+    "GWIG-119",
+    "GWIG-124",
+    "GWIG-125",
+    "GWIG-126",
+    "GWIG-136",
+    "GWIG-137",
+    "GWIG-140",
+    "GWIG-141",
+    "GWIG-142",
+    "GWIG-143",
+    "GWIG-144",
+    "GWIG-145",
+    "GWIG-146",
+    "GWIG-147",
+    "GWIG-148",
+    "GWIG-149",
+    "GWIG-150",
+    "GWIG-151",
+    "GWIG-154",
+    "GWIG-156",
+    "GWIG-157",
+    "GWIG-158",
+    "GWIG-159",
+    "GWIG-160",
+    "GWIG-161",
+    "GWIG-162",
+    "GWIG-163",
+    "GWIG-164",
+    "GWIG-165",
+    "GWIG-166",
+    "GWIG-169",
+    "GWIG-171",
+    "GWIG-172",
+    "GWIG-173",
+    "GWIG-174",
+    "GWIG-175",
+    "GWIG-176",
+    "GWIG-177",
+    "GWIG-178",
+    "GWIG-179",
+    "GWIG-180",
+    "GWIG-181",
+    "GWIG-182",
+    "GWIG-183",
+    "GWIG-184",
+    "GWIG-185",
+    "GWIG-186",
+    "GWIG-187",
+    "GWIG-189",
+    "GWIG-190",
+    "GWIG-192",
+    "GWIG-193",
+    "GWIG-194",
+    "GWIG-195",
+    "GWIG-196",
+    "GWIG-197",
+    "GWIG-198",
+    "GWIG-199",
+    "GWIG-200",
+    "GWIG-201",
+    "GWIG-203",
+    "GWIG-204",
+    "GWIG-205",
+    "GWIG-206",
+    "GWIG-207",
+    "GWIG-208",
+    "GWIG-209",
+    "GWIG-211",
+    "GWIG-212",
+    "GWIG-213",
+    "GWIG-214",
+    "GWIG-215",
+    "GWIG-216"
+  ],
+  "policy": {
+    "department": "Auto Electrical Spares",
+    "reuseExistingProductTypeCategories": true,
+    "retainSourceSubcategories": true,
+    "routeDistributorRepairPartsToRepairSubcategory": [
+      "GWIG-211",
+      "GWIG-212"
+    ],
+    "routeDistributorAdvanceSeparately": "GWIG-208",
+    "keepEarlierCanonicalMappings": true,
+    "allowReplacementImageReviewWithoutCreatingNewIdentity": true,
+    "doNotReviveHeldProductWithoutVerification": true,
+    "priceDisplay": "Price On Request due to Limited Stock and Availability",
+    "requireExactArchivePins": true,
+    "requireAllowlist": true,
+    "excludeUnfilteredThermostatHousingArchive": "0f939cf400c025d612553461bc3f684689b4d9df",
+    "noLiveWrites": true
+  }
+}
