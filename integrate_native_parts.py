@@ -62,8 +62,8 @@ def update(out):
  if(selected){document.querySelector('#shop .sectionTitle h2').textContent=selected.name.toUpperCase();document.title=selected.name+' | Get Wired AutoWorx';}
  applyShopControls(list,false);document.getElementById('shopResultCount').textContent=list.length+' products';if(selected)document.getElementById('shop').scrollIntoView();""")
     h=replace(h,"const fitmentRequired=categoryRootId(p.category_id)==='6cc56033-b0a9-4f25-b207-aeeb341a1c47';","const fitmentRequired=p.nativePart||categoryRootId(p.category_id)==='6cc56033-b0a9-4f25-b207-aeeb341a1c47';")
-    h=replace(h,"data-product-brand>\${esc(productBrandLabel(p))}</p>","data-product-brand>\${esc(productBrandLabel(p))}</p>\${p.nativePart?'<p class=\"productFitment\">SKU: '+esc(p.public_sku)+'</p>':''}")
-    h=replace(h,"<div class=\"productBrand\">\${esc(productBrandLabel(p))}</div>\${desc}","<div class=\"productBrand\">\${esc(productBrandLabel(p))}</div>\${p.nativePart?'<p class=\"productFitment\">SKU: '+esc(p.public_sku)+'</p>':''}\${desc}")
+    h=replace(h,"data-product-brand>${esc(productBrandLabel(p))}</p>","data-product-brand>${esc(productBrandLabel(p))}</p>${p.nativePart?'<p class=\"productFitment\">SKU: '+esc(p.public_sku)+'</p>':''}")
+    h=replace(h,"<div class=\"productBrand\">${esc(productBrandLabel(p))}</div>${desc}","<div class=\"productBrand\">${esc(productBrandLabel(p))}</div>${p.nativePart?'<p class=\"productFitment\">SKU: '+esc(p.public_sku)+'</p>':''}${desc}")
     h=replace(h,"p.priceDisplay?'CHECK AVAILABILITY':'REQUEST PRICE'","Number.isFinite(p.price)&&p.price>0?'CHECK AVAILABILITY':'REQUEST PRICE'")
     h=replace(h,"p.priceDisplay?'CHECK AVAILABILITY':'REQUEST PRICE'","Number.isFinite(p.price)&&p.price>0?'CHECK AVAILABILITY':'REQUEST PRICE'")
     h=replace(h,"location.href='category.html?id='+encodeURIComponent(f.dataset.filter)","location.href='preview-category.html?id='+encodeURIComponent(f.dataset.filter)")
