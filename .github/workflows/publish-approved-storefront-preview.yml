@@ -276,6 +276,23 @@ jobs:
           await browser.close();
           console.log('STOCKED_FINAL_BROWSER_PASS 619');
           JS
+      - name: Package full Axxess-ready store from the tested preview build
+        env:
+          GW_DEPLOY: ${{ steps.release_gate.outputs.deploy }}
+        run: |
+          if [ "$GW_DEPLOY" = false ] && grep -Fxq 'match-existing: https://238897a5.get-wired-autoworx-store.pages.dev' preview-control/.preview-build-trigger; then
+            export GW_MATCH_EXISTING_PREVIEW=https://238897a5.get-wired-autoworx-store.pages.dev
+          fi
+          python preview-control/package-axxess-store.py
+      - name: Retain complete Axxess-ready package and file hashes
+        uses: actions/upload-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-full-store
+          path: |
+            release-output/Get-Wired-AutoWorx-Axxess-full-store.zip
+            release-output/release-manifest.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Publish only to non-production Pages
         if: steps.release_gate.outputs.deploy == 'true'
         uses: cloudflare/wrangler-action@v4
