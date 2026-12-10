@@ -23,6 +23,12 @@ jobs:
         with:
           ref: aa936c7cc2dd07172288c5161e13414942a6e009
           path: source
+          sparse-checkout: |
+            *.zip
+            suppliers/
+            catalogue-policies/
+            scripts/asc-candidate-navigation.mjs
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

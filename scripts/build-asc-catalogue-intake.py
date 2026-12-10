@@ -32,11 +32,13 @@ def policy(name):
     return json.loads((ROOT / "catalogue-policies" / f"asc-{name}.json").read_text())
 
 
-def pinned_archives(source):
+def pinned_archives():
     by_hash = defaultdict(list)
-    for path in sorted(source.rglob("*")):
-        if not path.is_file() or path.suffix.lower() != ".zip":
-            continue
+    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+    paths = {ROOT / Path(entry.decode()) for entry in tracked.split(b"\0") if entry.lower().endswith(b".zip")}
+    paths.update(path for path in (ROOT / "suppliers").rglob("*") if path.suffix.lower() == ".zip")
+    for path in sorted(paths):
+        require(path.is_file() and not path.is_symlink(), f"Missing or unsafe source archive: {path.name}")
         raw = path.read_bytes()
         blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
         by_hash[blob].append(path)
@@ -221,13 +223,24 @@ def project(candidate, routes, thermostats, corrections):
         value = re.sub(r"Accessories Spares Centre(?: \(Pty\) Ltd)?", "", value, flags=re.I)
         return " ".join(value.split()).strip(" ,;")
 
-    title, description = public(row["Product Name"]), public(row["Product Description"])
     correction = corrections.get(ref, {})
+    title, description = public(row["Product Name"]), public(row["Product Description"])
+    if prefix := correction.get("removeLeadingOCR"):
+        title = re.sub(rf"^{re.escape(prefix)}", "", title, flags=re.I)
+        description = re.sub(rf"^{re.escape(prefix)}", "", description, flags=re.I)
+    if correction.get("removeExtraneousLeadingOCR"):
+        pattern = r"^.*?(?=viscous fan clutch|radiator fan)"
+        title = re.sub(pattern, "", title, flags=re.I)
+        description = re.sub(pattern, "", description, flags=re.I)
     # Keep the original product image and omit unresolved technical metadata from public browsing.
     require(title and description, f"No usable customer text: {ref}")
+    specifications = {}
+    for key, label in (("dimensionFromDescription", "Dimensions"), ("wattage", "Wattage")):
+        if key in correction:
+            specifications[label] = correction[key]
     return {"publicSku": ref, "route": [part for part in route_for(name, ref, row, routes, thermostats) if part],
             "title": title, "description": description, "brand": public(row.get("Brand")),
-            "specifications": {key: correction[key] for key in ("dimensionFromDescription", "wattage") if key in correction},
+            "specifications": specifications,
             "fitment": {}, "fitmentConfirmationRequired": True, "imageUrl": f"assets/new-parts/{ref}.webp",
             "priceDisplay": PRICE, "availabilityDisplay": "Availability to confirm",
             "warranty": "Product specific warranty"}
@@ -238,7 +251,7 @@ def main():
     parser.add_argument("output", type=Path, help="New directory for customer-safe candidate records and WebP images")
     args = parser.parse_args()
     require(not args.output.exists(), "Use a new output directory")
-    archives = pinned_archives(ROOT / "suppliers")
+    archives = pinned_archives()
     candidates, routes, collections, thermostats, corrections = grouped_candidates(archives)
     products = [project(candidate, routes, thermostats, corrections) for candidate in candidates]
     images = {candidate[1]: candidate[-1] for candidate in candidates}

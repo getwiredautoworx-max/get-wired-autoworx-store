@@ -75,7 +75,12 @@ def find_or_create(categories, parent, name, image):
     else:
         slug = key(name)
         root_id = "owner-" + slug
-        node_id = root_id if parent is None or name in {"Thermostats", "Thermostat Housings", "Steering Wheel Covers"} else f"{parent}-{slug}"
+        reserved = {
+            ("owner-engine-spares", "Thermostats"): "owner-thermostats",
+            ("owner-engine-spares", "Thermostat Housings"): "owner-thermostat-housings",
+            ("f98e7589-20a0-4825-9707-2680d29e5cb6", "Steering Wheel Covers"): "owner-steering-wheel-covers",
+        }
+        node_id = root_id if parent is None else reserved.get((parent, name), f"{parent}-{slug}")
         require(not any(node["id"] == node_id for node in categories), f"Conflicting category ID: {node_id}")
         node = {"id": node_id, "name": name, "parent_id": parent, "slug": slug, "direct_active_products": 0,
                 "sort_order": 50}
@@ -95,11 +100,14 @@ def integrate(output, intake, commit):
     require(len(original) == len(parts["records"]) == 2139, "Unexpected ASC baseline count")
     seen = set(original)
     added_roots = {}
+    changed_categories = set()
+    direct_categories = set()
     for candidate in incoming["records"]:
         row = dict(candidate)
         require(row["publicSku"] not in seen, "Duplicate public SKU in release")
         seen.add(row["publicSku"])
-        route = row.pop("route")
+        source_route = row.pop("route")
+        route = [name for index, name in enumerate(source_route) if index == 0 or name != source_route[index - 1]]
         image = safe_path(row["imageUrl"])
         require(image.parts == ("assets", "new-parts", f'{row["publicSku"]}.webp'), "Unexpected candidate image")
         target = output / image
@@ -108,10 +116,12 @@ def integrate(output, intake, commit):
         parent = None
         for depth, name in enumerate(route):
             node = find_or_create(categories, parent, name, image.as_posix())
+            changed_categories.add(node["id"])
             if depth == 0:
                 added_roots[node["id"]] = node["name"]
             if depth == len(route) - 1:
                 node["direct_active_products"] += 1
+                direct_categories.add(node["id"])
             parent = node["id"]
         row.update(category=route[0], subcategory=route[-1], categoryId=parent)
         parts["records"].append(row)
@@ -119,10 +129,11 @@ def integrate(output, intake, commit):
     # A category can have its own products and children. Links should let customers reach both.
     parents = {node["parent_id"] for node in categories}
     for node in categories:
+        if node["id"] not in changed_categories:
+            continue
         if node["id"] in parents and node.get("nativeParts"):
             node.pop("nativeParts")
-        elif node["id"] not in parents and node["direct_active_products"] and any(
-                row["categoryId"] == node["id"] for row in parts["records"]):
+        elif node["id"] not in parents and node["id"] in direct_categories:
             node["nativeParts"] = True
     require(sum(node["direct_active_products"] for node in categories) == len(seen) + 619,
             "Category counts do not match release products")
