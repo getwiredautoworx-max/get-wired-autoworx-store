@@ -38,6 +38,7 @@ jobs:
       - name: Build and validate RRP preview
         run: |
           pip install openpyxl==3.1.5
+          python preview-control/test_stocked_preview_policy.py
           python preview-control/build-stocked-preview.py
       - name: Publish only to non-production Pages
         uses: cloudflare/wrangler-action@v4

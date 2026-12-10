@@ -1,10 +1,15 @@
-import io,json,zipfile,shutil,re,os,hashlib
+import io,json,zipfile,shutil,re,os,hashlib,importlib.util
 from pathlib import Path
 from decimal import Decimal,ROUND_HALF_UP
 from openpyxl import load_workbook
+policy_spec=importlib.util.spec_from_file_location('stocked_policy',Path(__file__).with_name('stocked-preview-policy.py'))
+policy=importlib.util.module_from_spec(policy_spec)
+policy_spec.loader.exec_module(policy)
 src=Path('source/suppliers/Planetworld')
 review=Path('review-artifact')
-out=Path('stocked-preview'); out.mkdir(exist_ok=True)
+out=Path('stocked-preview')
+if out.exists(): shutil.rmtree(out)
+out.mkdir()
 def money(x): return Decimal(str(x)).quantize(Decimal('.01'),rounding=ROUND_HALF_UP)
 brands={'Focal Car Audio':'Focal','Harness and Trims':'Harness & Trims','JVC Car Audio':'JVC','Kenwood Car Audio':'Kenwood','Pioneer Car Audio':'Pioneer','One':'ONE'}
 def key(brand,model): return (brands.get(brand,brand).casefold(),str(model).strip().casefold())
@@ -39,6 +44,8 @@ for p in original:
     q.update(reviewPrice=float(price),recommendedPrice=float(r),discountPercent=5 if r>1000 else 0,availabilityDisplay='Availability to confirm')
     if k==('kicker','46kw16400'): q.update(unit='roll',description='Kicker 16 AWG speaker wire, sold as a complete roll.')
     if k==('kicker','kw16400p/m'): q.update(unit='metre',description='Kicker 16 AWG speaker wire, sold per metre.')
+    q=policy.project_product(p,q)
+    assert q.get('imageUrl'), ('Missing or unsafe approved product image',k)
     result.append(q)
 assert len(result)==619 and sum(p['discountPercent']==5 for p in result)==464,(len(result),rejected)
 assert len({key(p['brand'],p['modelNumber']) for p in result})==619
@@ -48,7 +55,7 @@ for p in result:
     u=p.get('imageUrl','')
     if u.startswith('assets/'):
         f=review/u
-        assert f.is_file() and f.resolve().is_relative_to(review.resolve()),u
+        assert f.is_file() and not f.is_symlink() and f.resolve().is_relative_to(review.resolve()),u
         dest=out/u; dest.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(f,dest)
     elif not u.startswith('https://'): p['imageUrl']=''
 for name in ['gw-logo.png','brand-logos/amplified.png','brand-logos/hertz.svg']:
@@ -57,13 +64,23 @@ for name in ['gw-logo.png','brand-logos/amplified.png','brand-logos/hertz.svg']:
 
 # Restore the reviewed multi-page storefront, not the temporary single-page interface.
 for f in review.iterdir():
-    if f.is_file() and f.suffix in ('.html','.js','.css'):
+    if f.is_file() and not f.is_symlink() and f.name!='catalogue.js' and f.suffix in ('.html','.js','.css'):
         shutil.copyfile(f,out/f.name)
-shutil.copytree(review/'assets',out/'assets',dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.xlsx','*.csv','*.pdf'))
-original_by_key={key(p['brand'],p['modelNumber']):p for p in original}
+for asset in (review/'assets').rglob('*'):
+    if not asset.is_file() or asset.is_symlink() or not asset.resolve().is_relative_to((review/'assets').resolve()): continue
+    relative=asset.relative_to(review/'assets')
+    if not policy.allowed_asset(relative): continue
+    dest=out/'assets'/relative; dest.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(asset,dest)
+# Do not silently delete another worker's approved catalogue; stop if the artifact has unexpected listings.
+for name, array_key in policy.EMPTY_JSON.items():
+    candidate=review/'assets'/name
+    if candidate.is_file():
+        source_data=json.loads(candidate.read_text())
+        assert not any(source_data.get(k) for k in ('records','products')), ('Additional catalogue requires separate approval',name)
+    (out/'assets'/name).write_text(json.dumps({array_key:[]}))
 merged=[]
 for p in result:
-    q={**original_by_key[key(p['brand'],p['modelNumber'])],**p}
+    q=dict(p)
     q['priceDisplay']=f"R{p['reviewPrice']:,.2f} incl. VAT"+(' / '+p['unit'] if p.get('unit') else '')
     merged.append(q)
 (out/'assets/audio-catalogue-primary-preview.json').write_text(json.dumps({'records':merged},ensure_ascii=False))
