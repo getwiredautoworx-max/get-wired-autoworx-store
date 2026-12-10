@@ -9,6 +9,8 @@ const browser=await chromium.launch({headless:true});
 try{
  for(const width of [1440,390]){
   const page=await browser.newPage({viewport:{width,height:900}});
+  page.on('pageerror',e=>console.log('ASC_PRODUCTION_PAGE_ERROR',page.url(),e.message));
+  page.on('console',m=>{if(m.type()==='error'&&/Category products load failed|Category navigation load failed/.test(m.text()))console.log('ASC_PRODUCTION_CONSOLE',m.text())});
   await page.route('**/rest/v1/**',async route=>{
    const req=route.request();if(req.method()!=='GET'&&req.method()!=='OPTIONS')throw Error('Unexpected write');
    const url=new URL(req.url()),table=url.pathname.split('/').pop();let payload=table==='categories'?cats:table==='products'?rows:[];
