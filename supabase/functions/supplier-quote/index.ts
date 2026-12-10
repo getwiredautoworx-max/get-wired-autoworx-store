@@ -7,6 +7,8 @@ const url = Deno.env.get("SUPABASE_URL")!;
 const secret = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")!).default;
 const db = createClient(url, secret);
 const qdb = db.schema("gw_private");
+const PURCHASE_POLICY_VERSION="GW-TERMS-RETURNS-2026-12-10-165770c3-4dbe5daf";
+const PURCHASE_NOTICE="Confirm part suitability. Professional installation is required where specified. Special-order restrictions, product-specific warranty conditions, lawful buying credit, return costs and restocking conditions apply. Statutory rights remain unaffected.";
 
 const json = (x: unknown, status=200) => new Response(JSON.stringify(x), {
   status,
@@ -76,28 +78,27 @@ Deno.serve(async req=>{
       const token=String(req.method==="POST"?b.public_token:u.searchParams.get("token")||"");
       if(!token) return json({ok:false,error:"Offer access token required."},400);
       const {data:o,error:oe}=await qdb.from("quote_customer_offers")
-        .select("id,quote_request_id,unit_selling_price,merchandise_total,packaging_total,delivery_total,vat_total,grand_total,currency,payment_terms,customer_message,sent_at,expires_at,public_token,accepted_at")
+        .select("id,quote_request_id,unit_selling_price,merchandise_total,packaging_total,delivery_total,vat_total,grand_total,currency,payment_terms,customer_message,sent_at,expires_at,accepted_at,policy_acceptance")
         .eq("public_token",token).order("created_at",{ascending:false}).limit(1).maybeSingle();
       if(oe) throw oe;
       if(!o) return json({ok:false,error:"Offer not found."},404);
       const {data:q,error:qe}=await qdb.from("quote_requests").select("id,quote_number,public_sku,product_name,quantity,customer_name,status,expires_at,delivery_address,delivery_details").eq("id",o.quote_request_id).single();
       if(qe||!q) return json({ok:false,error:"Quote not found."},404);
-      const {data:pl}=await qdb.from("quote_payment_links").select("provider,payment_url,amount,currency,status,expires_at,paid_at,external_payment_id").eq("offer_id",o.id).order("created_at",{ascending:false}).limit(1).maybeSingle();
-      return json({ok:true,quote:q,offer:o,payment_link:pl||null});
+      const {data:latest,error:latestError}=await qdb.from("quote_customer_offers").select("id").eq("quote_request_id",q.id).order("created_at",{ascending:false}).order("id",{ascending:false}).limit(1).maybeSingle();
+      if(latestError) throw latestError;
+      if(latest?.id!==o.id || !o.expires_at || Date.parse(o.expires_at)<=Date.now() || !["QUOTED_TO_CUSTOMER","ACCEPTED_PAYMENT_PENDING"].includes(q.status)) return json({ok:false,error:"This quotation is no longer current. Please contact us for an updated quotation."},409);
+      const {policy_acceptance,...publicOffer}=o;
+      return json({ok:true,quote:q,offer:publicOffer,policy_version:PURCHASE_POLICY_VERSION,purchase_notice:PURCHASE_NOTICE,accepted_current_policy:policy_acceptance?.policy_version===PURCHASE_POLICY_VERSION&&policy_acceptance?.terms_accepted===true&&policy_acceptance?.returns_accepted===true,payment_link:null});
     }
 
     if(req.method==="POST"&&action==="accept_offer"){
       const token=String(b.public_token||"");
-      if(!token) return json({ok:false,error:"Offer access token required."},400);
-      const {data:o,error:oe}=await qdb.from("quote_customer_offers").select("id,quote_request_id,grand_total,currency,expires_at,accepted_at").eq("public_token",token).single();
-      if(oe||!o) return json({ok:false,error:"Offer not found."},404);
-      if(o.expires_at && new Date(o.expires_at).getTime()<Date.now()) return json({ok:false,error:"This offer has expired."},409);
-      const {data:up,error:ue}=await qdb.from("quote_customer_offers").update({accepted_at:new Date().toISOString()}).eq("id",o.id).select("id,grand_total,currency,accepted_at").single();
-      if(ue) throw ue;
-      await qdb.from("quote_requests").update({status:"ACCEPTED_PAYMENT_PENDING",updated_at:new Date().toISOString()}).eq("id",o.quote_request_id);
-      await event(o.quote_request_id,"CUSTOMER_ACCEPTED",{offer_id:o.id});
-      const {data:pl}=await qdb.from("quote_payment_links").select("provider,payment_url,amount,currency,status,expires_at").eq("offer_id",o.id).order("created_at",{ascending:false}).limit(1).maybeSingle();
-      return json({ok:true,offer:up,payment_required:!pl?.payment_url,payment_link:pl||null});
+      if(!/^[a-f0-9]{64}$/.test(token)) return json({ok:false,error:"Valid offer access token required."},400);
+      if(b.terms_accepted!==true||b.returns_accepted!==true||b.policy_version!==PURCHASE_POLICY_VERSION) return json({ok:false,error:"Please review and accept both current purchase policies."},400);
+      if(typeof b.offer_id!=="string"||!/^[a-f0-9-]{36}$/i.test(b.offer_id)||typeof b.expected_total!=="number"||!Number.isFinite(b.expected_total)||b.expected_total<=0) return json({ok:false,error:"Invalid quotation review. Reload the quotation."},400);
+      const {data,error}=await db.rpc("accept_store_quote_v2",{p_public_token:token,p_offer_id:b.offer_id,p_expected_total:b.expected_total,p_policy_version:PURCHASE_POLICY_VERSION,p_terms_accepted:true,p_returns_accepted:true});
+      if(error) return json({ok:false,error:"The quotation could not be accepted. Reload or contact Get Wired AutoWorx."},409);
+      return json({ok:true,offer:data,payment_required:true,payment_link:null});
     }
 
     const a=await owner(req);
@@ -169,17 +170,19 @@ Deno.serve(async req=>{
       try {totals=legacyOfferTotals({requestedQuantity:q.quantity,quantity:b.quantity,unitPrice:b.unit_selling_price,stockAvailable:srRow.stock_available,deliveryTotal:b.delivery_total??0,extraVat:b.vat_total??0,supplierValidUntil:srRow.quote_valid_until,expiresAt:b.expires_at});}
       catch(e){return json({ok:false,error:(e as Error).message},400);}
       const {unit,merchandise,packaging:pack,delivery:freight,total,expiresAt}=totals,vat=0;
+      const offerToken=crypto.randomUUID().replaceAll("-","")+crypto.randomUUID().replaceAll("-","");
       const {data:o,error}=await qdb.from("quote_customer_offers").insert({
         quote_request_id:id,supplier_response_id:sr||null,unit_selling_price:unit,
         merchandise_total:merchandise,packaging_total:pack,delivery_total:freight,vat_total:vat,
         grand_total:total,currency:"ZAR",payment_terms:b.payment_terms||null,
         customer_message:b.customer_message||null,approved_by:a.user.id,approved_at:new Date().toISOString(),
-        expires_at:expiresAt
+        expires_at:expiresAt,public_token:offerToken
       }).select("*").single();
       if(error) throw error;
-      await qdb.from("quote_requests").update({status:"QUOTED_TO_CUSTOMER",updated_at:new Date().toISOString()}).eq("id",id);
+      const {data:updatedQuote,error:updateError}=await qdb.from("quote_requests").update({status:"QUOTED_TO_CUSTOMER",updated_at:new Date().toISOString()}).eq("id",id).in("status",["REQUESTED","SENT_TO_SUPPLIER","SUPPLIER_RESPONSE","OWNER_REVIEW","QUOTED_TO_CUSTOMER"]).select("id").maybeSingle();
+      if(updateError||!updatedQuote) return json({ok:false,error:"Quotation state changed. Owner review required."},409);
       await event(id,"OFFER_APPROVED",{offer_id:o.id,grand_total:total},a.user.id);
-      return json({ok:true,offer:o,public_token:o.public_token});
+      return json({ok:true,offer:o,public_token:o.public_token,quote_review_path:"/quote-review.html#token="+encodeURIComponent(offerToken)});
     }
 
     if(req.method==="POST"&&action==="create_payment_link"){
