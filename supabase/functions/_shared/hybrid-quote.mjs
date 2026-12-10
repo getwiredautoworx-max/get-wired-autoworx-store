@@ -38,7 +38,7 @@ export function quoteTotals({quote,latestRevision,customerId,selection,fulfilmen
   }
   accepted.sort((a,b)=>a.lineId<b.lineId?-1:a.lineId>b.lineId?1:0);
   const binding=JSON.stringify([quote.id,quote.revision,accepted.map(l=>[l.lineId,l.quantity])]);
-  const packaging=integer(units*3500,'TOTAL_OVERFLOW');
+  const packaging=integer(fulfilment==='pickup'?0:units*3500,'TOTAL_OVERFLOW');
   let delivery=0;
   if(fulfilment==='delivery'){
     // Both hashes must come from trusted server-side canonical destination verification.

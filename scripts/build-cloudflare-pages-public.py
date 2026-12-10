@@ -22,10 +22,12 @@ node = shutil.which("node")
 if not node:
     raise SystemExit("Node.js is required to run storefront regression tests before Pages packaging")
 subprocess.run([node, str(ROOT / "tests" / "three-category-storefront-structure.test.cjs")], cwd=ROOT, check=True)
+for test in ["checkout-policy-pickup-source.test.mjs", "quote-policy-acceptance-source.test.mjs", "legacy-quote-policy.test.mjs", "hybrid-quote.test.mjs", "checkout-policy-acceptance.test.mjs", "secure-collection.test.mjs"]:
+    subprocess.run([node, str(ROOT / "tests" / test)], cwd=ROOT, check=True)
 
 REQUIRED_ROOT_FILES = [
     "index.html", "store.html", "index-new.html", "product.html", "products.html",
-    "checkout.html", "checkout-v2.html", "category.html", "returns-refunds.html",
+    "checkout.html", "checkout-v2.html", "quote-review.html", "category.html", "returns-refunds.html",
     "terms-and-conditions.html", "product-details.js", "category-navigation.js",
 ]
 OPTIONAL_ROOT_FILES = ["privacy-policy.html", "robots.txt", "_headers"]
