@@ -18,9 +18,9 @@ Deno.test("checkout handler rejects forged or altered delivery quotes before RPC
     if (url.includes("/rest/v1/rpc/create_store_order_v3")) {
       rpcCalls++;
       const requestBody = JSON.parse(String(_init?.body || "{}"));
-      if (requestBody.p_policy_version !== "GW-TERMS-RETURNS-PRIVACY-2026-10-30" || requestBody.p_customer_user_id !== "00000000-0000-4000-8000-000000000001" || requestBody.p_order_payload?.p_terms_accepted !== true) throw new Error("Durable policy audit arguments were not passed to the atomic order RPC");
+      if (requestBody.p_policy_version !== "GW-TERMS-RETURNS-2026-12-10-165770c3-4dbe5daf" || requestBody.p_customer_user_id !== "00000000-0000-4000-8000-000000000001" || requestBody.p_order_payload?.p_terms_accepted !== true || requestBody.p_order_payload?.p_returns_accepted !== true || requestBody.p_order_payload?.p_policy_version !== 'GW-TERMS-RETURNS-2026-12-10-165770c3-4dbe5daf') throw new Error("Durable policy audit arguments were not passed to the atomic order RPC");
       if (JSON.stringify(requestBody.p_order_payload.p_items) !== JSON.stringify([{public_sku:"GW-12345678",quantity:2}])) throw new Error("Non-canonical or browser-controlled cart reached the order RPC");
-      return new Response(JSON.stringify({ order_id: "test-order", order_number: 1001, subtotal: 310.5, packaging_fee: 70, delivery_fee: 85.5, total: 466, payment_status: "pending", policy_version: "GW-TERMS-RETURNS-PRIVACY-2026-10-30", policy_acknowledged_at: "2026-10-30T10:00:00Z" }), { status: 200, headers: { "Content-Type": "application/json" } });
+      return new Response(JSON.stringify({ order_id: "test-order", order_number: 1001, subtotal: 310.5, packaging_fee: 70, delivery_fee: 85.5, total: 466, payment_status: "pending", policy_version: "GW-TERMS-RETURNS-2026-12-10-165770c3-4dbe5daf", policy_acknowledged_at: "2026-10-30T10:00:00Z" }), { status: 200, headers: { "Content-Type": "application/json" } });
     }
     throw new Error("Unexpected fetch in isolated checkout test: " + url);
   }) as typeof fetch;
@@ -50,7 +50,7 @@ Deno.test("checkout handler rejects forged or altered delivery quotes before RPC
     const base = {
       p_customer_name: "Checkout Test", p_customer_email: "checkout@example.com", p_customer_phone: "0744884234",
       ...destination, p_delivery_fee: 85.5, p_payment_method: "direct_eft", p_notes: "integration test",
-      p_items: items, p_delivery_method: "delivery", p_delivery_quote: quote, p_terms_accepted: true,
+      p_items: items, p_delivery_method: "delivery", p_delivery_quote: quote, p_terms_accepted: true, p_returns_accepted: true, p_policy_version: 'GW-TERMS-RETURNS-2026-12-10-165770c3-4dbe5daf',
     };
     async function submit(payload: Record<string, unknown>) {
       return await handleRequest(new Request("https://edge.test/store-checkout", { method: "POST", headers: { "content-type": "application/json", "Authorization": "Bearer test-access-token" }, body: JSON.stringify(payload) }));
@@ -59,6 +59,10 @@ Deno.test("checkout handler rejects forged or altered delivery quotes before RPC
     const unaccepted = await submit({ ...base, p_terms_accepted: false });
     if (unaccepted.status !== 400 || rpcCalls !== 0) throw new Error("Checkout accepted missing policy acknowledgement");
 
+    for (const patch of [{p_returns_accepted:false},{p_returns_accepted:undefined},{p_returns_accepted:"true"},{p_policy_version:"old"}]) {
+      const invalid = await submit({...base,...patch});
+      if(invalid.status!==400 || rpcCalls!==0) throw new Error("Invalid policy acknowledgement reached RPC");
+    }
     const forged = await submit({ ...base, p_delivery_quote: { live: true, provider: "The Courier Guy", service: "Standard", price: 85.5, currency: "ZAR" } });
     if (forged.status !== 409 || rpcCalls !== 0) throw new Error("Forged live=true quote reached order RPC");
 

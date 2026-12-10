@@ -3,7 +3,7 @@ import { validateBoundQuote, validatePickup, type QuoteItem } from "../_shared/d
 import { canonicalCheckoutItems } from "../_shared/checkout-cart.mjs";
 import { validateCustomerSession } from "../_shared/customer-auth.ts";
 
-const POLICY_VERSION = "GW-TERMS-RETURNS-PRIVACY-2026-10-30";
+const POLICY_VERSION = "GW-TERMS-RETURNS-2026-12-10-165770c3-4dbe5daf";
 
 export function buildDirectEftInstructions(
   getEnv: (name: string) => string | undefined,
@@ -39,14 +39,14 @@ export async function handleRequest(req: Request): Promise<Response> {
     const body = await req.json();
     if (!body || typeof body !== "object") throw new Error("Invalid order request.");
 
-    const allowed = ["p_customer_name","p_customer_email","p_customer_phone","p_delivery_address","p_city","p_province","p_postal_code","p_delivery_fee","p_payment_method","p_notes","p_items","p_delivery_method","p_delivery_quote","p_terms_accepted"];
+    const allowed = ["p_customer_name","p_customer_email","p_customer_phone","p_delivery_address","p_city","p_province","p_postal_code","p_delivery_fee","p_payment_method","p_notes","p_items","p_delivery_method","p_delivery_quote","p_terms_accepted","p_returns_accepted","p_policy_version"];
     const payload: Record<string, unknown> = {};
     for (const key of allowed) payload[key] = body[key];
 
     if (typeof payload.p_customer_name !== "string" || payload.p_customer_name.trim().length < 2) throw new Error("Customer name is required.");
     if (!Array.isArray(payload.p_items) || payload.p_items.length === 0) throw new Error("Cart is empty.");
     if (payload.p_items.length > 100) throw new Error("Too many cart items.");
-    if (payload.p_terms_accepted !== true) return new Response(JSON.stringify({ error: "Please accept the Terms & Conditions, Returns & Refunds Policy and Privacy Policy before checkout.", code: "POLICY_ACKNOWLEDGEMENT_REQUIRED" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    if (payload.p_terms_accepted !== true || payload.p_returns_accepted !== true || payload.p_policy_version !== POLICY_VERSION) return new Response(JSON.stringify({ error: "Please review and accept both current purchase policies before checkout. Reload if the policies have changed.", code: "POLICY_ACKNOWLEDGEMENT_REQUIRED" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     // Keep the checked acknowledgement in the server-to-server payload for the atomic audit RPC.
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
