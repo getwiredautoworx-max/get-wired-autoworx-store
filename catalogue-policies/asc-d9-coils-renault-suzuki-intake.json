@@ -1,0 +1,1565 @@
+{
+  "version": 1,
+  "archiveMode": "Original source archives, not unrestricted import",
+  "stats": {
+    "D9_Dress_Up_Kits": {
+      "source": 147,
+      "sourceBytes": 27131663,
+      "sourceGit": "143bc20aa0ad9655e9da56f4539121c2d5593cc9",
+      "sourceSha256": "9ce68e9ab2f7bb85741ce5a36d0012207bda5c223a30e544b66f864119e13b8d",
+      "packages": [
+        {
+          "filename": "ASC_D9_Dress_Up_Kits_Part1.zip",
+          "bytes": 13503026,
+          "images": 73,
+          "gitBlob": "2e66bb402c9abe4fb12d4d1979fd00681e29bcda",
+          "workbook": true
+        },
+        {
+          "filename": "ASC_D9_Dress_Up_Kits_Part2.zip",
+          "bytes": 13494996,
+          "images": 74,
+          "gitBlob": "d58ddf6a4ad73d1dfd03a237e8c7b113e8e236d6",
+          "workbook": false
+        }
+      ],
+      "workbookReviewFlags": 86,
+      "corroboratedBoundedYearFlags": [
+        "GWD9-009",
+        "GWD9-116"
+      ],
+      "duplicateRecords": 0,
+      "heldNonDuplicates": 86,
+      "eligibleForReview": 61,
+      "candidateSkuAllowlist": [
+        "GWD9-001",
+        "GWD9-002",
+        "GWD9-003",
+        "GWD9-004",
+        "GWD9-005",
+        "GWD9-006",
+        "GWD9-007",
+        "GWD9-008",
+        "GWD9-009",
+        "GWD9-012",
+        "GWD9-013",
+        "GWD9-014",
+        "GWD9-015",
+        "GWD9-017",
+        "GWD9-019",
+        "GWD9-020",
+        "GWD9-027",
+        "GWD9-029",
+        "GWD9-030",
+        "GWD9-031",
+        "GWD9-032",
+        "GWD9-033",
+        "GWD9-034",
+        "GWD9-035",
+        "GWD9-039",
+        "GWD9-041",
+        "GWD9-057",
+        "GWD9-066",
+        "GWD9-072",
+        "GWD9-074",
+        "GWD9-075",
+        "GWD9-086",
+        "GWD9-088",
+        "GWD9-089",
+        "GWD9-096",
+        "GWD9-100",
+        "GWD9-102",
+        "GWD9-103",
+        "GWD9-104",
+        "GWD9-106",
+        "GWD9-107",
+        "GWD9-110",
+        "GWD9-116",
+        "GWD9-118",
+        "GWD9-120",
+        "GWD9-121",
+        "GWD9-124",
+        "GWD9-130",
+        "GWD9-131",
+        "GWD9-132",
+        "GWD9-135",
+        "GWD9-136",
+        "GWD9-137",
+        "GWD9-138",
+        "GWD9-139",
+        "GWD9-140",
+        "GWD9-141",
+        "GWD9-142",
+        "GWD9-143",
+        "GWD9-144",
+        "GWD9-147"
+      ]
+    },
+    "Ignition_Coils_Special": {
+      "source": 189,
+      "sourceBytes": 27499862,
+      "sourceGit": "2dd5e83691e1b1f60cb07b6d5c9bacb1a8b03a8a",
+      "sourceSha256": "e4c8b2dccacee57340115ae9ae3ae26d5c3c08f3ae04b8b28fa463d8ad231c33",
+      "packages": [
+        {
+          "filename": "ASC_Ignition_Coils_Special_Part1.zip",
+          "bytes": 13727762,
+          "images": 94,
+          "gitBlob": "2dc16763277247d7569b38a99f2fe08f5f4d23db",
+          "workbook": true
+        },
+        {
+          "filename": "ASC_Ignition_Coils_Special_Part2.zip",
+          "bytes": 13730539,
+          "images": 95,
+          "gitBlob": "7e5bb7141b3edce7fd5b6dd2f1b8856146fb57eb",
+          "workbook": false
+        }
+      ],
+      "workbookReviewFlags": 20,
+      "corroboratedBoundedYearFlags": [],
+      "duplicateRecords": 18,
+      "heldNonDuplicates": 53,
+      "eligibleForReview": 118,
+      "candidateSkuAllowlist": [
+        "GWCS-001",
+        "GWCS-002",
+        "GWCS-003",
+        "GWCS-004",
+        "GWCS-005",
+        "GWCS-006",
+        "GWCS-007",
+        "GWCS-008",
+        "GWCS-009",
+        "GWCS-014",
+        "GWCS-015",
+        "GWCS-016",
+        "GWCS-017",
+        "GWCS-018",
+        "GWCS-019",
+        "GWCS-021",
+        "GWCS-023",
+        "GWCS-025",
+        "GWCS-026",
+        "GWCS-029",
+        "GWCS-030",
+        "GWCS-031",
+        "GWCS-034",
+        "GWCS-038",
+        "GWCS-039",
+        "GWCS-040",
+        "GWCS-041",
+        "GWCS-042",
+        "GWCS-043",
+        "GWCS-044",
+        "GWCS-049",
+        "GWCS-050",
+        "GWCS-051",
+        "GWCS-052",
+        "GWCS-053",
+        "GWCS-054",
+        "GWCS-055",
+        "GWCS-059",
+        "GWCS-061",
+        "GWCS-062",
+        "GWCS-063",
+        "GWCS-064",
+        "GWCS-065",
+        "GWCS-066",
+        "GWCS-068",
+        "GWCS-070",
+        "GWCS-072",
+        "GWCS-073",
+        "GWCS-074",
+        "GWCS-075",
+        "GWCS-076",
+        "GWCS-077",
+        "GWCS-081",
+        "GWCS-082",
+        "GWCS-083",
+        "GWCS-085",
+        "GWCS-086",
+        "GWCS-087",
+        "GWCS-088",
+        "GWCS-092",
+        "GWCS-093",
+        "GWCS-094",
+        "GWCS-096",
+        "GWCS-097",
+        "GWCS-098",
+        "GWCS-099",
+        "GWCS-100",
+        "GWCS-104",
+        "GWCS-105",
+        "GWCS-106",
+        "GWCS-107",
+        "GWCS-108",
+        "GWCS-109",
+        "GWCS-110",
+        "GWCS-111",
+        "GWCS-115",
+        "GWCS-116",
+        "GWCS-117",
+        "GWCS-118",
+        "GWCS-119",
+        "GWCS-120",
+        "GWCS-121",
+        "GWCS-125",
+        "GWCS-126",
+        "GWCS-139",
+        "GWCS-140",
+        "GWCS-141",
+        "GWCS-142",
+        "GWCS-143",
+        "GWCS-147",
+        "GWCS-148",
+        "GWCS-149",
+        "GWCS-150",
+        "GWCS-151",
+        "GWCS-152",
+        "GWCS-153",
+        "GWCS-154",
+        "GWCS-155",
+        "GWCS-159",
+        "GWCS-161",
+        "GWCS-162",
+        "GWCS-163",
+        "GWCS-164",
+        "GWCS-165",
+        "GWCS-166",
+        "GWCS-167",
+        "GWCS-171",
+        "GWCS-172",
+        "GWCS-173",
+        "GWCS-174",
+        "GWCS-175",
+        "GWCS-182",
+        "GWCS-183",
+        "GWCS-184",
+        "GWCS-185",
+        "GWCS-186",
+        "GWCS-187",
+        "GWCS-188"
+      ]
+    },
+    "Renault_And_Dacia_Parts": {
+      "source": 152,
+      "sourceBytes": 27337995,
+      "sourceGit": "e60569d07a72c1b520035599d082e170c18eedf5",
+      "sourceSha256": "d4e94faa6780f07b7760be6821b7f3d613200ed15086decf2b08651e51a43a77",
+      "packages": [
+        {
+          "filename": "ASC_Renault_And_Dacia_Parts_Part1.zip",
+          "bytes": 13629060,
+          "images": 75,
+          "gitBlob": "d7222ce0d967881ec135995a240c93fbacbbdb92",
+          "workbook": true
+        },
+        {
+          "filename": "ASC_Renault_And_Dacia_Parts_Part2.zip",
+          "bytes": 13639089,
+          "images": 77,
+          "gitBlob": "1ea077948905bfa55dc878b337ba9890b3906f76",
+          "workbook": false
+        }
+      ],
+      "workbookReviewFlags": 13,
+      "corroboratedBoundedYearFlags": [
+        "GWRD-115"
+      ],
+      "duplicateRecords": 35,
+      "heldNonDuplicates": 22,
+      "eligibleForReview": 95,
+      "candidateSkuAllowlist": [
+        "GWRD-001",
+        "GWRD-002",
+        "GWRD-003",
+        "GWRD-004",
+        "GWRD-005",
+        "GWRD-012",
+        "GWRD-013",
+        "GWRD-014",
+        "GWRD-015",
+        "GWRD-017",
+        "GWRD-018",
+        "GWRD-022",
+        "GWRD-024",
+        "GWRD-025",
+        "GWRD-026",
+        "GWRD-027",
+        "GWRD-028",
+        "GWRD-029",
+        "GWRD-030",
+        "GWRD-031",
+        "GWRD-032",
+        "GWRD-033",
+        "GWRD-039",
+        "GWRD-040",
+        "GWRD-041",
+        "GWRD-042",
+        "GWRD-044",
+        "GWRD-045",
+        "GWRD-046",
+        "GWRD-047",
+        "GWRD-048",
+        "GWRD-049",
+        "GWRD-050",
+        "GWRD-051",
+        "GWRD-052",
+        "GWRD-053",
+        "GWRD-054",
+        "GWRD-059",
+        "GWRD-060",
+        "GWRD-061",
+        "GWRD-062",
+        "GWRD-063",
+        "GWRD-065",
+        "GWRD-066",
+        "GWRD-067",
+        "GWRD-069",
+        "GWRD-071",
+        "GWRD-072",
+        "GWRD-091",
+        "GWRD-092",
+        "GWRD-093",
+        "GWRD-094",
+        "GWRD-095",
+        "GWRD-097",
+        "GWRD-098",
+        "GWRD-099",
+        "GWRD-100",
+        "GWRD-101",
+        "GWRD-102",
+        "GWRD-103",
+        "GWRD-104",
+        "GWRD-105",
+        "GWRD-106",
+        "GWRD-107",
+        "GWRD-108",
+        "GWRD-109",
+        "GWRD-110",
+        "GWRD-111",
+        "GWRD-112",
+        "GWRD-113",
+        "GWRD-114",
+        "GWRD-115",
+        "GWRD-116",
+        "GWRD-117",
+        "GWRD-118",
+        "GWRD-119",
+        "GWRD-120",
+        "GWRD-121",
+        "GWRD-122",
+        "GWRD-123",
+        "GWRD-124",
+        "GWRD-125",
+        "GWRD-127",
+        "GWRD-128",
+        "GWRD-140",
+        "GWRD-141",
+        "GWRD-142",
+        "GWRD-143",
+        "GWRD-144",
+        "GWRD-145",
+        "GWRD-148",
+        "GWRD-149",
+        "GWRD-150",
+        "GWRD-151",
+        "GWRD-152"
+      ]
+    },
+    "Suzuki_Parts": {
+      "source": 170,
+      "sourceBytes": 30482970,
+      "sourceGit": "d27efd8530f872705003457336de52081864da72",
+      "sourceSha256": "e6c1a80a2353b3cba444c078c0a3e5450b3be197611aaa277049fa27d453f1ec",
+      "packages": [
+        {
+          "filename": "ASC_Suzuki_Parts_Part1.zip",
+          "bytes": 15210552,
+          "images": 85,
+          "gitBlob": "c2510801021f3066e263e6b1343a7fe19d7345a9",
+          "workbook": true
+        },
+        {
+          "filename": "ASC_Suzuki_Parts_Part2.zip",
+          "bytes": 15176124,
+          "images": 85,
+          "gitBlob": "f93e5ba980d2cae65ae670899a2760611c15f7a3",
+          "workbook": false
+        }
+      ],
+      "workbookReviewFlags": 77,
+      "corroboratedBoundedYearFlags": [
+        "GWSZ-006",
+        "GWSZ-058",
+        "GWSZ-071",
+        "GWSZ-075",
+        "GWSZ-082",
+        "GWSZ-083",
+        "GWSZ-085",
+        "GWSZ-087",
+        "GWSZ-092",
+        "GWSZ-093",
+        "GWSZ-094",
+        "GWSZ-105",
+        "GWSZ-107",
+        "GWSZ-116",
+        "GWSZ-119",
+        "GWSZ-123",
+        "GWSZ-127",
+        "GWSZ-130",
+        "GWSZ-133",
+        "GWSZ-136",
+        "GWSZ-137",
+        "GWSZ-140",
+        "GWSZ-141",
+        "GWSZ-142",
+        "GWSZ-143"
+      ],
+      "duplicateRecords": 16,
+      "heldNonDuplicates": 62,
+      "eligibleForReview": 92,
+      "candidateSkuAllowlist": [
+        "GWSZ-001",
+        "GWSZ-002",
+        "GWSZ-004",
+        "GWSZ-005",
+        "GWSZ-006",
+        "GWSZ-008",
+        "GWSZ-014",
+        "GWSZ-015",
+        "GWSZ-022",
+        "GWSZ-023",
+        "GWSZ-027",
+        "GWSZ-028",
+        "GWSZ-031",
+        "GWSZ-034",
+        "GWSZ-044",
+        "GWSZ-046",
+        "GWSZ-047",
+        "GWSZ-052",
+        "GWSZ-057",
+        "GWSZ-058",
+        "GWSZ-059",
+        "GWSZ-060",
+        "GWSZ-066",
+        "GWSZ-068",
+        "GWSZ-070",
+        "GWSZ-071",
+        "GWSZ-074",
+        "GWSZ-075",
+        "GWSZ-077",
+        "GWSZ-078",
+        "GWSZ-079",
+        "GWSZ-080",
+        "GWSZ-081",
+        "GWSZ-082",
+        "GWSZ-083",
+        "GWSZ-084",
+        "GWSZ-085",
+        "GWSZ-087",
+        "GWSZ-089",
+        "GWSZ-090",
+        "GWSZ-091",
+        "GWSZ-092",
+        "GWSZ-093",
+        "GWSZ-094",
+        "GWSZ-095",
+        "GWSZ-098",
+        "GWSZ-103",
+        "GWSZ-104",
+        "GWSZ-105",
+        "GWSZ-106",
+        "GWSZ-107",
+        "GWSZ-114",
+        "GWSZ-115",
+        "GWSZ-116",
+        "GWSZ-118",
+        "GWSZ-119",
+        "GWSZ-121",
+        "GWSZ-122",
+        "GWSZ-123",
+        "GWSZ-124",
+        "GWSZ-125",
+        "GWSZ-126",
+        "GWSZ-127",
+        "GWSZ-128",
+        "GWSZ-129",
+        "GWSZ-130",
+        "GWSZ-131",
+        "GWSZ-132",
+        "GWSZ-133",
+        "GWSZ-134",
+        "GWSZ-135",
+        "GWSZ-136",
+        "GWSZ-137",
+        "GWSZ-140",
+        "GWSZ-141",
+        "GWSZ-142",
+        "GWSZ-143",
+        "GWSZ-144",
+        "GWSZ-145",
+        "GWSZ-146",
+        "GWSZ-147",
+        "GWSZ-148",
+        "GWSZ-149",
+        "GWSZ-152",
+        "GWSZ-153",
+        "GWSZ-154",
+        "GWSZ-159",
+        "GWSZ-160",
+        "GWSZ-162",
+        "GWSZ-165",
+        "GWSZ-166",
+        "GWSZ-170"
+      ]
+    }
+  },
+  "canonicalDuplicates": {
+    "GWRD-006": "GWTT-058",
+    "GWRD-007": "GWTT-059",
+    "GWRD-008": "GWTT-060",
+    "GWRD-019": "GWTH-034",
+    "GWRD-020": "GWTH-035",
+    "GWRD-034": "GWFP-059",
+    "GWRD-035": "GWFP-066",
+    "GWRD-036": "GWFP-087",
+    "GWRD-037": "GWFP-061",
+    "GWRD-038": "GWFP-062",
+    "GWRD-055": "GWAS-029",
+    "GWRD-056": "GWAS-031",
+    "GWRD-057": "GWAS-077",
+    "GWRD-058": "GWAS-089",
+    "GWRD-073": "GWSW-131",
+    "GWRD-074": "GWSW-132",
+    "GWRD-075": "GWSW-133",
+    "GWRD-076": "GWSW-179",
+    "GWRD-077": "GWSW-217",
+    "GWRD-078": "GWSW-232",
+    "GWRD-079": "GWSW-164",
+    "GWRD-080": "GWSW-165",
+    "GWRD-081": "GWSW-170",
+    "GWRD-082": "GWSW-171",
+    "GWRD-083": "GWRG-016",
+    "GWRD-084": "GWRG-025",
+    "GWRD-085": "GWRG-057",
+    "GWRD-086": "GWRG-061",
+    "GWRD-087": "GWRG-065",
+    "GWRD-088": "GWRG-080",
+    "GWRD-089": "GWRG-093",
+    "GWRD-090": "GWRG-095",
+    "GWRD-129": "GWMR-150",
+    "GWRD-136": "GWMR-100",
+    "GWRD-137": "GWMR-101",
+    "GWSZ-016": "GWFP-072",
+    "GWSZ-048": "GWAS-013",
+    "GWSZ-049": "GWAS-014",
+    "GWSZ-050": "GWAS-035",
+    "GWSZ-051": "GWAS-058",
+    "GWSZ-054": "GWAS-016",
+    "GWSZ-055": "GWAS-044",
+    "GWSZ-062": "GWSW-320",
+    "GWSZ-063": "GWSW-134",
+    "GWSZ-064": "GWSW-135",
+    "GWSZ-065": "GWSW-136",
+    "GWSZ-161": "GWWW-045",
+    "GWSZ-167": "GWCM-092",
+    "GWSZ-168": "GWCM-093",
+    "GWSZ-169": "GWCM-094",
+    "GWCS-127": "GWRD-059",
+    "GWCS-128": "GWRD-061",
+    "GWCS-129": "GWRD-062",
+    "GWCS-130": "GWRD-063",
+    "GWCS-131": "GWRD-064",
+    "GWCS-132": "GWRD-065",
+    "GWCS-133": "GWRD-067",
+    "GWCS-134": "GWRD-068",
+    "GWCS-135": "GWRD-069",
+    "GWCS-136": "GWRD-070",
+    "GWCS-137": "GWRD-072",
+    "GWCS-138": "GWRD-071",
+    "GWCS-160": "GWRD-060",
+    "GWCS-181": "GWRD-066",
+    "GWCS-176": "GWSZ-057",
+    "GWCS-177": "GWSZ-058",
+    "GWCS-178": "GWSZ-059",
+    "GWCS-179": "GWSZ-061",
+    "GWSZ-067": "GWRD-092"
+  },
+  "excludedOrHeld": {
+    "GWRD-006": [
+      "Exact normalized supplier code overlap; retain canonical identity GWTT-058; existing exclusions remain in force"
+    ],
+    "GWRD-007": [
+      "Exact normalized supplier code overlap; retain canonical identity GWTT-059; existing exclusions remain in force"
+    ],
+    "GWRD-008": [
+      "Exact normalized supplier code overlap; retain canonical identity GWTT-060; existing exclusions remain in force"
+    ],
+    "GWRD-019": [
+      "Exact normalized supplier code overlap; retain canonical identity GWTH-034; existing exclusions remain in force"
+    ],
+    "GWRD-020": [
+      "Exact normalized supplier code overlap; retain canonical identity GWTH-035; existing exclusions remain in force"
+    ],
+    "GWRD-034": [
+      "Exact normalized supplier code overlap; retain canonical identity GWFP-059; existing exclusions remain in force"
+    ],
+    "GWRD-035": [
+      "Exact normalized supplier code overlap; retain canonical identity GWFP-066; existing exclusions remain in force"
+    ],
+    "GWRD-036": [
+      "Exact normalized supplier code overlap; retain canonical identity GWFP-087; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWRD-037": [
+      "Exact normalized supplier code overlap; retain canonical identity GWFP-061; existing exclusions remain in force"
+    ],
+    "GWRD-038": [
+      "Exact normalized supplier code overlap; retain canonical identity GWFP-062; existing exclusions remain in force"
+    ],
+    "GWRD-055": [
+      "Exact normalized supplier code overlap; retain canonical identity GWAS-029; existing exclusions remain in force"
+    ],
+    "GWRD-056": [
+      "Exact normalized supplier code overlap; retain canonical identity GWAS-031; existing exclusions remain in force"
+    ],
+    "GWRD-057": [
+      "Exact normalized supplier code overlap; retain canonical identity GWAS-077; existing exclusions remain in force"
+    ],
+    "GWRD-058": [
+      "Exact normalized supplier code overlap; retain canonical identity GWAS-089; existing exclusions remain in force"
+    ],
+    "GWRD-073": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-131; existing exclusions remain in force"
+    ],
+    "GWRD-074": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-132; existing exclusions remain in force"
+    ],
+    "GWRD-075": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-133; existing exclusions remain in force"
+    ],
+    "GWRD-076": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-179; existing exclusions remain in force"
+    ],
+    "GWRD-077": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-217; existing exclusions remain in force"
+    ],
+    "GWRD-078": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-232; existing exclusions remain in force"
+    ],
+    "GWRD-079": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-164; existing exclusions remain in force"
+    ],
+    "GWRD-080": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-165; existing exclusions remain in force"
+    ],
+    "GWRD-081": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-170; existing exclusions remain in force"
+    ],
+    "GWRD-082": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-171; existing exclusions remain in force"
+    ],
+    "GWRD-083": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRG-016; existing exclusions remain in force"
+    ],
+    "GWRD-084": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRG-025; existing exclusions remain in force"
+    ],
+    "GWRD-085": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRG-057; existing exclusions remain in force"
+    ],
+    "GWRD-086": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRG-061; existing exclusions remain in force"
+    ],
+    "GWRD-087": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRG-065; existing exclusions remain in force"
+    ],
+    "GWRD-088": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRG-080; existing exclusions remain in force"
+    ],
+    "GWRD-089": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRG-093; existing exclusions remain in force"
+    ],
+    "GWRD-090": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRG-095; existing exclusions remain in force"
+    ],
+    "GWRD-129": [
+      "Exact normalized supplier code overlap; retain canonical identity GWMR-150; existing exclusions remain in force"
+    ],
+    "GWRD-136": [
+      "Exact normalized supplier code overlap; retain canonical identity GWMR-100; existing exclusions remain in force"
+    ],
+    "GWRD-137": [
+      "Exact normalized supplier code overlap; retain canonical identity GWMR-101; existing exclusions remain in force"
+    ],
+    "GWSZ-016": [
+      "Exact normalized supplier code overlap; retain canonical identity GWFP-072; existing exclusions remain in force"
+    ],
+    "GWSZ-048": [
+      "Exact normalized supplier code overlap; retain canonical identity GWAS-013; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-049": [
+      "Exact normalized supplier code overlap; retain canonical identity GWAS-014; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-050": [
+      "Exact normalized supplier code overlap; retain canonical identity GWAS-035; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-051": [
+      "Exact normalized supplier code overlap; retain canonical identity GWAS-058; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-054": [
+      "Exact normalized supplier code overlap; retain canonical identity GWAS-016; existing exclusions remain in force"
+    ],
+    "GWSZ-055": [
+      "Exact normalized supplier code overlap; retain canonical identity GWAS-044; existing exclusions remain in force"
+    ],
+    "GWSZ-062": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-320; existing exclusions remain in force"
+    ],
+    "GWSZ-063": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-134; existing exclusions remain in force"
+    ],
+    "GWSZ-064": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-135; existing exclusions remain in force"
+    ],
+    "GWSZ-065": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSW-136; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-161": [
+      "Exact normalized supplier code overlap; retain canonical identity GWWW-045; existing exclusions remain in force"
+    ],
+    "GWSZ-167": [
+      "Exact normalized supplier code overlap; retain canonical identity GWCM-092; existing exclusions remain in force"
+    ],
+    "GWSZ-168": [
+      "Exact normalized supplier code overlap; retain canonical identity GWCM-093; existing exclusions remain in force"
+    ],
+    "GWSZ-169": [
+      "Exact normalized supplier code overlap; retain canonical identity GWCM-094; existing exclusions remain in force"
+    ],
+    "GWCS-127": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-059; existing exclusions remain in force"
+    ],
+    "GWCS-128": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-061; existing exclusions remain in force"
+    ],
+    "GWCS-129": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-062; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-130": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-063; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-131": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-064; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-132": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-065; existing exclusions remain in force"
+    ],
+    "GWCS-133": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-067; existing exclusions remain in force",
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-134": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-068; existing exclusions remain in force",
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-135": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-069; existing exclusions remain in force",
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-136": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-070; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-137": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-072; existing exclusions remain in force"
+    ],
+    "GWCS-138": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-071; existing exclusions remain in force"
+    ],
+    "GWCS-160": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-060; existing exclusions remain in force"
+    ],
+    "GWCS-181": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-066; existing exclusions remain in force"
+    ],
+    "GWCS-176": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSZ-057; existing exclusions remain in force"
+    ],
+    "GWCS-177": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSZ-058; existing exclusions remain in force"
+    ],
+    "GWCS-178": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSZ-059; existing exclusions remain in force"
+    ],
+    "GWCS-179": [
+      "Exact normalized supplier code overlap; retain canonical identity GWSZ-061; existing exclusions remain in force",
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess",
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWSZ-067": [
+      "Exact normalized supplier code overlap; retain canonical identity GWRD-092; existing exclusions remain in force"
+    ],
+    "GWD9-010": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-011": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess",
+      "Description and model-generation heading year ranges differ"
+    ],
+    "GWD9-016": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-018": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-021": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-022": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-023": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-024": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-025": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-026": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-028": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-036": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-037": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-038": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-040": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-042": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-043": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-044": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-045": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-046": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-047": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-048": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-049": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-050": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-051": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-052": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-053": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-054": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-055": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-056": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-058": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-059": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-060": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-061": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-062": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-063": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-064": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-065": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-067": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess",
+      "Description and model-generation heading year ranges differ"
+    ],
+    "GWD9-068": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-069": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-070": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess",
+      "Visual review: washed-out or unclear product details"
+    ],
+    "GWD9-071": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-073": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-076": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-077": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-078": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-079": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-080": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-081": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-082": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-083": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-084": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-085": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-087": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-090": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-091": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-092": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-093": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-094": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-095": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-097": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-098": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-099": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-108": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-109": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-111": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-112": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-113": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-114": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-115": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-117": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-119": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-122": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-123": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-125": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-126": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-127": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-128": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-129": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-133": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-134": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-145": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-146": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-013": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-020": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-027": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-028": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-032": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-036": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-037": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-048": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-060": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-071": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-084": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-095": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWCS-123": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess",
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-124": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess",
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-170": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess",
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWRD-021": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWRD-023": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWRD-064": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess",
+      "Corresponding coil source descriptions are incomplete or ambiguous; exact application unresolved"
+    ],
+    "GWRD-068": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWRD-096": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWRD-130": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWRD-131": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWRD-132": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWRD-133": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWRD-134": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWRD-135": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-009": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-010": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-011": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-012": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-013": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-017": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-026": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess",
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-029": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-030": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-032": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-033": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-035": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-037": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-043": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-045": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-053": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-056": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-069": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-072": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-073": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-076": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-086": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-088": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-096": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-097": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-099": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-100": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-101": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-102": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-108": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-109": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-110": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-111": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-112": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-113": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-117": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-120": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess",
+      "Grey background or faint product image; verify source"
+    ],
+    "GWSZ-138": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-139": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-150": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-151": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-155": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-156": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-157": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-158": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-163": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWSZ-164": [
+      "Unresolved workbook review flag: incomplete/open-ended fitment, truncated description or ambiguous variant; do not guess"
+    ],
+    "GWD9-101": [
+      "Visual review: washed-out or unclear product details"
+    ],
+    "GWD9-105": [
+      "Visual review: washed-out or unclear product details"
+    ],
+    "GWCS-010": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-011": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-012": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-022": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-024": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-033": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-035": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-045": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-046": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-047": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-056": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-057": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-058": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-067": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-069": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-078": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-079": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-080": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-089": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-090": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-091": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-101": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-102": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-103": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-112": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-113": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-114": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-122": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-144": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-145": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-146": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-156": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-157": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-158": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-168": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-169": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-180": [
+      "Blue background residue or obscured image; clean source image required"
+    ],
+    "GWCS-189": [
+      "Blue background residue or obscured image; clean source image required",
+      "Missing product title and description; image appears to be a layout/background artifact rather than a product"
+    ],
+    "GWRD-016": [
+      "Source explicitly marked DISCONTI; exclude discontinued"
+    ],
+    "GWRD-009": [
+      "Visible watermark/washed-out or unclear image; verify clean source"
+    ],
+    "GWRD-010": [
+      "Visible watermark/washed-out or unclear image; verify clean source"
+    ],
+    "GWRD-011": [
+      "Visible watermark/washed-out or unclear image; verify clean source"
+    ],
+    "GWRD-043": [
+      "Visible watermark/washed-out or unclear image; verify clean source"
+    ],
+    "GWRD-126": [
+      "Visible watermark/washed-out or unclear image; verify clean source"
+    ],
+    "GWRD-138": [
+      "Visible watermark/washed-out or unclear image; verify clean source"
+    ],
+    "GWRD-139": [
+      "Visible watermark/washed-out or unclear image; verify clean source"
+    ],
+    "GWRD-146": [
+      "Visible watermark/washed-out or unclear image; verify clean source"
+    ],
+    "GWRD-147": [
+      "Visible watermark/washed-out or unclear image; verify clean source"
+    ],
+    "GWRD-070": [
+      "Corresponding coil source descriptions are incomplete or ambiguous; exact application unresolved"
+    ],
+    "GWSZ-061": [
+      "Corresponding ignition coil application incomplete in both source descriptions"
+    ],
+    "GWSZ-039": [
+      "Exact same image bytes across different propeller sizes; verify individual variant imagery",
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-041": [
+      "Exact same image bytes across different propeller sizes; verify individual variant imagery"
+    ],
+    "GWSZ-042": [
+      "Exact same image bytes across different propeller sizes; verify individual variant imagery"
+    ],
+    "GWSZ-036": [
+      "Grey background or faint product image; verify source"
+    ],
+    "GWSZ-003": [
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-007": [
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-018": [
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-019": [
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-020": [
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-021": [
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-024": [
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-025": [
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-038": [
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ],
+    "GWSZ-040": [
+      "Marine application or fractional pitch/diameter data ambiguous or truncated; verify original source before listing"
+    ]
+  },
+  "routing": {
+    "D9_Dress_Up_Kits": {
+      "department": "Car Care & Accessories",
+      "parent": "Exterior Accessories",
+      "category": "D9 Dress Up Kits",
+      "preserveModelSubcategories": true
+    },
+    "Ignition_Coils_Special": {
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "preserveMakeSubcategories": true
+    },
+    "Renault_And_Dacia_Parts": {
+      "useExistingProductTypeDepartments": true,
+      "vehicleMakeBrowse": "Renault & Dacia",
+      "noDuplicateProductIdentities": true
+    },
+    "Suzuki_Parts": {
+      "useExistingProductTypeDepartments": true,
+      "vehicleMakeBrowse": "Suzuki",
+      "marineDepartment": "Marine",
+      "marineSourceSkus": [
+        "GWSZ-001",
+        "GWSZ-002",
+        "GWSZ-003",
+        "GWSZ-004",
+        "GWSZ-005",
+        "GWSZ-007",
+        "GWSZ-008",
+        "GWSZ-017",
+        "GWSZ-018",
+        "GWSZ-019",
+        "GWSZ-020",
+        "GWSZ-021",
+        "GWSZ-022",
+        "GWSZ-023",
+        "GWSZ-024",
+        "GWSZ-025",
+        "GWSZ-026",
+        "GWSZ-027",
+        "GWSZ-028",
+        "GWSZ-031",
+        "GWSZ-032",
+        "GWSZ-033",
+        "GWSZ-034",
+        "GWSZ-038",
+        "GWSZ-039",
+        "GWSZ-040",
+        "GWSZ-041",
+        "GWSZ-042",
+        "GWSZ-043",
+        "GWSZ-044",
+        "GWSZ-045",
+        "GWSZ-046",
+        "GWSZ-047",
+        "GWSZ-062"
+      ],
+      "noDuplicateProductIdentities": true
+    }
+  },
+  "rules": {
+    "requireExactSkuAllowlist": true,
+    "requireSourcePins": true,
+    "requireFitmentConfirmation": true,
+    "removeFalseOrPartialExtractedSpecsOnlyIfSupported": true,
+    "doNotInferOEMOrCurrentYearApplicability": true,
+    "neverRevivePreviouslyHeldCanonicalSkuAutomatically": true,
+    "priceDisplay": "Price On Request due to Limited Stock and Availability",
+    "hideSupplierCodes": true,
+    "noPublicTrading": true
+  }
+}
