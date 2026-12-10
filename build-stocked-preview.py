@@ -192,3 +192,28 @@ subprocess.run([sys.executable, str(Path(__file__).with_name('build-new-parts-pr
 
 # Add exact rand savings after native catalogue integration.
 subprocess.run([sys.executable, str(Path(__file__).with_name('add-rand-savings.py'))], check=True)
+
+# Include latest approved policies and a local-only quotation review demo.
+# Do not replace the populated approved catalogue or expose production payment endpoints.
+control=Path(__file__).resolve().parent
+for name in ("terms-and-conditions.html","returns-refunds.html","privacy-policy.html","quote-review-demo.html"):
+    text=(control/name).read_text(encoding="utf-8")
+    if name=="quote-review-demo.html":
+        assert "SAMPLE QUOTATION" in text and "No transaction was made." in text
+        assert not any(x in text for x in ("fetch(", "XMLHttpRequest", "supabase.co", "wa.me"))
+    else:
+        guard="<script>document.addEventListener('submit',function(e){e.preventDefault()},true);</script>"
+        text=re.sub(r'<head\\b[^>]*>',lambda m:m.group(0)+guard,text,count=1,flags=re.I)
+    (out/name).write_text(text,encoding="utf-8")
+owner=out/"owner-preview.html"
+html=owner.read_text(encoding="utf-8")
+assert "</small></div>" in html
+html=html.replace("</small></div>",' <a href="quote-review-demo.html" target="_blank" rel="noopener" style="color:#b5e4ff;font-weight:bold">REVIEW CHECKOUT</a> · <a href="terms-and-conditions.html" target="_blank" rel="noopener" style="color:#b5e4ff">TERMS</a> · <a href="returns-refunds.html" target="_blank" rel="noopener" style="color:#b5e4ff">RETURNS</a></small></div>',1)
+owner.write_text(html,encoding="utf-8")
+marker=out/"qa-build-result.json"
+m=json.loads(marker.read_text())
+m["policy_source_commit"]="540c290a323f26000ff5ff7f86532037f49bdafa"
+m["quote_review_demo_only"]=True
+m["policy_sha256"]={name:hashlib.sha256((out/name).read_bytes()).hexdigest() for name in ("terms-and-conditions.html","returns-refunds.html","privacy-policy.html","quote-review-demo.html")}
+marker.write_text(json.dumps(m),encoding="utf-8")
+print("LATEST_POLICIES_AND_LOCAL_QUOTE_DEMO_INCLUDED",flush=True)
