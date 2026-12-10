@@ -14,3 +14,16 @@ test('expired supplier confirmation rejected independently of quote expiry',()=>
 test('invalid persisted quote and product identities fail closed',()=>{assert.throws(()=>quoteTotals({...base,quote:{...q,id:''}}),/INVALID_QUOTE_ID/);assert.throws(()=>quoteTotals({...base,quote:{...q,lines:[{...line,sku:'INVALID'}]}}),/INVALID_SKU/)});
 
 test('quote and direct-cart quantity limits match existing order RPC; duplicate quote SKUs rejected',()=>{assert.throws(()=>classifyBasket([{sku:line.sku,quantity:60},{sku:line.sku,quantity:40}],new Map(),now),/INVALID_QUANTITY/);assert.throws(()=>quoteTotals({...base,quote:{...q,lines:[line,{...line,id:'different'}]}}),/DUPLICATE_QUOTE_SKU/);assert.throws(()=>quoteTotals({...base,selection:[{lineId:'a',quantity:100}]}),/INVALID_QUANTITY/)});
+
+
+test('high-value items are accepted consistently with the legacy quotation price ceiling',()=>{
+ const high=1250000; const offer={...line,unitCents:high};
+ const c={priceConfirmed:true,stockConfirmed:true,unitCents:high,availableQuantity:3,validUntil:until};
+ assert.equal(classifyBasket([{sku:line.sku,quantity:2}],new Map([[line.sku,c]]),now).confirmed[0].unitCents,high);
+ const totals=quoteTotals({...base,quote:{...q,lines:[offer]}});
+ assert.equal(totals.totalCents,2507000);
+ const max=100000000;
+ assert.equal(quoteTotals({...base,quote:{...q,lines:[{...offer,unitCents:max}]}}).totalCents,200007000);
+ assert.equal(classifyBasket([{sku:line.sku,quantity:2}],new Map([[line.sku,{...c,unitCents:max+1}]]),now).pending.length,1);
+ assert.throws(()=>quoteTotals({...base,quote:{...q,lines:[{...offer,unitCents:max+1}]}}),/INVALID_PRICE/);
+});

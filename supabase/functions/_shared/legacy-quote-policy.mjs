@@ -1,5 +1,6 @@
 // Monetary and quantity validation shared by the existing single-line supplier quote flow.
 // Prices are VAT-inclusive; packaging is server-derived, not an editable customer charge.
+export const MAX_UNIT_PRICE_CENTS=100000000;
 export function requestQuantity(value=1){
  const q=typeof value==='number'?value:typeof value==='string'&&/^[0-9]+$/.test(value)?Number(value):NaN;
  if(!Number.isSafeInteger(q)||q<1||q>99)throw new Error('Quantity must be between 1 and 99.');
@@ -9,7 +10,7 @@ export function moneyCents(value,label,{allowZero=false}={}){
  if(typeof value!=='number'&&typeof value!=='string')throw new Error('Invalid '+label);
  if(typeof value==='string'&&!/^[0-9]+(?:\.[0-9]{1,2})?$/.test(value.trim()))throw new Error('Invalid '+label);
  const n=Number(value),c=Math.round(n*100);
- if(!Number.isFinite(n)||!Number.isSafeInteger(c)||Math.abs(n*100-c)>0.000001||c<(allowZero?0:1)||c>100000000)throw new Error('Invalid '+label);
+ if(!Number.isFinite(n)||!Number.isSafeInteger(c)||Math.abs(n*100-c)>0.000001||c<(allowZero?0:1)||c>MAX_UNIT_PRICE_CENTS)throw new Error('Invalid '+label);
  return c;
 }
 export function legacyOfferTotals({requestedQuantity,quantity,unitPrice,stockAvailable,deliveryTotal=0,extraVat=0,supplierValidUntil,expiresAt,now=Date.now()}){

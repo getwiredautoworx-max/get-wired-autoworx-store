@@ -1,5 +1,6 @@
 // Pure quotation domain rules. Server must supply authenticated identity, latest persisted revision,
 // confirmed supplier availability and a server-verified delivery rate; never use client prices.
+import {MAX_UNIT_PRICE_CENTS} from './legacy-quote-policy.mjs';
 const integer=(n,label,min=0,max=Number.MAX_SAFE_INTEGER)=>{if(!Number.isSafeInteger(n)||n<min||n>max)throw new Error(label);return n};
 const need=(v,msg)=>{if(!v)throw new Error(msg)};
 const timestamp=(s)=>{const t=Date.parse(s);need(Number.isFinite(t),'INVALID_TIMESTAMP');return t};
@@ -10,7 +11,7 @@ export function classifyBasket(items,confirmations,now){
   const grouped=new Map();
   for(const i of items){need(skuValid(i.sku),'INVALID_SKU');const q=integer(i.quantity,'INVALID_QUANTITY',1,99);grouped.set(i.sku,integer((grouped.get(i.sku)||0)+q,'INVALID_QUANTITY',1,99))}
   const at=timestamp(now),confirmed=[],pending=[];
-  for(const [sku,quantity] of grouped){const c=confirmations.get(sku);const ready=c?.priceConfirmed===true&&c?.stockConfirmed===true&&Number.isSafeInteger(c.unitCents)&&c.unitCents>0&&Number.isSafeInteger(c.availableQuantity)&&c.availableQuantity>=quantity&&Number.isFinite(Date.parse(c.validUntil))&&Date.parse(c.validUntil)>at;(ready?confirmed:pending).push({sku,quantity,...(ready?{unitCents:c.unitCents}:{})})}
+  for(const [sku,quantity] of grouped){const c=confirmations.get(sku);const ready=c?.priceConfirmed===true&&c?.stockConfirmed===true&&Number.isSafeInteger(c.unitCents)&&c.unitCents>0&&c.unitCents<=MAX_UNIT_PRICE_CENTS&&Number.isSafeInteger(c.availableQuantity)&&c.availableQuantity>=quantity&&Number.isFinite(Date.parse(c.validUntil))&&Date.parse(c.validUntil)>at;(ready?confirmed:pending).push({sku,quantity,...(ready?{unitCents:c.unitCents}:{})})}
   return {confirmed,pending};
 }
 export function quoteTotals({quote,latestRevision,customerId,selection,fulfilment,verifiedDelivery,destinationHash,now}){
@@ -31,7 +32,7 @@ export function quoteTotals({quote,latestRevision,customerId,selection,fulfilmen
     const quantity=integer(item.quantity,'INVALID_QUANTITY',1,99);
     need(quantity<=integer(l.confirmedQuantity,'INVALID_CONFIRMED_QUANTITY',1,99),'QUANTITY_RECONFIRMATION_REQUIRED');
     need(quantity<=integer(l.requestedQuantity,'INVALID_REQUESTED_QUANTITY',1,99),'QUANTITY_RECONFIRMATION_REQUIRED');
-    const unitCents=integer(l.unitCents,'INVALID_PRICE',1,990000);
+    const unitCents=integer(l.unitCents,'INVALID_PRICE',1,MAX_UNIT_PRICE_CENTS);
     subtotal=integer(subtotal+unitCents*quantity,'TOTAL_OVERFLOW');units=integer(units+quantity,'QUANTITY_OVERFLOW');
     accepted.push({lineId:l.id,sku:l.sku,quantity,unitCents});
   }
