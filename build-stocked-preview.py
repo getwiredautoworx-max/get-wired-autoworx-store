@@ -29,8 +29,19 @@ with zipfile.ZipFile(src/'get-wired-autoworx-car-audio-all-11-brands-in-stock.zi
     for n in z.namelist(): read(io.BytesIO(z.read(n)))
 read(src/'get-wired-autoworx-kicker-dec-feb-promo-final.xlsx')
 assert len(rows)==693
-original=json.loads((review/'assets/audio-catalogue-primary-preview.json').read_text())['records']
-assert len(original)==626
+primary_path=review/'assets/audio-catalogue-primary-preview.json'
+original=json.loads(primary_path.read_text())['records']
+proof_path=review/'approved-snapshot-proof.json'
+proof=json.loads(proof_path.read_text()) if proof_path.is_file() else None
+if proof:
+    assert proof['source_commit']=='f2686c075a2a11e6b7267bfae41eaef8c9b0cd60' and proof['products']==619 and proof['discounted']==464 and proof['unchanged']==155
+    assert proof['safe_primary_sha256']==hashlib.sha256(primary_path.read_bytes()).hexdigest()
+    for relative, digest in proof['local_asset_sha256'].items():
+        path=review/relative
+        assert policy.public_url(relative,local=True)==relative and path.resolve().is_relative_to(review.resolve()) and hashlib.sha256(path.read_bytes()).hexdigest()==digest
+    assert len(original)==619
+else:
+    assert len(original)==626, ('Reproduced review count differs from confirmed baseline',len(original))
 result=[]; rejected=[]
 for p in original:
     k=key(p['brand'],p['modelNumber']); d=rows[k]
@@ -44,10 +55,13 @@ for p in original:
     q.update(reviewPrice=float(price),recommendedPrice=float(r),discountPercent=5 if r>1000 else 0,availabilityDisplay='Availability to confirm')
     if k==('kicker','46kw16400'): q.update(unit='roll',description='Kicker 16 AWG speaker wire, sold as a complete roll.')
     if k==('kicker','kw16400p/m'): q.update(unit='metre',description='Kicker 16 AWG speaker wire, sold per metre.')
+    if proof:
+        assert money(p['reviewPrice'])==price and money(p['recommendedPrice'])==r and p['discountPercent']==q['discountPercent'], ('Approved price changed',k)
     q=policy.project_product(p,q)
     assert q.get('imageUrl'), ('Missing or unsafe approved product image',k)
     result.append(q)
 assert len(result)==619 and sum(p['discountPercent']==5 for p in result)==464,(len(result),rejected)
+if proof: assert not rejected, 'Previously approved snapshot row rejected'
 assert len({key(p['brand'],p['modelNumber']) for p in result})==619
 assert {p['modelNumber']:p['reviewPrice'] for p in result if p.get('unit')}=={'46KW16400':5319.05,'KW16400p/m':99.0}
 # Preserve local reviewed images and logos. External images remain review references, not verified current stock.

@@ -166,11 +166,55 @@ jobs:
         run: |
           test "$(git -C review-source rev-parse HEAD)" = 2fe06b584b8ce0cbda4b21f3bf37681cdf243808
           mv review-source/pages-public review-artifact
+      - name: Recover the exact approved snapshot from its immutable deployment
+        run: |
+          python preview-control/test_recover_stocked_preview.py
+          python preview-control/recover-stocked-preview.py
       - name: Build and validate RRP preview
         run: |
           pip install openpyxl==3.1.5
           python preview-control/test_stocked_preview_policy.py
           python preview-control/build-stocked-preview.py
+      - name: Verify the final stocked package on desktop and mobile without writes
+        working-directory: review-source
+        env:
+          URL: http://127.0.0.1:8766
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 --directory ../stocked-preview >/tmp/stocked-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --fail --silent --retry 5 --retry-connrefused "$URL/owner-preview.html" >/dev/null
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          const base=process.env.URL;
+          const browser=await chromium.launch({headless:true});
+          for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+            const page=await browser.newPage({viewport});
+            const data=await (await page.request.get(base+'/assets/audio-catalogue-primary-preview.json')).json();
+            assert.equal(data.records.length,619);
+            assert.equal(data.records.filter(p=>p.discountPercent===5).length,464);
+            assert.ok(data.records.every(p=>p.availabilityDisplay==='Availability to confirm'&&p.priceDisplay.includes('incl. VAT')&&!('dealerCost' in p)&&!('supplierName' in p)&&!('hasStock' in p)));
+            await page.goto(base+'/owner-preview.html');
+            await page.frameLocator('iframe').first().locator('#categoryGrid a[href*="preview-audio.html?department=Car"]').waitFor({timeout:20000});
+            for(const name of [...new Set(data.records.map(p=>p.brand))]){
+              await page.goto(base+'/preview-audio.html?department=Car%20Audio');
+              const link=page.locator('#brands a[aria-label="'+name+'"]').first();
+              await link.waitFor({timeout:15000});
+              await page.goto(new URL(await link.getAttribute('href'),base).href);
+              const card=page.locator('#types a.typeCard').first();
+              await card.waitFor({timeout:15000});
+              await card.click();
+              const price=page.locator('article.product [data-product-price]').first();
+              await price.waitFor({timeout:15000});
+              assert.match(await price.innerText(),/^R[\d,.]+ incl\. VAT/);
+              console.log('STOCKED_ROUTE_PRICE_OK',viewport.width,name);
+            }
+            await page.close();
+          }
+          await browser.close();
+          console.log('STOCKED_FINAL_BROWSER_PASS 619');
+          JS
       - name: Publish only to non-production Pages
         if: steps.release_gate.outputs.deploy == 'true'
         uses: cloudflare/wrangler-action@v4
