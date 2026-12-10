@@ -20,8 +20,12 @@ def update(out):
     rows=data['records']
     counts=Counter()
     art={}
+    from add_fuses import CATEGORY as FUSES,COUNTS as FUSE_COUNTS
+    fuse_parent='owner-auto-fuses'
+    fuse_map={label:('owner-fuse-'+re.sub(r'[^a-z0-9]+','-',label.lower()).strip('-'),label,fuse_parent) for label in FUSE_COUNTS}
+    mappings={**MAPPING,**fuse_map}
     for p in rows:
-        cid,label,parent=MAPPING[p['category']]
+        cid,label,parent=fuse_map[p['subcategory']] if p['category']==FUSES else MAPPING[p['category']]
         p['categoryId']=cid
         counts[cid]+=1
         art.setdefault(cid,p['imageUrl'])
@@ -33,9 +37,12 @@ def update(out):
     for c in cats:
         c['direct_active_products']=0
     byid[CAR_AUDIO]['direct_active_products']=619
-    for key,(cid,name,parent) in MAPPING.items():
+    if fuse_parent not in byid:
+        c={'id':fuse_parent,'name':FUSES,'slug':'automotive-fuses-circuit-protection','parent_id':ROOT_AUTO,'active':True,'sort_order':51,'direct_active_products':0,'imageUrl':art[fuse_map['Standard Blade Fuses'][0]]}
+        cats.append(c);byid[fuse_parent]=c
+    for key,(cid,name,parent) in mappings.items():
         if cid not in byid:
-            c={'id':cid,'name':name,'slug':'fuel-pumps','parent_id':parent,'active':True,'sort_order':50,'direct_active_products':0}
+            c={'id':cid,'name':name,'slug':re.sub(r'[^a-z0-9]+','-',name.lower()).strip('-'),'parent_id':parent,'active':True,'sort_order':50,'direct_active_products':0}
             cats.append(c);byid[cid]=c
         c=byid[cid]
         assert c['parent_id']==parent
@@ -43,7 +50,7 @@ def update(out):
     byid[ACCESSORIES]['imageUrl']=art[MAPPING['Car Aerials'][0]]
     byid[ROOT_AUTO]['imageUrl']=art[MAPPING['Automotive Globes'][0]]
     tree.write_text(json.dumps(taxonomy,ensure_ascii=False),encoding='utf-8')
-    assert sum(c['direct_active_products'] for c in cats)==973
+    assert sum(c['direct_active_products'] for c in cats)==1156
     # Native homepage product model, global search, category grid and product detail.
     f=out/'index-new.html';h=f.read_text()
     h=replace(h,"const isOwnerPreview=new URLSearchParams(location.search).get('ownerPreview')==='1';","const isOwnerPreview=true;")
@@ -101,4 +108,4 @@ function draw(){const directSearchRoute=!!query;document.getElementById('gwAudio
     # Ensure no detached navigation banner persists.
     for name in ('owner-preview.html','index-new.html','preview-audio.html','preview-category.html'):
         assert 'aria-label="New parts categories"' not in (out/name).read_text()
-    return {'native_category_counts':dict(counts),'total_native_products':973}
+    return {'native_category_counts':dict(counts),'total_native_products':1156}

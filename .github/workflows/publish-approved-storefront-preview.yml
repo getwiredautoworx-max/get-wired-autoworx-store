@@ -242,10 +242,10 @@ jobs:
             console.log('PLANETWORLD_EXACT_RAND_SAVINGS_PASS',viewport.width,464);
 
             const parts=(await (await page.request.get(base+'/assets/new-parts-review.json')).json()).records;
-            assert.equal(parts.length,354);
+            assert.equal(parts.length,537);
             await frame.locator('#categoryGrid a[href*="ba263c9f-d038-48bd-bca0-944f3ebdc5e9"]').waitFor();
             assert.equal(await frame.locator('#categoryGrid .rootCategoryLink').count(),2);
-            assert.equal(await frame.locator('body').evaluate(()=>window.gwProducts.length),973);
+            assert.equal(await frame.locator('body').evaluate(()=>window.gwProducts.length),1156);
             assert.equal(await frame.locator('nav[aria-label="New parts categories"]').count(),0);
             const sample=parts.find(p=>p.category==='Fuel Pumps');
             await frame.locator('button.headerPartSearch').click();
@@ -258,10 +258,40 @@ jobs:
             await frame.locator('#modalClose').click();
             await frame.locator('#categoryGrid a[href*="ba263c9f-d038-48bd-bca0-944f3ebdc5e9"]').click();
             await frame.locator('#grid a.card').first().waitFor();
-            assert.equal(await frame.locator('#grid a.card').count(),2);
+            assert.equal(await frame.locator('#grid a.card').count(),3);
             assert.match(await frame.locator('#grid a.card').filter({hasText:'Automotive Globes'}).innerText(),/155 products/);
             assert.match(await frame.locator('#grid a.card').filter({hasText:'Fuel Pumps'}).innerText(),/122 products/);
-            const links=await frame.locator('#grid a.card').evaluateAll(els=>els.map(e=>({href:e.href,name:e.querySelector('h2').textContent})));
+            const fuseLink=frame.locator('#grid a.card').filter({hasText:'Automotive Fuses & Circuit Protection'});
+            assert.match(await fuseLink.innerText(),/183 products/);
+            const fuseHref=await fuseLink.getAttribute('href');
+            const fuseRecords=parts.filter(p=>p.category==='Automotive Fuses & Circuit Protection');
+            assert.equal(fuseRecords.length,183);
+            assert.ok(fuseRecords.every(p=>!['GWAF-001','GWAF-060','GWAF-061','GWAF-187'].includes(p.publicSku)));
+            const links=await frame.locator('#grid a.card').evaluateAll(els=>els.map(e=>({href:e.href,name:e.querySelector('h2').textContent})).filter(p=>p.name!=='Automotive Fuses & Circuit Protection'));
+            await page.goto(new URL(fuseHref,base).href);
+            await page.locator('#grid a.card').first().waitFor();
+            const fuseLinks=await page.locator('#grid a.card').evaluateAll(els=>els.map(e=>({href:e.href,name:e.querySelector('h2').textContent})));
+            assert.equal(fuseLinks.length,11);
+            for(const {href,name} of fuseLinks){
+              const expected=fuseRecords.filter(p=>p.subcategory===name);
+              assert.ok(expected.length>0,name);
+              await page.goto(href);
+              await page.locator('article.product[data-id^="owner-parts-GWAF-"]').first().waitFor({timeout:20000});
+              assert.equal(await page.locator('#productCount').innerText(),expected.length+' products');
+              assert.equal(await page.locator('article.product[data-id^="owner-parts-GWAF-"]').count(),Math.min(60,expected.length));
+              assert.ok((await page.locator('article.product [data-product-price]').allTextContents()).every(t=>t==='Price On Request due to Limited Stock and Availability'));
+              await page.locator('article.product img').first().evaluate(img=>img.decode());
+            }
+            const fuse=fuseRecords.find(p=>p.publicSku==='GWAF-002');
+            await page.goto(base+'/index-new.html?ownerPreview=1');
+            await page.locator('button.headerPartSearch').click();
+            await page.locator('#partSearchQuery').fill(fuse.publicSku);
+            await page.locator('#partSearchResults [data-view-part]').first().click();
+            await page.locator('#productModal.open').waitFor();
+            assert.match(await page.locator('#detailContent').innerText(),/GWAF-002/);
+            assert.match(await page.locator('#detailContent').innerText(),/Price On Request due to Limited Stock and Availability/);
+            console.log('FUSES_NATIVE_HIERARCHY_SEARCH_DETAIL_PASS',viewport.width,183);
+
             for(const {href,name} of links){
               await page.goto(href);
               await page.locator('article.product[data-id^="owner-parts-"]').first().waitFor({timeout:20000});
@@ -343,7 +373,7 @@ jobs:
           base=https://approved-storefront-preview.get-wired-autoworx-store.pages.dev
           ok=0
           for i in $(seq 1 20); do
-            if curl -fsS --max-time 15 "$base/qa-build-result.json?sha=$GITHUB_SHA" -o /tmp/marker.json && python -c 'import json,os; d=json.load(open("/tmp/marker.json")); assert d["commit"]==os.environ["GITHUB_SHA"] and d["preview_only"] is True and d["products"]==619'; then ok=1; break; fi
+            if curl -fsS --max-time 15 "$base/qa-build-result.json?sha=$GITHUB_SHA" -o /tmp/marker.json && python -c 'import json,os; d=json.load(open("/tmp/marker.json")); assert d["commit"]==os.environ["GITHUB_SHA"] and d["preview_only"] is True and d["products"]==619 and d["new_parts"]["review_records"]==537'; then ok=1; break; fi
             sleep 3
           done
           test "$ok" = 1

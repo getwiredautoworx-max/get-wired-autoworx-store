@@ -101,4 +101,11 @@ def integrate(out,summary):
 if __name__=='__main__':
     import sys
     out=Path('stocked-preview')
-    integrate(out,project(read_source(sys.argv[1] if len(sys.argv)>1 else None),out))
+    summary=project(read_source(sys.argv[1] if len(sys.argv)>1 else None),out)
+    from add_fuses import project as project_fuses,read as read_fuses,CATEGORY
+    payload=out/'assets/new-parts-review.json';data=json.loads(payload.read_text())
+    data['records'].extend(project_fuses(out,read_fuses()))
+    assert len(data['records'])==537 and len({p['publicSku'] for p in data['records']})==537
+    payload.write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
+    summary.update(source_records=552,review_records=537,withheld=15,categories={**APPROVED,CATEGORY:183})
+    integrate(out,summary)

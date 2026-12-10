@@ -34,9 +34,7 @@ g.gwSavings={amount,label,markup};
     f=out/'preview-audio-products.html';h=f.read_text()
     h=replace(h,'</head>',tag+'</head>')
     old="if(p.discountPercent>0){const saving=document.createElement('p');saving.className='gw-rrp';saving.textContent='RRP R'+p.recommendedPrice.toFixed(2)+' · Save '+p.discountPercent+'%';body.append(saving)}"
-    h=replace(h,old,'')
-    h=replace(h,'body.append(title,meta,desc,price);','body.append(title,meta,desc,price);body.insertAdjacentHTML("beforeend",window.gwSavings.markup(p));')
-    h=replace(h,"card.className='product';","card.className='product';card.dataset.catalogueModel=p.modelNumber||'';")
+    h=replace(h,old,'card.dataset.catalogueModel=p.modelNumber||"";body.insertAdjacentHTML("beforeend",window.gwSavings.markup(p));')
     f.write_text(h)
     f=out/'preview-audio.html';h=f.read_text()
     h=replace(h,'</head>',tag+'</head>')

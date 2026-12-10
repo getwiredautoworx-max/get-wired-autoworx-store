@@ -13,8 +13,8 @@ assert marker['preview_only'] is True and marker['result']=='PASS'
 assert marker['commit']==os.environ['GITHUB_SHA']
 audio=json.loads((root/'assets/audio-catalogue-primary-preview.json').read_text())['records']
 parts=json.loads((root/'assets/new-parts-review.json').read_text())['records']
-assert len(audio)==619 and len(parts)==354 and marker['new_parts']['total_native_products']==973
-assert len({p['publicSku'] for p in parts})==354
+assert len(audio)==619 and len(parts)==537 and marker['new_parts']['total_native_products']==1156
+assert len({p['publicSku'] for p in parts})==537
 assert all(p['priceDisplay']=='Price On Request due to Limited Stock and Availability' for p in parts)
 assert hashlib.sha256((root/'assets/new-parts-review.json').read_bytes()).hexdigest()==marker['new_parts']['catalogue_sha256']
 assert hashlib.sha256((root/'catalogue.js').read_bytes()).hexdigest()==marker['catalogue_sha256']
@@ -57,7 +57,7 @@ if existing:
 # review-only client write guard and noindex; noindex is not authentication.
 files['.htaccess']=b'Options -Indexes\nDirectoryIndex index.html\n<IfModule mod_headers.c>\nHeader always set X-Robots-Tag "noindex, nofollow"\nHeader always set X-Content-Type-Options "nosniff"\nHeader always set Referrer-Policy "no-referrer"\nHeader always set X-Frame-Options "SAMEORIGIN"\n</IfModule>\n'
 files['robots.txt']=b'User-agent: *\nDisallow: /\n'
-manifest={'build_commit':marker['commit'],'source_preview':existing or None,'preview_only':True,'products':973,'audio':619,'asc':354,'files':{n:hashlib.sha256(v).hexdigest() for n,v in sorted(files.items())}}
+manifest={'build_commit':marker['commit'],'source_preview':existing or None,'preview_only':True,'products':1156,'audio':619,'asc':537,'files':{n:hashlib.sha256(v).hexdigest() for n,v in sorted(files.items())}}
 archive=out/'Get-Wired-AutoWorx-Axxess-full-store.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
     for n,v in sorted(files.items()):z.writestr(n,v)
