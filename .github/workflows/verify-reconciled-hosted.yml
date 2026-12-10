@@ -1,0 +1,21 @@
+name: Verify deployed ASC release without redeployment
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.asc-hosted-verify-trigger']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-reconciled-store
+          run-id: 48526754551
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: release
+      - run: python verify-reconciled-hosted.py
