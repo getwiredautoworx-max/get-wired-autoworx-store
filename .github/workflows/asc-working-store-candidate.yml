@@ -1,0 +1,59 @@
+name: Verify ASC working-store candidate
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths:
+      - '.github/workflows/asc-working-store-candidate.yml'
+      - 'scripts/assemble-asc-working-store.py'
+      - 'scripts/build-asc-catalogue-intake.py'
+      - 'tests/asc-working-store-browser.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: false
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: aa936c7cc2dd07172288c5161e13414942a6e009
+          path: source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download immutable baseline artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/"$GITHUB_REPOSITORY"/actions/artifacts/16404185695/zip > baseline.zip
+      - name: Validate pinned sources and build the candidate
+        run: |
+          set -euo pipefail
+          python -m pip install openpyxl==3.1.5 pillow
+          cp scripts/build-asc-catalogue-intake.py source/scripts/
+          cp catalogue-policies/asc-verified-baseline.json source/catalogue-policies/
+          python source/scripts/build-asc-catalogue-intake.py intake
+          python scripts/assemble-asc-working-store.py baseline.zip intake stocked-preview release-output "$GITHUB_SHA"
+      - name: Verify desktop and mobile native store
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview > /tmp/gw-store-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node tests/asc-working-store-browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-working-store-candidate
+          path: release-output/
+          if-no-files-found: error
+          retention-days: 30
