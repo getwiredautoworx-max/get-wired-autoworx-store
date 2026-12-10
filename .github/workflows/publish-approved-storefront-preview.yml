@@ -2,7 +2,7 @@ name: Publish isolated stocked store preview
 on:
   push:
     branches: [approved-storefront-preview-trigger]
-    paths: ['.preview-deploy-trigger']
+    paths: ['.preview-deploy-trigger', '.preview-build-trigger']
 permissions:
   contents: read
   actions: read
@@ -13,11 +13,20 @@ concurrency:
 jobs:
   preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
           path: preview-control
+          fetch-depth: 2
+      - name: Require an explicit deploy trigger; build-only is default
+        id: release_gate
+        run: |
+          if git -C preview-control diff --name-only HEAD^ HEAD | grep -Fxq '.preview-deploy-trigger'; then
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'deploy=false' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
         with:
           ref: c220c005161d70f6a645078d88bbc27ab7fa9c5a
@@ -29,18 +38,141 @@ jobs:
         run: |
           test "$(git -C source hash-object suppliers/Planetworld/get-wired-autoworx-car-audio-all-11-brands-in-stock.zip)" = 417ebe3c6739f534d4bcacc69b0b4e67495dd7a9
           test "$(git -C source hash-object suppliers/Planetworld/get-wired-autoworx-kicker-dec-feb-promo-final.xlsx)" = 7b634484a92dfc4da38a35cb7c5a4705e7088024
-      - uses: actions/download-artifact@v4
+      # Reproduce the accepted review package from its exact validated source; no expiring artifact.
+      - uses: actions/checkout@v4
         with:
-          name: confirmed-customer-preview
-          run-id: 46920824812
-          github-token: ${{ github.token }}
-          path: review-artifact
+          ref: 2fe06b584b8ce0cbda4b21f3bf37681cdf243808
+          path: review-source
+      - working-directory: review-source
+        run: pip install openpyxl==3.1.5 pillow beautifulsoup4
+      - name: Recover confirmed photo evidence without expired artifacts
+        working-directory: review-source
+        run: python scripts/recover-confirmed-planetworld-evidence.py
+      - working-directory: review-source
+        run: python scripts/apply-planetworld-exact-model-photos.py
+      - working-directory: review-source
+        run: python scripts/build-cloudflare-pages-public.py
+        env:
+          GW_INCLUDE_PREVIEW_ROUTES: '1'
+      - working-directory: review-source
+        run: python scripts/build-kicker-owner-preview.py
+      - working-directory: review-source
+        run: cp pages-public/kicker-image-audit.xlsx /tmp/kicker-image-audit.xlsx
+      - working-directory: review-source
+        run: python scripts/stage-planetworld-batch.py
+        env:
+          GW_BATCH_OWNER_REVIEW: '1'
+      - working-directory: review-source
+        run: python scripts/enrich-planetworld-specifications.py
+      - name: Verify approved workbook repairs preserve all other cells and original archive
+        working-directory: review-source
+        run: python scripts/verify-planetworld-workbook-repairs.py
+      - name: Check review scope
+        working-directory: review-source
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def read(path):
+              return json.loads(Path(path).read_text())
+          records = read("pages-public/assets/audio-catalogue-primary-preview.json")["records"]
+          stage = read("/tmp/planetworld-stage-result.json")
+          workbook = read("/tmp/planetworld-workbook-repair-report.json")
+          assert len(records) == stage["total"] == 693
+          assert sum(row["brand"] == "Kicker" for row in records) == 172
+          accepted = {"manufacturer_verified", "source_corroborated", "supplier_description_accepted"}
+          assert all(row.get("specificationStatus") in accepted for row in records)
+          assert stage["image_gate_pending"] == workbook["image_exceptions"]
+          assert stage["shared_photo_groups"] == workbook["shared_photo_groups"]
+          assert stage["deployable"] == workbook["final_image_acceptance"]
+          print("PLANETWORLD_IMAGE_GATE", stage["image_gate_pending"], stage["shared_photo_groups"], stage["deployable"])
+          PY
+          test -z "$(find pages-public -type f -iname '*.xlsx' -print -quit)"
+      - name: Finalize confirmed products and strip internal data
+        working-directory: review-source
+        run: python scripts/finalize-confirmed-audio-preview.py
+      - name: Validate the catalogue in a local browser
+        env:
+          URL: http://127.0.0.1:8765
+        working-directory: review-source
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory pages-public > /tmp/planetworld-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --fail --silent --retry 5 --retry-connrefused "$URL/owner-preview.html" > /dev/null
+          npm install --no-save playwright
+          npx playwright install chromium
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const base=process.env.URL;
+          const browser=await chromium.launch({headless:true});
+          for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+            const page=await browser.newPage({viewport});
+            await page.goto(base+'/owner-preview.html');
+            await page.locator('iframe').first().waitFor();
+            const data=await (await page.request.get(base+'/assets/audio-catalogue-primary-preview.json')).json();
+            const names=[...new Set(data.records.map(x=>x.brand))];
+            const summary=await (await page.request.get(base+'/confirmed-catalogue-result.json')).json();
+            assert.equal(data.records.length,summary.retained);
+            assert.equal(summary.source_records,summary.retained+Object.values(summary.excluded).reduce((a,b)=>a+b,0));
+            assert.ok(names.length>0);
+            assert.ok(data.records.every(p=>p.imageGatePassed===true&&p.priceDisplay==='Price On Request'&&p.availabilityDisplay==='Availability to confirm'&&!('indicativePrice' in p)&&!('stockSnapshot' in p)&&!('supplierBrand' in p)));
+            const frame=page.frameLocator('iframe').first();
+            await frame.locator('#categoryGrid a[href*="preview-audio.html?department=Car"]').waitFor({timeout:20000});
+            assert.equal(await frame.locator('#categoryGrid .rootCategoryLink').count(),1);
+            assert.ok(await frame.locator('#categoryGrid').evaluate(e=>e.scrollWidth<=e.clientWidth+2));
+            console.log('CONFIRMED_HOME_NAV_OK',viewport.width,summary.retained);
+            for(const name of names){
+              await page.goto(base+'/preview-audio.html?department=Car%20Audio');
+              const link=page.locator('#brands a[aria-label="'+name+'"]').first();
+              await link.waitFor({timeout:15000});
+              if(name==='Amplified'){
+                const logo=link.locator('img');
+                await logo.waitFor({timeout:15000});
+                await logo.evaluate(img=>img.decode());
+                assert.ok((await logo.getAttribute('src')).includes('assets/brand-logos/amplified.png'));
+                assert.ok(await logo.evaluate(img=>img.naturalWidth>=100));
+                console.log('AMPLIFIED_LOGO_TILE_OK',viewport.width);
+              }
+              await page.goto(new URL(await link.getAttribute('href'),base).href);
+              if(name==='Amplified'){
+                const logo=page.locator('.brandHero img');
+                await logo.waitFor({timeout:15000});
+                await logo.evaluate(img=>img.decode());
+                assert.ok(await logo.evaluate(img=>img.naturalWidth>=100));
+                console.log('AMPLIFIED_LOGO_BRAND_OK',viewport.width);
+              }
+              const card=page.locator('#types a.typeCard').first();
+              await card.waitFor({timeout:15000});
+              await card.click();
+              await page.locator('#products article.product').first().waitFor({timeout:15000});
+              console.log('LOCAL_BRAND_NAV_OK',viewport.width,name);
+            }
+            if(data.records.some(p=>p.modelNumber==='BBX-F1200'&&p.brand==='Alpine')){
+            await page.goto(base+'/preview-audio-brand.html?department=Car%20Audio&brand=Alpine');
+            await page.getByText('Amplifiers',{exact:true}).first().click();
+            const bbx=page.locator('article.product').filter({hasText:'BBX-F1200'}).first();
+            await bbx.getByText('Technical specifications & features',{exact:true}).waitFor();
+            await bbx.getByText('4 × 50 W',{exact:true}).waitFor();
+            console.log('TECHNICAL_SPEC_UI_OK',viewport.width);
+            }
+            await page.close();
+          }
+          await browser.close();
+          console.log('PLANETWORLD_LOCAL_REVIEW_OK',base+'/owner-preview.html');
+          JS
+      - name: Stage the reproduced review input
+        run: |
+          test "$(git -C review-source rev-parse HEAD)" = 2fe06b584b8ce0cbda4b21f3bf37681cdf243808
+          mv review-source/pages-public review-artifact
       - name: Build and validate RRP preview
         run: |
           pip install openpyxl==3.1.5
           python preview-control/test_stocked_preview_policy.py
           python preview-control/build-stocked-preview.py
       - name: Publish only to non-production Pages
+        if: steps.release_gate.outputs.deploy == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -48,6 +180,7 @@ jobs:
           command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
       - name: Verify hosted commit and catalogue
+        if: steps.release_gate.outputs.deploy == 'true'
         shell: bash
         run: |
           set -euo pipefail
