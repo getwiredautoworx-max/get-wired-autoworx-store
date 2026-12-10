@@ -1,0 +1,24 @@
+name: Verify published expanded policy review without redeployment
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.expanded-policy-verify-trigger']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-expanded-policy-review
+          run-id: 48643453119
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: release
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python verify-expanded-policy-release.py
