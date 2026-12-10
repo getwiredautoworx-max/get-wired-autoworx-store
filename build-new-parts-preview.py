@@ -90,23 +90,14 @@ def project(members,out):
 
 def integrate(out,summary):
     out=Path(out)
-    page=Path(__file__).with_name('new-parts-preview.html').read_text(encoding='utf-8')
-    (out/'new-parts-preview.html').write_text(page,encoding='utf-8')
-    links='<nav aria-label="New parts categories" style="display:flex;flex-wrap:wrap;gap:10px;padding:12px;background:#08223a"><a style="color:white" href="new-parts-preview.html?category=Car%20Aerials">Car Audio › Aerials (77)</a><a style="color:white" href="new-parts-preview.html?category=Automotive%20Globes">Auto Electrical › Automotive Globes (155)</a><a style="color:white" href="new-parts-preview.html?category=Fuel%20Pumps">Auto Electrical › Fuel Pumps (122)</a></nav>'
-    # Add links to established customer preview, preserving all existing audio routes.
-    for filename in ('owner-preview.html','preview-category.html','preview-audio.html','index-new.html'):
-        f=out/filename
-        h=f.read_text(encoding='utf-8')
-        h,n=re.subn(r'(<body\b[^>]*>)',lambda m:m.group(0)+links,h,count=1,flags=re.I)
-        assert n==1,filename
-        f.write_text(h,encoding='utf-8')
-    # The old empty ASC sample and obsolete pilot are replaced, not revived.
-    for name,category in [('preview-asc-sample.html','Car%20Aerials'),('preview-auto-electrical.html','Automotive%20Globes')]:
-        (out/name).write_text('<!doctype html><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=new-parts-preview.html?category='+category+'"><a href="new-parts-preview.html?category='+category+'">Browse parts</a>',encoding='utf-8')
+    from integrate_native_parts import update
+    summary.update(update(out))
+    dest=out/'assets/new-parts-review.json'
+    summary['catalogue_sha256']=hashlib.sha256(dest.read_bytes()).hexdigest()
     marker=out/'qa-build-result.json'
     m=json.loads(marker.read_text()); assert m['products']==619 and m['preview_only'] is True
     m['new_parts']=summary; marker.write_text(json.dumps(m),encoding='utf-8')
-    print('NEW_PARTS_PREVIEW_PASS',json.dumps(summary,sort_keys=True),flush=True)
+    print('NEW_PARTS_NATIVE_INTEGRATION_PASS',json.dumps(summary,sort_keys=True),flush=True)
 if __name__=='__main__':
     import sys
     out=Path('stocked-preview')

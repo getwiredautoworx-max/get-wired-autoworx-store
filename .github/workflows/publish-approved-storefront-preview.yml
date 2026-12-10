@@ -216,6 +216,47 @@ jobs:
               assert.ok(style.font>=15&&style.opacity===1,JSON.stringify(style));
             };
             await readable(frame.locator('article.product [data-product-description]').first());
+            const parts=(await (await page.request.get(base+'/assets/new-parts-review.json')).json()).records;
+            assert.equal(parts.length,354);
+            await frame.locator('#categoryGrid a[href*="ba263c9f-d038-48bd-bca0-944f3ebdc5e9"]').waitFor();
+            assert.equal(await frame.locator('#categoryGrid .rootCategoryLink').count(),2);
+            assert.equal(await frame.locator('body').evaluate(()=>window.gwProducts.length),973);
+            assert.equal(await frame.locator('nav[aria-label="New parts categories"]').count(),0);
+            const sample=parts.find(p=>p.category==='Fuel Pumps');
+            await frame.locator('button.headerPartSearch').click();
+            await frame.locator('#partSearchQuery').fill(sample.publicSku);
+            const result=frame.locator('#partSearchResults [data-view-part]').first();
+            await result.waitFor();
+            await result.click();
+            await frame.locator('#productModal.open').waitFor();
+            assert.ok((await frame.locator('#detailContent').innerText()).includes(sample.publicSku));
+            await frame.locator('#modalClose').click();
+            await frame.locator('#categoryGrid a[href*="ba263c9f-d038-48bd-bca0-944f3ebdc5e9"]').click();
+            await frame.locator('#grid a.card').first().waitFor();
+            assert.equal(await frame.locator('#grid a.card').count(),2);
+            assert.match(await frame.locator('#grid a.card').filter({hasText:'Automotive Globes'}).innerText(),/155 products/);
+            assert.match(await frame.locator('#grid a.card').filter({hasText:'Fuel Pumps'}).innerText(),/122 products/);
+            const links=await frame.locator('#grid a.card').evaluateAll(els=>els.map(e=>({href:e.href,name:e.querySelector('h2').textContent})));
+            for(const {href,name} of links){
+              await page.goto(href);
+              await page.locator('article.product[data-id^="owner-parts-"]').first().waitFor({timeout:20000});
+              assert.equal(await page.locator('article.product').count(),60);
+              assert.equal(await page.locator('#productCount').innerText(),(name==='Fuel Pumps'?122:155)+' products');
+              assert.ok((await page.locator('article.product [data-product-price]').allTextContents()).every(t=>t==='Price On Request due to Limited Stock and Availability'));
+              await readable(page.locator('article.product [data-product-description]').first());
+              await page.locator('article.product img').first().evaluate(img=>img.decode());
+              await page.locator('article.product [data-product-model]').first().click();
+              await page.locator('#productModal.open').waitFor();
+              assert.ok((await page.locator('#detailContent').innerText()).includes('Price On Request due to Limited Stock and Availability'));
+              console.log('NATIVE_AUTO_CATEGORY_PASS',viewport.width,name);
+            }
+            await page.goto(base+'/preview-audio.html?department=Car%20Audio');
+            await page.locator('#gwAerialCategory').click();
+            await page.locator('#grid a.card').filter({hasText:'Aerials'}).click();
+            await page.locator('article.product[data-id^="owner-parts-"]').first().waitFor({timeout:20000});
+            assert.equal(await page.locator('#productCount').innerText(),'77 products');
+            console.log('NATIVE_AERIALS_AND_GLOBAL_SEARCH_PASS',viewport.width);
+
             for(const name of [...new Set(data.records.map(p=>p.brand))]){
               await page.goto(base+'/preview-audio.html?department=Car%20Audio');
               const link=page.locator('#brands a[aria-label="'+name+'"]').first();
@@ -255,18 +296,24 @@ jobs:
             sleep 3
           done
           test "$ok" = 1
-          curl -fsS "$base/catalogue.js?sha=$GITHUB_SHA" -o /tmp/hosted-catalogue.js
+          curl -fLsS "$base/catalogue.js?sha=$GITHUB_SHA" -o /tmp/hosted-catalogue.js
           cmp stocked-preview/catalogue.js /tmp/hosted-catalogue.js
-          curl -fsS "$base/" -o /tmp/hosted-index.html
+          curl -fLsS "$base/" -o /tmp/hosted-index.html
           cmp stocked-preview/index.html /tmp/hosted-index.html
-          curl -fsS "$base/assets/audio-catalogue-primary-preview.json?sha=$GITHUB_SHA" -o /tmp/hosted-primary.json
+          curl -fLsS "$base/assets/audio-catalogue-primary-preview.json?sha=$GITHUB_SHA" -o /tmp/hosted-primary.json
           cmp stocked-preview/assets/audio-catalogue-primary-preview.json /tmp/hosted-primary.json
-          curl -fsS "$base/assets/gw-premium-shell.css?sha=$GITHUB_SHA" -o /tmp/hosted-shell.css
+          curl -fLsS "$base/assets/gw-premium-shell.css?sha=$GITHUB_SHA" -o /tmp/hosted-shell.css
           cmp stocked-preview/assets/gw-premium-shell.css /tmp/hosted-shell.css
-          curl -fsS "$base/index-new.html?sha=$GITHUB_SHA" -o /tmp/hosted-home.html
+          curl -fLsS "$base/index-new.html?sha=$GITHUB_SHA" -o /tmp/hosted-home.html
           cmp stocked-preview/index-new.html /tmp/hosted-home.html
-          curl -fsS "$base/preview-audio-products.html?sha=$GITHUB_SHA" -o /tmp/hosted-products.html
+          curl -fLsS "$base/preview-audio-products.html?sha=$GITHUB_SHA" -o /tmp/hosted-products.html
           cmp stocked-preview/preview-audio-products.html /tmp/hosted-products.html
-          curl -fsS "$base/assets/new-parts-review.json?sha=$GITHUB_SHA" -o /tmp/hosted-parts.json
+          curl -fLsS "$base/assets/new-parts-review.json?sha=$GITHUB_SHA" -o /tmp/hosted-parts.json
           cmp stocked-preview/assets/new-parts-review.json /tmp/hosted-parts.json
+          curl -fLsS "$base/preview-category.html?sha=$GITHUB_SHA" -o /tmp/hosted-category.html
+          cmp stocked-preview/preview-category.html /tmp/hosted-category.html
+          curl -fLsS "$base/preview-audio.html?sha=$GITHUB_SHA" -o /tmp/hosted-audio.html
+          cmp stocked-preview/preview-audio.html /tmp/hosted-audio.html
+          curl -fLsS "$base/assets/category-tree.json?sha=$GITHUB_SHA" -o /tmp/hosted-tree.json
+          cmp stocked-preview/assets/category-tree.json /tmp/hosted-tree.json
           echo "STOCKED_PREVIEW_VERIFIED $base/ $GITHUB_SHA"
