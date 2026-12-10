@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-12T15:19:36Z",
+  "generated_at": "2026-12-10T18:03:49Z",
   "source": "Supabase active category rows and active product assignments; refreshed automatically by GitHub Actions.",
   "categories": [
     {
@@ -261,15 +261,6 @@
       "parent_id": "f91c7c30-82b4-42d4-bf4f-e807172cedc4",
       "active": true,
       "sort_order": 1001,
-      "direct_active_products": 0
-    },
-    {
-      "id": "aa530930-84c5-5a84-b1bb-1e2896d67f3b",
-      "name": "Fuel Pumps",
-      "slug": "fuel-pumps",
-      "parent_id": "ba263c9f-d038-48bd-bca0-944f3ebdc5e9",
-      "active": true,
-      "sort_order": 50,
       "direct_active_products": 0
     }
   ]
