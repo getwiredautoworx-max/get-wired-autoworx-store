@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {requestQuantity,legacyOfferTotals} from '../supabase/functions/_shared/legacy-quote-policy.mjs';
+const now=Date.parse('2026-12-10T08:00:00Z'),valid='2026-12-10T12:00:00Z';
+const base={requestedQuantity:3,unitPrice:'499.99',stockAvailable:3,supplierValidUntil:valid,now};
+test('server calculates R35 per unit and VAT-inclusive total',()=>{const x=legacyOfferTotals(base);assert.deepEqual(x,{unit:499.99,quantity:3,merchandise:1499.97,packaging:105,delivery:0,total:1604.97,expiresAt:valid});assert.equal(legacyOfferTotals({...base,deliveryTotal:85.50}).total,1690.47)});
+test('reject unsafe quantity, stock, money and additional VAT',()=>{for(const v of [0,-1,1.5,100,'',null,'2.1',Infinity])assert.throws(()=>requestQuantity(v));for(const patch of [{quantity:1},{stockAvailable:2},{stockAvailable:null},{unitPrice:-1},{unitPrice:0},{deliveryTotal:-10},{deliveryTotal:1.005},{extraVat:5}])assert.throws(()=>legacyOfferTotals({...base,...patch}))});
+test('supplier and customer offer expiry are bounded',()=>{for(const patch of [{supplierValidUntil:null},{supplierValidUntil:'2026-12-09T00:00:00Z'},{expiresAt:'2026-12-10T13:00:00Z'},{expiresAt:'2026-12-10T08:00:00Z'}])assert.throws(()=>legacyOfferTotals({...base,...patch}));assert.equal(legacyOfferTotals({...base,supplierValidUntil:'2026-12-20T08:00:00Z'}).expiresAt,'2026-12-11T08:00:00.000Z')});

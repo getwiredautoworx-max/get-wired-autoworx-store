@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { chooseSupplierCandidate } from "../_shared/supplier-routing.mjs";
+import { requestQuantity, legacyOfferTotals } from "../_shared/legacy-quote-policy.mjs";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const secret = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")!).default;
@@ -37,7 +38,7 @@ Deno.serve(async req=>{
 
     if(req.method==="POST"&&action==="create_request"){
       const sku=String(b.public_sku||"").trim(), name=String(b.customer_name||"").trim();
-      const qty=Math.max(1,Math.floor(Number(b.quantity||1)));
+      let qty; try {qty=requestQuantity(b.quantity??1)} catch(e) {return json({ok:false,error:(e as Error).message},400)}
       if(!sku||!name) return json({ok:false,error:"Product SKU and customer name are required."},400);
       const {data:p,error:pe}=await db.from("products").select("id,public_sku,name,active").eq("public_sku",sku).eq("active",true).maybeSingle();
       if(pe||!p) return json({ok:false,error:"Product could not be verified."},404);
@@ -160,20 +161,20 @@ Deno.serve(async req=>{
       if(qe||!q) return json({ok:false,error:"Quote not found."},404);
       if(!q.supplier_id) return json({ok:false,error:"Assign the actual supplier and record its response before creating a customer offer."},409);
       if(!sr) return json({ok:false,error:"A verified supplier response is required before creating a customer offer."},409);
-      const {data:srRow,error:sre}=await qdb.from("supplier_quote_responses").select("id,supplier_id")
+      const {data:srRow,error:sre}=await qdb.from("supplier_quote_responses").select("id,supplier_id,stock_available,quote_valid_until")
         .eq("id",sr).eq("quote_request_id",id).maybeSingle();
       if(sre) throw sre;
       if(!srRow||srRow.supplier_id!==q.supplier_id) return json({ok:false,error:"The supplier response does not match the supplier assigned to this quote."},409);
-      const unit=Number(b.unit_selling_price), qty=Math.max(1,Math.floor(Number(b.quantity||q.quantity||1)));
-      const pack=Number(b.packaging_total||0), freight=Number(b.delivery_total||0), vat=b.vat_total==null?0:Number(b.vat_total);
-      if(!Number.isFinite(unit)||unit<0) return json({ok:false,error:"Valid selling price required."},400);
-      const merchandise=unit*qty, total=merchandise+pack+freight+vat;
+      let totals;
+      try {totals=legacyOfferTotals({requestedQuantity:q.quantity,quantity:b.quantity,unitPrice:b.unit_selling_price,stockAvailable:srRow.stock_available,deliveryTotal:b.delivery_total??0,extraVat:b.vat_total??0,supplierValidUntil:srRow.quote_valid_until,expiresAt:b.expires_at});}
+      catch(e){return json({ok:false,error:(e as Error).message},400);}
+      const {unit,merchandise,packaging:pack,delivery:freight,total,expiresAt}=totals,vat=0;
       const {data:o,error}=await qdb.from("quote_customer_offers").insert({
         quote_request_id:id,supplier_response_id:sr||null,unit_selling_price:unit,
         merchandise_total:merchandise,packaging_total:pack,delivery_total:freight,vat_total:vat,
         grand_total:total,currency:"ZAR",payment_terms:b.payment_terms||null,
         customer_message:b.customer_message||null,approved_by:a.user.id,approved_at:new Date().toISOString(),
-        expires_at:b.expires_at||null
+        expires_at:expiresAt
       }).select("*").single();
       if(error) throw error;
       await qdb.from("quote_requests").update({status:"QUOTED_TO_CUSTOMER",updated_at:new Date().toISOString()}).eq("id",id);
@@ -187,7 +188,8 @@ Deno.serve(async req=>{
 
     if(req.method==="POST"&&action==="record_payment"){
       const id=String(b.quote_id||""), status=String(b.payment_status||"PAID");
-      if(!["PAID","FAILED","EXPIRED","CANCELLED"].includes(status)) return json({ok:false,error:"Invalid payment status."},400);
+      if(status==="PAID") return json({ok:false,error:"Verified payment reconciliation is required; manual status changes do not establish cleared funds."},409);
+      if(!["FAILED","EXPIRED","CANCELLED"].includes(status)) return json({ok:false,error:"Invalid payment status."},400);
       const {data:o,error:oe}=await qdb.from("quote_customer_offers").select("id,quote_request_id").eq("quote_request_id",id).order("created_at",{ascending:false}).limit(1).maybeSingle();
       if(oe) throw oe; if(!o) return json({ok:false,error:"Offer not found."},404);
       const {data:pl}=await qdb.from("quote_payment_links").select("id").eq("offer_id",o.id).order("created_at",{ascending:false}).limit(1).maybeSingle();

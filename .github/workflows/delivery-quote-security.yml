@@ -8,6 +8,11 @@ on:
       - 'supabase/functions/_shared/checkout-cart*'
       - 'supabase/functions/_shared/delivery-quote*'
       - 'supabase/functions/_shared/hybrid-quote*'
+      - 'supabase/functions/_shared/legacy-quote-policy*'
+      - 'supabase/functions/supplier-quote/**'
+      - 'tests/legacy-quote-policy.test.mjs'
+      - 'supabase/candidates/**'
+      - 'supabase/tests/checkout-idempotency-candidate.test.mjs'
       - 'supabase/functions/_shared/secure-collection*'
       - 'tests/hybrid-quote.test.mjs'
       - 'tests/secure-collection.test.mjs'
@@ -22,6 +27,11 @@ on:
       - 'supabase/functions/_shared/checkout-cart*'
       - 'supabase/functions/_shared/delivery-quote*'
       - 'supabase/functions/_shared/hybrid-quote*'
+      - 'supabase/functions/_shared/legacy-quote-policy*'
+      - 'supabase/functions/supplier-quote/**'
+      - 'tests/legacy-quote-policy.test.mjs'
+      - 'supabase/candidates/**'
+      - 'supabase/tests/checkout-idempotency-candidate.test.mjs'
       - 'supabase/functions/_shared/secure-collection*'
       - 'tests/hybrid-quote.test.mjs'
       - 'tests/secure-collection.test.mjs'
@@ -68,12 +78,13 @@ jobs:
         with:
           node-version: 22
       - name: Run canonical checkout cart regression tests
-        run: node --test supabase/functions/_shared/checkout-cart.test.mjs tests/hybrid-quote.test.mjs tests/secure-collection.test.mjs
+        run: node --test supabase/functions/_shared/checkout-cart.test.mjs tests/hybrid-quote.test.mjs tests/secure-collection.test.mjs tests/legacy-quote-policy.test.mjs
       - name: Validate nonce migration in isolated PostgreSQL
         run: |
           npm install --no-save @electric-sql/pglite
           node supabase/tests/delivery-quote-migration.test.mjs
           node supabase/tests/checkout-policy-audit-migration.test.mjs
+          node supabase/tests/checkout-idempotency-candidate.test.mjs
       - name: Run isolated checkout handler integration tests
         run: deno test --allow-env supabase/functions/store-checkout/index.integration_test.ts
       - name: Verify courier collection address is private configuration
@@ -84,3 +95,7 @@ jobs:
         run: deno check supabase/functions/shipping-quote/index.ts
       - name: Type-check checkout
         run: deno check supabase/functions/store-checkout/index.ts
+      - name: Check supplier quote routing and type safety
+        run: |
+          node scripts/supplier-quote-routing-static.test.mjs
+          deno check supabase/functions/supplier-quote/index.ts

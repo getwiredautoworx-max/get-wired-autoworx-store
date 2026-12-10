@@ -8,7 +8,7 @@ export function classifyBasket(items,confirmations,now){
   need(Array.isArray(items)&&items.length>0&&items.length<=100,'INVALID_CART');
   need(confirmations instanceof Map,'INVALID_CONFIRMATIONS');
   const grouped=new Map();
-  for(const i of items){need(skuValid(i.sku),'INVALID_SKU');const q=integer(i.quantity,'INVALID_QUANTITY',1,10000);grouped.set(i.sku,integer((grouped.get(i.sku)||0)+q,'INVALID_QUANTITY',1,10000))}
+  for(const i of items){need(skuValid(i.sku),'INVALID_SKU');const q=integer(i.quantity,'INVALID_QUANTITY',1,99);grouped.set(i.sku,integer((grouped.get(i.sku)||0)+q,'INVALID_QUANTITY',1,99))}
   const at=timestamp(now),confirmed=[],pending=[];
   for(const [sku,quantity] of grouped){const c=confirmations.get(sku);const ready=c?.priceConfirmed===true&&c?.stockConfirmed===true&&Number.isSafeInteger(c.unitCents)&&c.unitCents>0&&Number.isSafeInteger(c.availableQuantity)&&c.availableQuantity>=quantity&&Number.isFinite(Date.parse(c.validUntil))&&Date.parse(c.validUntil)>at;(ready?confirmed:pending).push({sku,quantity,...(ready?{unitCents:c.unitCents}:{})})}
   return {confirmed,pending};
@@ -20,7 +20,7 @@ export function quoteTotals({quote,latestRevision,customerId,selection,fulfilmen
   need(quote.status==='SENT','QUOTE_NOT_ACCEPTABLE');
   const at=timestamp(now);need(timestamp(quote.expiresAt)>at,'QUOTE_EXPIRED');
   need(Array.isArray(quote.lines)&&quote.lines.length>0&&quote.lines.length<=100,'INVALID_QUOTE_LINES');
-  const lines=new Map();for(const line of quote.lines){need(typeof line.id==='string'&&line.id&&!lines.has(line.id),'DUPLICATE_QUOTE_LINE');lines.set(line.id,line)}
+  const lines=new Map(),quotedSkus=new Set();for(const line of quote.lines){need(typeof line.id==='string'&&line.id&&!lines.has(line.id),'DUPLICATE_QUOTE_LINE');need(skuValid(line.sku),'INVALID_SKU');need(!quotedSkus.has(line.sku),'DUPLICATE_QUOTE_SKU');quotedSkus.add(line.sku);lines.set(line.id,line)}
   need(Array.isArray(selection)&&selection.length>0&&selection.length<=lines.size,'EMPTY_OR_INVALID_SELECTION');
   const seen=new Set(),accepted=[];let subtotal=0,units=0;
   for(const item of selection){
@@ -28,10 +28,10 @@ export function quoteTotals({quote,latestRevision,customerId,selection,fulfilmen
     const l=lines.get(item.lineId);need(l&&l.status==='CONFIRMED','LINE_UNAVAILABLE');
     need(timestamp(l.validUntil)>at,'CONFIRMATION_EXPIRED');
     need(skuValid(l.sku),'INVALID_SKU');
-    const quantity=integer(item.quantity,'INVALID_QUANTITY',1,10000);
-    need(quantity<=integer(l.confirmedQuantity,'INVALID_CONFIRMED_QUANTITY',1,10000),'QUANTITY_RECONFIRMATION_REQUIRED');
-    need(quantity<=integer(l.requestedQuantity,'INVALID_REQUESTED_QUANTITY',1,10000),'QUANTITY_RECONFIRMATION_REQUIRED');
-    const unitCents=integer(l.unitCents,'INVALID_PRICE',1,100000000);
+    const quantity=integer(item.quantity,'INVALID_QUANTITY',1,99);
+    need(quantity<=integer(l.confirmedQuantity,'INVALID_CONFIRMED_QUANTITY',1,99),'QUANTITY_RECONFIRMATION_REQUIRED');
+    need(quantity<=integer(l.requestedQuantity,'INVALID_REQUESTED_QUANTITY',1,99),'QUANTITY_RECONFIRMATION_REQUIRED');
+    const unitCents=integer(l.unitCents,'INVALID_PRICE',1,990000);
     subtotal=integer(subtotal+unitCents*quantity,'TOTAL_OVERFLOW');units=integer(units+quantity,'QUANTITY_OVERFLOW');
     accepted.push({lineId:l.id,sku:l.sku,quantity,unitCents});
   }

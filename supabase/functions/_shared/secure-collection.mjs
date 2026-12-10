@@ -24,6 +24,7 @@ function equalDigest(a,b){
 export function assertCollectionReady({order,pass,actor,identity,now}){
   require(actor?.authorisedRelease===true&&typeof actor.id==='string'&&actor.id.length>0,'STAFF_NOT_AUTHORISED');
   require(order?.fulfilment==='pickup','NOT_PICKUP');
+  require([order.id,order.collectorId,order.appointmentId,order.currentIssuanceId].every(x=>typeof x==='string'&&x.length>0),'INVALID_BINDING');
   require(order.payment?.verified===true&&['BANK_CLEARED','PROVIDER_VERIFIED'].includes(order.payment.source)&&order.payment.status==='PAID','PAYMENT_NOT_VERIFIED');
   require(order.hold===false&&order.fraudReview==='CLEARED','ORDER_ON_HOLD');
   require(order.releaseStatus==='READY'&&order.ownerApproved===true,'NOT_AUTHORISED_FOR_COLLECTION');
@@ -32,6 +33,7 @@ export function assertCollectionReady({order,pass,actor,identity,now}){
   require(identity?.verifiedInPerson===true&&identity.collectorId===order.collectorId&&identity.actorId===actor.id,'COLLECTOR_NOT_VERIFIED');
   require(Number.isInteger(pass.failedAttempts)&&pass.failedAttempts>=0&&pass.failedAttempts<5,'PASS_LOCKED');
   const t=date(now);require(t>=date(order.appointmentStart)&&t<date(order.appointmentEnd)&&t<date(pass.expiresAt),'OUTSIDE_COLLECTION_WINDOW');
+  const verifiedAt=date(identity.verifiedAt);require(verifiedAt>=date(order.appointmentStart)&&verifiedAt<=t&&t-verifiedAt<=5*60*1000,'STALE_IDENTITY_VERIFICATION');
   return true;
 }
 // Caller MUST hold row locks on order and pass; persist returned state and audit in one transaction.
