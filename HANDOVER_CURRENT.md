@@ -1,3 +1,5 @@
+> **LATEST CHECKPOINT (10 December 2026 evening):** Read the current authoritative checkpoint at the top of [MASTER_EXECUTION_HANDOVER.md](MASTER_EXECUTION_HANDOVER.md) first. It overrides stale preview counts and old deployment status. Historical evidence below remains unchanged.
+
 > **MANDATORY FIRST READ (4 December 2026):** [MASTER_EXECUTION_HANDOVER.md](MASTER_EXECUTION_HANDOVER.md) is the current operational contract and execution queue. Read it first; this file preserves historical evidence and supplementary instructions. Latest explicit owner instructions take precedence. Do not execute superseded historical restrictions.
 
 # MANDATORY SESSION START — OWNER PROJECT EXECUTION STANDARDS (2026-12-04)
