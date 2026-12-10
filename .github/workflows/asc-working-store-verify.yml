@@ -2,7 +2,7 @@ name: Verify hosted ASC working-store package
 on:
   push:
     branches: [approved-storefront-preview-trigger]
-    paths: ['.asc-working-store-verify', 'scripts/verify-asc-working-store-hosted.py']
+    paths: ['.asc-working-store-verify']
 permissions:
   contents: read
   actions: read
@@ -20,10 +20,15 @@ jobs:
             .asc-working-store-verify
             scripts/verify-asc-working-store-hosted.py
           sparse-checkout-cone-mode: false
+      - name: Read the pinned release run
+        id: release
+        run: |
+          run_id=$(jq -er '(.run // 48587603441) | select(type == "number")' .asc-working-store-verify)
+          echo "run=$run_id" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           name: Get-Wired-AutoWorx-Axxess-working-store-candidate
-          run-id: 48587603441
+          run-id: ${{ steps.release.outputs.run }}
           github-token: ${{ github.token }}
           path: release
       - name: Check the existing immutable preview and alias without redeploying

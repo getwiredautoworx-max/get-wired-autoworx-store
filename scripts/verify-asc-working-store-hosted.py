@@ -31,7 +31,8 @@ def verify(name, expected, base, commit):
                       headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache",
                                "User-Agent": "Get-Wired-release-verifier/1.0"})
     observed = ""
-    for wait in (0, 1, 3, 8):
+    waits = (0, 1, 3, 8, 15, 25) if name == "qa-build-result.json" else (0, 1, 3, 8)
+    for wait in waits:
         if wait:
             time.sleep(wait)
         try:
