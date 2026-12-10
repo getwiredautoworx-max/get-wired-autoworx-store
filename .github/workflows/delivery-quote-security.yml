@@ -99,3 +99,9 @@ jobs:
         run: |
           node scripts/supplier-quote-routing-static.test.mjs
           deno check supabase/functions/supplier-quote/index.ts
+  hosted-preview-read-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify previously published price and ASC assets without redeployment
+        run: python scripts/verify-hosted-pricing-preview.py
