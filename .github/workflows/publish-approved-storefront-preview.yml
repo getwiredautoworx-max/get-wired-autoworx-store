@@ -207,6 +207,9 @@ jobs:
             const homePrice=frame.locator('article.product [data-product-price]').first();
             await homePrice.waitFor({timeout:20000});
             assert.match(await homePrice.innerText(),/^R.*incl\. VAT/);
+            const homeRows=await frame.locator('article.product[data-id^="owner-confirmed-audio-"] [data-product-price]').allTextContents();
+            assert.ok(homeRows.length>0 && homeRows.every(x=>/^R.*incl\. VAT/.test(x)), 'All rendered Planetworld home prices must be numeric');
+            console.log('PLANETWORLD_HOME_PRICE_PASS',viewport.width,homeRows.length);
             const readable=async locator=>{
               const style=await locator.evaluate(e=>{const s=getComputedStyle(e);return {color:s.color,font:parseFloat(s.fontSize),opacity:Number(s.opacity)}});
               assert.equal(style.color,'rgb(23, 43, 62)');

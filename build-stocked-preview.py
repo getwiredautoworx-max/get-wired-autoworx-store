@@ -153,8 +153,8 @@ for f in out.glob('*.html'):
         # for checkout gating and only use the approved review data on preview products.
         assert "const audioProducts=gwPreviewAudioRows" in h
         old="description:p.description,price:null,stock_quantity:0,image_url:p.imageUrl"
-        assert old in h
-        h=h.replace(old,"description:p.description,price:p.reviewPrice??null,priceDisplay:p.priceDisplay||'',recommendedPrice:p.recommendedPrice??null,discountPercent:p.discountPercent||0,brand:p.brand,stock_quantity:0,image_url:p.imageUrl",1)
+        assert h.count(old)==2, 'Both audio projections must preserve advertised prices'
+        h=h.replace(old,"description:p.description,price:p.reviewPrice??null,priceDisplay:p.priceDisplay||'',recommendedPrice:p.recommendedPrice??null,discountPercent:p.discountPercent||0,brand:p.brand,stock_quantity:0,image_url:p.imageUrl")
         anchor='function priceVerified(p){'
         assert anchor in h
         h=h.replace(anchor,"function advertisedPrice(p){return p&&p.ownerPreviewOnly&&p.priceDisplay?p.priceDisplay:priceVerified(p)?money(p.price):'Price On Request'}"+anchor,1)
