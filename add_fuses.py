@@ -49,7 +49,12 @@ def project(out,members):
         assert path=='Automotive Fuses/Images/'+sku+'.png' and path in members and path not in used
         used.add(path);raw=members[path];digest=hashlib.sha256(raw).hexdigest();assert digest not in hashes;hashes.add(digest)
         with Image.open(io.BytesIO(raw)) as im:
-            assert im.mode=='RGBA' and im.size==(800,800);lo,hi=im.getchannel('A').getextrema();assert lo==0 and hi>0;im.verify()
+            assert im.mode=='RGBA' and im.size==(800,800)
+            im.verify()
+        # PNG verification must precede decoding; reopen to inspect alpha pixels.
+        with Image.open(io.BytesIO(raw)) as im:
+            lo,hi=im.getchannel('A').getextrema()
+            assert lo==0 and hi>0
         if sku in HELD:continue
         assert d['Verification Status']=='Verified'
         def safe(v):

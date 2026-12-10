@@ -1,1 +1,2 @@
 2026-12-10: authorised non-production stocked preview; preserve validated 619 audio + 537 ASC review records, include latest policy pages and local-only checkout review; no live payment or DB changes. Main policy source 540c290a323f26000ff5ff7f86532037f49bdafa
+2026-12-10: retry after correcting Pillow PNG verification order; preserve all existing source and image gates; non-production only.
