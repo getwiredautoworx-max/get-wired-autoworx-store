@@ -78,15 +78,15 @@ Deno.serve(async req=>{
       const token=String(req.method==="POST"?b.public_token:u.searchParams.get("token")||"");
       if(!token) return json({ok:false,error:"Offer access token required."},400);
       const {data:o,error:oe}=await qdb.from("quote_customer_offers")
-        .select("id,quote_request_id,unit_selling_price,merchandise_total,packaging_total,delivery_total,vat_total,grand_total,currency,payment_terms,customer_message,sent_at,expires_at,accepted_at,policy_acceptance")
+        .select("id,quote_request_id,unit_selling_price,merchandise_total,packaging_total,delivery_total,vat_total,grand_total,currency,payment_terms,customer_message,sent_at,expires_at,accepted_at,policy_acceptance,fulfilment_method,fulfilment_address")
         .eq("public_token",token).order("created_at",{ascending:false}).limit(1).maybeSingle();
       if(oe) throw oe;
       if(!o) return json({ok:false,error:"Offer not found."},404);
-      const {data:q,error:qe}=await qdb.from("quote_requests").select("id,quote_number,public_sku,product_name,quantity,customer_name,status,expires_at,delivery_address,delivery_details").eq("id",o.quote_request_id).single();
+      const {data:q,error:qe}=await qdb.from("quote_requests").select("id,quote_number,public_sku,product_name,quantity,status,expires_at").eq("id",o.quote_request_id).single();
       if(qe||!q) return json({ok:false,error:"Quote not found."},404);
       const {data:latest,error:latestError}=await qdb.from("quote_customer_offers").select("id").eq("quote_request_id",q.id).order("created_at",{ascending:false}).order("id",{ascending:false}).limit(1).maybeSingle();
       if(latestError) throw latestError;
-      if(latest?.id!==o.id || !o.expires_at || Date.parse(o.expires_at)<=Date.now() || !["QUOTED_TO_CUSTOMER","ACCEPTED_PAYMENT_PENDING"].includes(q.status)) return json({ok:false,error:"This quotation is no longer current. Please contact us for an updated quotation."},409);
+      if(latest?.id!==o.id || !["pickup","delivery"].includes(o.fulfilment_method) || !o.expires_at || Date.parse(o.expires_at)<=Date.now() || !["QUOTED_TO_CUSTOMER","ACCEPTED_PAYMENT_PENDING"].includes(q.status)) return json({ok:false,error:"This quotation is no longer current. Please contact us for an updated quotation."},409);
       const {policy_acceptance,...publicOffer}=o;
       return json({ok:true,quote:q,offer:publicOffer,policy_version:PURCHASE_POLICY_VERSION,purchase_notice:PURCHASE_NOTICE,accepted_current_policy:policy_acceptance?.policy_version===PURCHASE_POLICY_VERSION&&policy_acceptance?.terms_accepted===true&&policy_acceptance?.returns_accepted===true,payment_link:null});
     }
@@ -166,8 +166,11 @@ Deno.serve(async req=>{
         .eq("id",sr).eq("quote_request_id",id).maybeSingle();
       if(sre) throw sre;
       if(!srRow||srRow.supplier_id!==q.supplier_id) return json({ok:false,error:"The supplier response does not match the supplier assigned to this quote."},409);
+      const fulfilmentMethod=b.fulfilment_method;
+      const fulfilmentAddress=typeof b.fulfilment_address==="string"?b.fulfilment_address.trim():"";
+      if(!["pickup","delivery"].includes(fulfilmentMethod)|| (fulfilmentMethod==="delivery"&&(!fulfilmentAddress||fulfilmentAddress.length>1000))) return json({ok:false,error:"Confirm collection or a delivery address before quoting."},400);
       let totals;
-      try {totals=legacyOfferTotals({requestedQuantity:q.quantity,quantity:b.quantity,unitPrice:b.unit_selling_price,stockAvailable:srRow.stock_available,deliveryTotal:b.delivery_total??0,extraVat:b.vat_total??0,supplierValidUntil:srRow.quote_valid_until,expiresAt:b.expires_at});}
+      try {totals=legacyOfferTotals({requestedQuantity:q.quantity,quantity:b.quantity,unitPrice:b.unit_selling_price,stockAvailable:srRow.stock_available,deliveryTotal:b.delivery_total??0,fulfilmentMethod,extraVat:b.vat_total??0,supplierValidUntil:srRow.quote_valid_until});}
       catch(e){return json({ok:false,error:(e as Error).message},400);}
       const {unit,merchandise,packaging:pack,delivery:freight,total,expiresAt}=totals,vat=0;
       const offerToken=crypto.randomUUID().replaceAll("-","")+crypto.randomUUID().replaceAll("-","");
@@ -176,13 +179,16 @@ Deno.serve(async req=>{
         merchandise_total:merchandise,packaging_total:pack,delivery_total:freight,vat_total:vat,
         grand_total:total,currency:"ZAR",payment_terms:b.payment_terms||null,
         customer_message:b.customer_message||null,approved_by:a.user.id,approved_at:new Date().toISOString(),
-        expires_at:expiresAt,public_token:offerToken
+        expires_at:expiresAt,public_token:offerToken,fulfilment_method:fulfilmentMethod,fulfilment_address:fulfilmentMethod==='delivery'?fulfilmentAddress:null
       }).select("*").single();
       if(error) throw error;
       const {data:updatedQuote,error:updateError}=await qdb.from("quote_requests").update({status:"QUOTED_TO_CUSTOMER",updated_at:new Date().toISOString()}).eq("id",id).in("status",["REQUESTED","SENT_TO_SUPPLIER","SUPPLIER_RESPONSE","OWNER_REVIEW","QUOTED_TO_CUSTOMER"]).select("id").maybeSingle();
       if(updateError||!updatedQuote) return json({ok:false,error:"Quotation state changed. Owner review required."},409);
       await event(id,"OFFER_APPROVED",{offer_id:o.id,grand_total:total},a.user.id);
-      return json({ok:true,offer:o,public_token:o.public_token,quote_review_path:"/quote-review.html#token="+encodeURIComponent(offerToken)});
+      const reviewPath="/quote-review.html#token="+encodeURIComponent(offerToken);
+      let reviewUrl:string|null=null;
+      try {const origin=new URL(Deno.env.get("PUBLIC_STOREFRONT_ORIGIN")||"");if(origin.protocol==="https:"&&!origin.username&&!origin.password&&origin.pathname==="/"&&!origin.search&&!origin.hash) reviewUrl=new URL(reviewPath,origin.origin).href;} catch {/* Store origin not configured yet. */}
+      return json({ok:true,offer:o,public_token:o.public_token,quote_review_path:reviewPath,quote_review_url:reviewUrl});
     }
 
     if(req.method==="POST"&&action==="create_payment_link"){

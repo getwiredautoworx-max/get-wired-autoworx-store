@@ -13,16 +13,18 @@ export function moneyCents(value,label,{allowZero=false}={}){
  if(!Number.isFinite(n)||!Number.isSafeInteger(c)||Math.abs(n*100-c)>0.000001||c<(allowZero?0:1)||c>MAX_UNIT_PRICE_CENTS)throw new Error('Invalid '+label);
  return c;
 }
-export function legacyOfferTotals({requestedQuantity,quantity,unitPrice,stockAvailable,deliveryTotal=0,extraVat=0,supplierValidUntil,expiresAt,now=Date.now()}){
+export function legacyOfferTotals({requestedQuantity,quantity,unitPrice,stockAvailable,deliveryTotal=0,fulfilmentMethod,extraVat=0,supplierValidUntil,expiresAt,now=Date.now()}){
  const requested=requestQuantity(requestedQuantity),q=requestQuantity(quantity??requested);
  if(q!==requested)throw new Error('Legacy offer must match the requested quantity; use revised basket workflow for partial acceptance.');
  if(!Number.isSafeInteger(stockAvailable)||stockAvailable<q)throw new Error('Supplier stock confirmation is required.');
  const valid=Date.parse(supplierValidUntil);
  if(!Number.isFinite(now)||!Number.isFinite(valid)||valid<=now)throw new Error('Current supplier validity is required.');
- const expiry=expiresAt?Date.parse(expiresAt):Math.min(valid,now+86400000);
- if(!Number.isFinite(expiry)||expiry<=now||expiry>valid)throw new Error('Offer expiry must be within supplier confirmation.');
- const unit=moneyCents(unitPrice,'VAT-inclusive selling price'),delivery=moneyCents(deliveryTotal,'delivery fee',{allowZero:true});
+ const expiry=now+7*86400000;
+ if(expiresAt!=null&&Date.parse(expiresAt)!==expiry)throw new Error('Customer quotations are valid for seven days from issue.');
+ if(!['pickup','delivery'].includes(fulfilmentMethod))throw new Error('Confirm pickup or delivery before creating the offer.');
+ const unit=moneyCents(unitPrice,'VAT-inclusive selling price'),delivery=moneyCents(deliveryTotal,'delivery fee',{allowZero:fulfilmentMethod==='pickup'});
+ if(fulfilmentMethod==='pickup'&&delivery!==0)throw new Error('Pickup must be free.');
  if(moneyCents(extraVat,'additional VAT',{allowZero:true})!==0)throw new Error('Selling price already includes VAT.');
- const merchandise=unit*q,packaging=3500*q,total=merchandise+packaging+delivery;
+ const merchandise=unit*q,packaging=fulfilmentMethod==='pickup'?0:3500*q,total=merchandise+packaging+delivery;
  return {unit:unit/100,quantity:q,merchandise:merchandise/100,packaging:packaging/100,delivery:delivery/100,total:total/100,expiresAt:new Date(expiry).toISOString()};
 }

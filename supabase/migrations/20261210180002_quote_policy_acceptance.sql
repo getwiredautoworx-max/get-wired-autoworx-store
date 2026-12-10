@@ -1,6 +1,8 @@
 -- Existing supplier quotation acceptance: one transaction, no payment-provider activation.
 BEGIN;
-ALTER TABLE gw_private.quote_customer_offers ADD COLUMN IF NOT EXISTS policy_acceptance jsonb;
+ALTER TABLE gw_private.quote_customer_offers ADD COLUMN IF NOT EXISTS policy_acceptance jsonb,
+ ADD COLUMN IF NOT EXISTS fulfilment_method text CHECK (fulfilment_method IN ('pickup','delivery')),
+ ADD COLUMN IF NOT EXISTS fulfilment_address text;
 CREATE OR REPLACE FUNCTION gw_private.guard_new_customer_offer()
 RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog AS $$
 DECLARE state text;
@@ -10,7 +12,7 @@ BEGIN
   RAISE EXCEPTION 'Cannot replace an accepted or closed quotation';
  END IF;
  RETURN NEW;
-END $$;
+END; $;
 REVOKE ALL ON FUNCTION gw_private.guard_new_customer_offer() FROM PUBLIC,anon,authenticated;
 DROP TRIGGER IF EXISTS guard_new_customer_offer ON gw_private.quote_customer_offers;
 CREATE TRIGGER guard_new_customer_offer BEFORE INSERT ON gw_private.quote_customer_offers FOR EACH ROW EXECUTE FUNCTION gw_private.guard_new_customer_offer();
@@ -33,6 +35,7 @@ BEGIN
  IF NOT FOUND THEN RAISE EXCEPTION 'Quotation unavailable'; END IF;
  SELECT id INTO latest_id FROM gw_private.quote_customer_offers WHERE quote_request_id=q.id ORDER BY created_at DESC,id DESC LIMIT 1;
  accepted_time:=clock_timestamp();
+ IF o.fulfilment_method IS NULL OR o.fulfilment_method NOT IN ('pickup','delivery') OR (o.fulfilment_method='pickup' AND (o.packaging_total<>0 OR o.delivery_total<>0)) OR (o.fulfilment_method='delivery' AND (coalesce(trim(o.fulfilment_address),'')='' OR o.delivery_total<=0 OR o.packaging_total<>q.quantity*35)) THEN RAISE EXCEPTION 'Invalid fulfilment terms'; END IF;
  IF latest_id IS DISTINCT FROM o.id OR o.approved_at IS NULL OR o.expires_at IS NULL OR o.expires_at<=accepted_time OR o.currency IS DISTINCT FROM 'ZAR' OR o.grand_total IS DISTINCT FROM p_expected_total THEN RAISE EXCEPTION 'Quotation changed or expired'; END IF;
  IF o.accepted_at IS NOT NULL THEN
   IF q.status='ACCEPTED_PAYMENT_PENDING' AND o.policy_acceptance->>'policy_version'=p_policy_version AND o.policy_acceptance->'terms_accepted'='true'::jsonb AND o.policy_acceptance->'returns_accepted'='true'::jsonb THEN
@@ -41,12 +44,12 @@ BEGIN
   RAISE EXCEPTION 'Quotation already processed; contact us';
  END IF;
  IF q.status<>'QUOTED_TO_CUSTOMER' THEN RAISE EXCEPTION 'Quotation not open for acceptance'; END IF;
- receipt:=jsonb_build_object('policy_version',p_policy_version,'terms_accepted',true,'returns_accepted',true,'accepted_at',accepted_time,'offer_id',o.id,'quote_id',q.id,'quote_number',q.quote_number,'sku',q.public_sku,'product',q.product_name,'quantity',q.quantity,'unit_selling_price',o.unit_selling_price,'merchandise_total',o.merchandise_total,'packaging_total',o.packaging_total,'delivery_total',o.delivery_total,'grand_total',o.grand_total,'currency',o.currency,'expires_at',o.expires_at,'delivery_details',q.delivery_details,'purchase_notice','Confirm part suitability. Professional installation is required where specified. Special-order restrictions, product-specific warranty conditions, lawful buying credit, return costs and restocking conditions apply. Statutory rights remain unaffected.' );
+ receipt:=jsonb_build_object('policy_version',p_policy_version,'terms_accepted',true,'returns_accepted',true,'accepted_at',accepted_time,'offer_id',o.id,'quote_id',q.id,'quote_number',q.quote_number,'sku',q.public_sku,'product',q.product_name,'quantity',q.quantity,'unit_selling_price',o.unit_selling_price,'merchandise_total',o.merchandise_total,'packaging_total',o.packaging_total,'delivery_total',o.delivery_total,'grand_total',o.grand_total,'currency',o.currency,'expires_at',o.expires_at,'fulfilment_method',o.fulfilment_method,'fulfilment_address',o.fulfilment_address,'purchase_notice','Confirm part suitability. Professional installation is required where specified. Special-order restrictions, product-specific warranty conditions, lawful buying credit, return costs and restocking conditions apply. Statutory rights remain unaffected.' );
  UPDATE gw_private.quote_customer_offers SET accepted_at=accepted_time,policy_acceptance=receipt WHERE id=o.id;
  UPDATE gw_private.quote_requests SET status='ACCEPTED_PAYMENT_PENDING',updated_at=accepted_time WHERE id=q.id;
  INSERT INTO gw_private.quote_events(quote_request_id,event_type,details) VALUES(q.id,'CUSTOMER_ACCEPTED',receipt);
  RETURN jsonb_build_object('id',o.id,'grand_total',o.grand_total,'currency',o.currency,'accepted_at',accepted_time);
-END $$;
+END; $;
 REVOKE ALL ON FUNCTION public.accept_store_quote_v2(text,uuid,numeric,text,boolean,boolean) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.accept_store_quote_v2(text,uuid,numeric,text,boolean,boolean) TO service_role;
 COMMIT;
