@@ -1,0 +1,2057 @@
+{
+  "version": 1,
+  "source": {
+    "catalogue": "Get_Wired_Marine_Towing_Trailer_Store_Upload.zip",
+    "sha256": "2b35844420955d8e51b90b2d100f3543e4e669c8740fe5395f5744ca7662a6e8",
+    "sourceRecords": 377,
+    "sourceArchiveParts": 4,
+    "sourceBlobHashes": [
+      "d8ebe8ef6b6467be8d632eca7349c71abfb90499",
+      "422180b841c87d5ed24330915e2c6ead0ba20aa0",
+      "7e0381c23ceeed819870965edcb8195868a5af3e",
+      "104d525cc217393b63e8a57c5856e6e2d4e6e512"
+    ]
+  },
+  "policy": {
+    "independentRootDepartments": true,
+    "requireExactSkuAndSourceSubcategoryMatch": true,
+    "preserveSku": true,
+    "preserveOriginalArchives": true,
+    "preventDuplicateImport": true,
+    "countsAreSourceNotApprovedListings": true,
+    "excludeMissingImagesAndDiscontinued": true,
+    "retainTechnicalReviewAndCanonicalDuplicateExclusions": true,
+    "doNotAutomaticallyPublish": true
+  },
+  "departments": [
+    {
+      "id": "owner-marine",
+      "name": "Marine",
+      "parentId": null,
+      "sourceCount": 164,
+      "subcategories": [
+        {
+          "name": "Anchors",
+          "firstSku": "GWMT-001",
+          "lastSku": "GWMT-028",
+          "sourceCount": 28
+        },
+        {
+          "name": "Anchor Ropes & Chutes",
+          "firstSku": "GWMT-029",
+          "lastSku": "GWMT-039",
+          "sourceCount": 11
+        },
+        {
+          "name": "Bilge Pumps & Switches",
+          "firstSku": "GWMT-040",
+          "lastSku": "GWMT-068",
+          "sourceCount": 29
+        },
+        {
+          "name": "Boat Covers, Fenders & Buffers",
+          "firstSku": "GWMT-069",
+          "lastSku": "GWMT-080",
+          "sourceCount": 12
+        },
+        {
+          "name": "Steering, Controls & Cables",
+          "firstSku": "GWMT-081",
+          "lastSku": "GWMT-108",
+          "sourceCount": 28
+        },
+        {
+          "name": "Outboard Brackets & Supports",
+          "firstSku": "GWMT-109",
+          "lastSku": "GWMT-116",
+          "sourceCount": 8
+        },
+        {
+          "name": "Outboard Engine Parts",
+          "firstSku": "GWMT-117",
+          "lastSku": "GWMT-139",
+          "sourceCount": 23
+        },
+        {
+          "name": "Marine Lighting",
+          "firstSku": "GWMT-140",
+          "lastSku": "GWMT-144",
+          "sourceCount": 5
+        },
+        {
+          "name": "Marine Audio & Instruments",
+          "firstSku": "GWMT-145",
+          "lastSku": "GWMT-152",
+          "sourceCount": 8
+        },
+        {
+          "name": "Marine Fittings & Accessories",
+          "firstSku": "GWMT-153",
+          "lastSku": "GWMT-164",
+          "sourceCount": 12
+        }
+      ]
+    },
+    {
+      "id": "owner-trailer-towing",
+      "name": "Trailer & Towing",
+      "parentId": null,
+      "sourceCount": 213,
+      "subcategories": [
+        {
+          "name": "Tow Balls, Couplers & Locks",
+          "firstSku": "GWMT-165",
+          "lastSku": "GWMT-176",
+          "sourceCount": 12
+        },
+        {
+          "name": "Jockey Wheels & Parts",
+          "firstSku": "GWMT-177",
+          "lastSku": "GWMT-199",
+          "sourceCount": 23
+        },
+        {
+          "name": "Trailer Lamps & Boards",
+          "firstSku": "GWMT-200",
+          "lastSku": "GWMT-221",
+          "sourceCount": 22
+        },
+        {
+          "name": "Trailer Plugs, Sockets & Wiring",
+          "firstSku": "GWMT-222",
+          "lastSku": "GWMT-239",
+          "sourceCount": 18
+        },
+        {
+          "name": "Trailer Hardware & Accessories",
+          "firstSku": "GWMT-240",
+          "lastSku": "GWMT-252",
+          "sourceCount": 13
+        },
+        {
+          "name": "Hand Winches & Handles",
+          "firstSku": "GWMT-253",
+          "lastSku": "GWMT-285",
+          "sourceCount": 33
+        },
+        {
+          "name": "Electric Winches",
+          "firstSku": "GWMT-286",
+          "lastSku": "GWMT-310",
+          "sourceCount": 25
+        },
+        {
+          "name": "Hydraulic Winches",
+          "firstSku": "GWMT-311",
+          "lastSku": "GWMT-313",
+          "sourceCount": 3
+        },
+        {
+          "name": "Winch Motors, Solenoids & Contactors",
+          "firstSku": "GWMT-314",
+          "lastSku": "GWMT-341",
+          "sourceCount": 28
+        },
+        {
+          "name": "Winch Cables, Straps & Hooks",
+          "firstSku": "GWMT-342",
+          "lastSku": "GWMT-365",
+          "sourceCount": 24
+        },
+        {
+          "name": "Winch Controls, Covers & Spares",
+          "firstSku": "GWMT-366",
+          "lastSku": "GWMT-377",
+          "sourceCount": 12
+        }
+      ]
+    }
+  ],
+  "skuMapping": {
+    "GWMT-001": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-002": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-003": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-004": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-005": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-006": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-007": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-008": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-009": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-010": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-011": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-012": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-013": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-014": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-015": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-016": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-017": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-018": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-019": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-020": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-021": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-022": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-023": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-024": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-025": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-026": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-027": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-028": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchors"
+    },
+    "GWMT-029": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-030": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-031": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-032": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-033": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-034": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-035": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-036": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-037": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-038": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-039": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Anchor Ropes & Chutes"
+    },
+    "GWMT-040": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-041": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-042": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-043": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-044": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-045": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-046": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-047": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-048": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-049": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-050": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-051": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-052": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-053": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-054": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-055": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-056": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-057": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-058": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-059": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-060": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-061": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-062": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-063": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-064": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-065": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-066": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-067": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-068": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Bilge Pumps & Switches"
+    },
+    "GWMT-069": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-070": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-071": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-072": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-073": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-074": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-075": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-076": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-077": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-078": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-079": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-080": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Boat Covers, Fenders & Buffers"
+    },
+    "GWMT-081": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-082": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-083": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-084": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-085": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-086": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-087": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-088": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-089": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-090": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-091": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-092": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-093": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-094": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-095": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-096": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-097": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-098": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-099": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-100": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-101": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-102": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-103": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-104": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-105": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-106": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-107": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-108": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Steering, Controls & Cables"
+    },
+    "GWMT-109": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Brackets & Supports"
+    },
+    "GWMT-110": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Brackets & Supports"
+    },
+    "GWMT-111": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Brackets & Supports"
+    },
+    "GWMT-112": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Brackets & Supports"
+    },
+    "GWMT-113": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Brackets & Supports"
+    },
+    "GWMT-114": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Brackets & Supports"
+    },
+    "GWMT-115": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Brackets & Supports"
+    },
+    "GWMT-116": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Brackets & Supports"
+    },
+    "GWMT-117": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-118": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-119": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-120": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-121": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-122": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-123": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-124": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-125": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-126": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-127": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-128": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-129": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-130": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-131": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-132": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-133": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-134": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-135": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-136": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-137": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-138": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-139": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Outboard Engine Parts"
+    },
+    "GWMT-140": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Lighting"
+    },
+    "GWMT-141": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Lighting"
+    },
+    "GWMT-142": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Lighting"
+    },
+    "GWMT-143": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Lighting"
+    },
+    "GWMT-144": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Lighting"
+    },
+    "GWMT-145": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Audio & Instruments"
+    },
+    "GWMT-146": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Audio & Instruments"
+    },
+    "GWMT-147": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Audio & Instruments"
+    },
+    "GWMT-148": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Audio & Instruments"
+    },
+    "GWMT-149": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Audio & Instruments"
+    },
+    "GWMT-150": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Audio & Instruments"
+    },
+    "GWMT-151": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Audio & Instruments"
+    },
+    "GWMT-152": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Audio & Instruments"
+    },
+    "GWMT-153": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-154": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-155": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-156": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-157": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-158": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-159": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-160": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-161": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-162": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-163": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-164": {
+      "departmentId": "owner-marine",
+      "department": "Marine",
+      "subcategory": "Marine Fittings & Accessories"
+    },
+    "GWMT-165": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-166": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-167": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-168": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-169": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-170": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-171": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-172": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-173": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-174": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-175": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-176": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Tow Balls, Couplers & Locks"
+    },
+    "GWMT-177": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-178": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-179": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-180": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-181": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-182": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-183": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-184": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-185": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-186": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-187": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-188": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-189": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-190": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-191": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-192": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-193": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-194": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-195": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-196": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-197": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-198": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-199": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Jockey Wheels & Parts"
+    },
+    "GWMT-200": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-201": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-202": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-203": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-204": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-205": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-206": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-207": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-208": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-209": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-210": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-211": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-212": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-213": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-214": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-215": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-216": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-217": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-218": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-219": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-220": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-221": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Lamps & Boards"
+    },
+    "GWMT-222": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-223": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-224": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-225": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-226": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-227": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-228": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-229": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-230": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-231": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-232": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-233": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-234": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-235": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-236": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-237": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-238": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-239": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Plugs, Sockets & Wiring"
+    },
+    "GWMT-240": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-241": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-242": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-243": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-244": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-245": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-246": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-247": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-248": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-249": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-250": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-251": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-252": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Trailer Hardware & Accessories"
+    },
+    "GWMT-253": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-254": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-255": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-256": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-257": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-258": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-259": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-260": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-261": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-262": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-263": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-264": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-265": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-266": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-267": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-268": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-269": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-270": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-271": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-272": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-273": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-274": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-275": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-276": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-277": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-278": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-279": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-280": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-281": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-282": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-283": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-284": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-285": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hand Winches & Handles"
+    },
+    "GWMT-286": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-287": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-288": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-289": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-290": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-291": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-292": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-293": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-294": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-295": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-296": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-297": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-298": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-299": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-300": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-301": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-302": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-303": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-304": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-305": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-306": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-307": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-308": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-309": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-310": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Electric Winches"
+    },
+    "GWMT-311": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hydraulic Winches"
+    },
+    "GWMT-312": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hydraulic Winches"
+    },
+    "GWMT-313": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Hydraulic Winches"
+    },
+    "GWMT-314": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-315": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-316": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-317": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-318": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-319": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-320": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-321": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-322": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-323": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-324": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-325": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-326": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-327": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-328": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-329": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-330": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-331": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-332": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-333": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-334": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-335": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-336": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-337": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-338": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-339": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-340": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-341": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Motors, Solenoids & Contactors"
+    },
+    "GWMT-342": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-343": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-344": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-345": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-346": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-347": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-348": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-349": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-350": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-351": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-352": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-353": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-354": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-355": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-356": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-357": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-358": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-359": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-360": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-361": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-362": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-363": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-364": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-365": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Cables, Straps & Hooks"
+    },
+    "GWMT-366": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-367": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-368": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-369": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-370": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-371": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-372": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-373": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-374": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-375": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-376": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    },
+    "GWMT-377": {
+      "departmentId": "owner-trailer-towing",
+      "department": "Trailer & Towing",
+      "subcategory": "Winch Controls, Covers & Spares"
+    }
+  }
+}
