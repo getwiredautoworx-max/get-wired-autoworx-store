@@ -42,28 +42,39 @@ if proof:
     assert len(original)==619
 else:
     assert len(original)==626, ('Reproduced review count differs from confirmed baseline',len(original))
-result=[]; rejected=[]
+result=[]; rejected=[]; margin_review=[]
 for p in original:
     k=key(p['brand'],p['modelNumber']); d=rows[k]
     r=d['Supplier RRP (Incl)']; cost=d['Dealer Cost (Excl)']
     if not isinstance(r,(int,float)) or r<=0:
         rejected.append((k,'missing RRP')); continue
-    r=money(r); price=money(r*(Decimal('.95') if r>1000 else Decimal(1)))
+    r=money(r)
+    old_price=money(r*(Decimal('.95') if r>1000 else Decimal(1)))
+    # Preserve the previously approved product scope and validate the old immutable proof
+    # against its historical prices, before applying the new owner-authorised policy.
+    if old_price < Decimal(str(cost))*Decimal('1.15'):
+        rejected.append((k,'below historical cost floor')); continue
+    price,discount=policy.planetworld_price(r)
     if price < Decimal(str(cost))*Decimal('1.15'):
-        rejected.append((k,'below cost')); continue
+        margin_review.append(k) # private QA log; preview is non-transactional
     q={f:p[f] for f in ('brand','title','modelNumber','component','description','technicalSpecifications','imageUrl') if f in p}
-    q.update(reviewPrice=float(price),recommendedPrice=float(r),discountPercent=5 if r>1000 else 0,availabilityDisplay='Availability to confirm')
+    q.update(reviewPrice=float(price),recommendedPrice=float(r),discountPercent=discount,availabilityDisplay='Availability to confirm')
     if k==('kicker','46kw16400'): q.update(unit='roll',description='Kicker 16 AWG speaker wire, sold as a complete roll.')
     if k==('kicker','kw16400p/m'): q.update(unit='metre',description='Kicker 16 AWG speaker wire, sold per metre.')
     if proof:
-        assert money(p['reviewPrice'])==price and money(p['recommendedPrice'])==r and p['discountPercent']==q['discountPercent'], ('Approved price changed',k)
+        assert money(p['reviewPrice'])==old_price and money(p['recommendedPrice'])==r and p['discountPercent']==(5 if r>1000 else 0), ('Approved price changed',k)
     q=policy.project_product(p,q)
     assert q.get('imageUrl'), ('Missing or unsafe approved product image',k)
     result.append(q)
-assert len(result)==619 and sum(p['discountPercent']==5 for p in result)==464,(len(result),rejected)
+assert len(result)==619,(len(result),rejected)
+from collections import Counter
+discount_counts=Counter(p['discountPercent'] for p in result)
+assert sum(discount_counts.values())==619
+assert all((money(p['reviewPrice']),p['discountPercent'])==policy.planetworld_price(p['recommendedPrice']) for p in result)
+print('PLANETWORLD_PRICE_TIERS',dict(discount_counts),'PRIVATE_MARGIN_REVIEW_COUNT',len(margin_review), 'MODELS', margin_review,flush=True)
 if proof: assert not rejected, 'Previously approved snapshot row rejected'
 assert len({key(p['brand'],p['modelNumber']) for p in result})==619
-assert {p['modelNumber']:p['reviewPrice'] for p in result if p.get('unit')}=={'46KW16400':5319.05,'KW16400p/m':99.0}
+assert {p['modelNumber']:p['reviewPrice'] for p in result if p.get('unit')}=={'46KW16400':5039.10,'KW16400p/m':99.0}
 # Preserve local reviewed images and logos. External images remain review references, not verified current stock.
 for p in result:
     u=p.get('imageUrl','')
@@ -112,7 +123,15 @@ body{font-family:Arial,Helvetica,sans-serif!important}
 .typeCard img,.product img{object-fit:contain!important;background:#fff!important}
 .productDetails{text-align:left!important}
 .productPrice{font-size:23px!important;font-weight:800!important;color:#075b99!important}
-.gw-rrp{color:#63768a;font-size:14px;margin:6px 0}.gw-saving{color:#b91c1c;font-weight:700}
+.gw-rrp{color:#334155!important;font-size:14px!important;font-weight:600!important;margin:6px 0;opacity:1!important}.gw-saving{color:#9f1239;font-weight:800}
+html body article.product,html body article.audioProduct,html body #detailContent .infoBlock,html body article.card{background:#fff!important;color:#172b3e!important}
+html body article.product .productDescription,html body article.audioProduct .productDescription,html body #detailContent .productDescription,html body #detailContent .infoBlock p,html body article.card details,html body article.product [data-product-description]{color:#172b3e!important;font-size:16px!important;font-weight:500!important;line-height:1.6!important;opacity:1!important;letter-spacing:normal!important;text-align:left!important;white-space:normal!important}
+html body article.product .productDescription,html body article.audioProduct .productDescription{display:block!important;max-height:none!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+html body article.product .productBrand,html body article.product .productFitment,html body article.audioProduct .muted,html body article.product .meta,html body article.card .note{color:#334155!important;opacity:1!important;font-size:14px!important;line-height:1.5!important}
+html body article.product .productModel,html body article.audioProduct h3,html body article.card h2{color:#132b45!important;font-weight:800!important;line-height:1.35!important}
+html body article.product .productPrice,html body article.audioProduct .productPrice,html body #detailContent .productPrice,html body article.card .price{color:#07517c!important;font-size:23px!important;font-weight:800!important;opacity:1!important}
+html body article.product .productSpecs,html body article.product .productSpecs *,html body article.product .technicalSpecs,html body article.product .technicalSpecs *,html body article.product .specList,html body article.product .specList *{color:#172b3e!important;opacity:1!important;font-size:15px!important;line-height:1.5!important}
+@media(max-width:700px){html body article.product .productDescription,html body article.audioProduct .productDescription,html body #detailContent .infoBlock p,html body article.card details{font-size:15px!important}html body article.product .productPrice,html body article.audioProduct .productPrice,html body article.card .price{font-size:19px!important}}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0b91eb!important;outline-offset:3px}
 @media(max-width:700px){.gw-head,.head{gap:8px!important}.productPrice{font-size:19px!important}.wrap{padding:12px!important}}
 """
@@ -124,18 +143,47 @@ for f in out.glob('*.html'):
     guard="""<script>(function(){const f=window.fetch.bind(window);window.fetch=(i,o)=>{const m=String(o?.method||i?.method||'GET').toUpperCase();return ['GET','HEAD','OPTIONS'].includes(m)?f(i,o):Promise.reject(new Error('Preview writes disabled'))};const x=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,...a){if(!['GET','HEAD','OPTIONS'].includes(String(m).toUpperCase()))throw Error('Preview writes disabled');return x.call(this,m,...a)};document.addEventListener('submit',e=>e.preventDefault(),true)})();</script>"""
     h=re.sub(r'<head\b[^>]*>',lambda m:m.group(0)+guard,h,count=1,flags=re.I)
     if f.name=='preview-audio-products.html':
-        h=h.replace("price.textContent='Price On Request';","price.textContent=p.priceDisplay||'Price On Request';if(p.discountPercent===5){const saving=document.createElement('p');saving.className='gw-rrp';saving.textContent='RRP R'+p.recommendedPrice.toFixed(2)+' · Save 5%';body.append(saving)}")
+        h=h.replace("price.textContent='Price On Request';","price.textContent=p.priceDisplay||'Price On Request';if(p.discountPercent>0){const saving=document.createElement('p');saving.className='gw-rrp';saving.textContent='RRP R'+p.recommendedPrice.toFixed(2)+' · Save '+p.discountPercent+'%';body.append(saving)}")
     if f.name=='preview-audio.html':
         h=h.replace('function audioPriceLabel(p){','function audioPriceLabel(p){if(p.priceDisplay)return p.priceDisplay;')
     if f.name=='preview-audio-brand.html':
         h=h.replace('No products are currently listed. Browse product types to see the empty store layout.','Browse available product types.')
+    if f.name=='index-new.html':
+        # Display pricing independently of stock/orderability. Keep priceVerified false
+        # for checkout gating and only use the approved review data on preview products.
+        assert "const audioProducts=gwPreviewAudioRows" in h
+        old="description:p.description,price:null,stock_quantity:0,image_url:p.imageUrl"
+        assert old in h
+        h=h.replace(old,"description:p.description,price:p.reviewPrice??null,priceDisplay:p.priceDisplay||'',recommendedPrice:p.recommendedPrice??null,discountPercent:p.discountPercent||0,brand:p.brand,stock_quantity:0,image_url:p.imageUrl",1)
+        anchor='function priceVerified(p){'
+        assert anchor in h
+        h=h.replace(anchor,"function advertisedPrice(p){return p&&p.ownerPreviewOnly&&p.priceDisplay?p.priceDisplay:priceVerified(p)?money(p.price):'Price On Request'}"+anchor,1)
+        h=h.replace("verified?money(p.price):'Price On Request'","esc(advertisedPrice(p))")
+        h=h.replace("priceVerified(p)?money(p.price):'Price On Request'","advertisedPrice(p)")
+        # Avoid accidental recursion caused by replacing the helper's fallback.
+        h=h.replace("p.priceDisplay:advertisedPrice(p)}","p.priceDisplay:priceVerified(p)?money(p.price):'Price On Request'}",1)
+        h=h.replace("priceVerified(x)?money(x.price):'Price On Request'","esc(advertisedPrice(x))")
+        h=h.replace("const stockLabel=!verified?'Current price must be confirmed'","const stockLabel=!verified?'Availability to confirm'")
+        h=h.replace("!verified?'REQUEST PRICE':","!verified?(p.priceDisplay?'CHECK AVAILABILITY':'REQUEST PRICE'):")
+        h=h.replace("Price and availability to be confirmed before ordering.","Availability to be confirmed before ordering.")
+        h=h.replace("s.model_number||s.model||p.model_number","s.model_number||s.model||s.Model||p.model_number")
+        h=h.replace("if(!verified)","if(!verified)") # order gating unchanged
+        assert "price:p.reviewPrice??null" in h and "advertisedPrice(p)" in h
+    if f.name=='preview-audio.html':
+        h=h.replace("then request current pricing and availability. All products display Price On Request.","then browse advertised VAT-inclusive prices and confirm availability. Items without a confirmed catalogue price display Price On Request.")
+        h=h.replace("const description=p.description?\"<p class='muted'>\"","const description=p.description?\"<p class='productDescription'>\"")
+        h=h.replace("\"<p class='muted'>\"+audioPriceLabel(p)+\"</p>\"","\"<p class='productPrice' data-product-price>\"+safe(audioPriceLabel(p))+\"</p>\"")
+        h=h.replace("\"<p class='muted'>\"+audioPriceLabel(p)+\"</p><p class='muted'>\"+\"<p class='muted'>Availability to confirm</p>\"+\" · confirm current price and availability</p>\"","\"<p class='productPrice' data-product-price>\"+safe(audioPriceLabel(p))+\"</p>\"+(p.discountPercent>0?\"<p class='gw-rrp'>RRP R\"+Number(p.recommendedPrice).toFixed(2)+\" · Save \"+p.discountPercent+\"%</p>\":\"\")+\"<p class='muted'>Availability to confirm</p>\"")
+        h=h.replace('"Price: Price On Request"','"Price: "+audioPriceLabel(p)')
+        h=h.replace("REQUEST PRICE & AVAILABILITY</a>","CHECK AVAILABILITY</a>")
+        assert "function audioPriceLabel(p){if(p.priceDisplay)return p.priceDisplay;" in h
     f.write_text(h)
 # Same-origin owner iframe needs SAMEORIGIN, not DENY.
 (out/'index.html').write_text('<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=owner-preview.html"></head><body><a href="owner-preview.html">Browse Get Wired AutoWorx</a></body></html>')
 assert all((out/n).is_file() for n in ['owner-preview.html','index-new.html','preview-category.html','preview-audio.html','preview-audio-brand.html','preview-audio-products.html'])
 
 (out/'_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: SAMEORIGIN\n')
-(out/'qa-build-result.json').write_text(json.dumps({'commit':os.environ['GITHUB_SHA'],'result':'PASS','preview_only':True,'products':619,'discounted':464,'unchanged':155,'catalogue_sha256':hashlib.sha256((out/'catalogue.js').read_bytes()).hexdigest()}))
+(out/'qa-build-result.json').write_text(json.dumps({'commit':os.environ['GITHUB_SHA'],'result':'PASS','preview_only':True,'products':619,'discounted':discount_counts[5]+discount_counts[10],'unchanged':discount_counts[0],'discount_5':discount_counts[5],'discount_10':discount_counts[10],'pricing_policy':'2026-12-10-vat-inclusive-rrp','catalogue_sha256':hashlib.sha256((out/'catalogue.js').read_bytes()).hexdigest()}))
 print('RRP_REVIEW_PASS',len(result),'excluded',rejected)
 
 # Add the newly supplied parts only after the verified 619-product audio build.

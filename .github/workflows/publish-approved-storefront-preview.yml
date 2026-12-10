@@ -193,10 +193,26 @@ jobs:
             const page=await browser.newPage({viewport});
             const data=await (await page.request.get(base+'/assets/audio-catalogue-primary-preview.json')).json();
             assert.equal(data.records.length,619);
-            assert.equal(data.records.filter(p=>p.discountPercent===5).length,464);
+            const expectedDiscount=p=>p.recommendedPrice>=1000&&p.recommendedPrice<=10000?10:p.recommendedPrice>10000?5:0;
+            for(const p of data.records){
+              const cents=Math.round(p.recommendedPrice*100),d=expectedDiscount(p);
+              assert.equal(p.discountPercent,d,p.modelNumber);
+              assert.equal(Math.round(p.reviewPrice*100),Math.floor((cents*(100-d)+50)/100),p.modelNumber);
+            }
+            console.log('PLANETWORLD_NEW_PRICE_POLICY_PASS',Object.fromEntries([0,5,10].map(d=>[d,data.records.filter(p=>p.discountPercent===d).length])));
             assert.ok(data.records.every(p=>p.availabilityDisplay==='Availability to confirm'&&p.priceDisplay.includes('incl. VAT')&&!('dealerCost' in p)&&!('supplierName' in p)&&!('hasStock' in p)));
             await page.goto(base+'/owner-preview.html');
-            await page.frameLocator('iframe').first().locator('#categoryGrid a[href*="preview-audio.html?department=Car"]').waitFor({timeout:20000});
+            const frame=page.frameLocator('iframe').first();
+            await frame.locator('#categoryGrid a[href*="preview-audio.html?department=Car"]').waitFor({timeout:20000});
+            const homePrice=frame.locator('article.product [data-product-price]').first();
+            await homePrice.waitFor({timeout:20000});
+            assert.match(await homePrice.innerText(),/^R.*incl\. VAT/);
+            const readable=async locator=>{
+              const style=await locator.evaluate(e=>{const s=getComputedStyle(e);return {color:s.color,font:parseFloat(s.fontSize),opacity:Number(s.opacity)}});
+              assert.equal(style.color,'rgb(23, 43, 62)');
+              assert.ok(style.font>=15&&style.opacity===1,JSON.stringify(style));
+            };
+            await readable(frame.locator('article.product [data-product-description]').first());
             for(const name of [...new Set(data.records.map(p=>p.brand))]){
               await page.goto(base+'/preview-audio.html?department=Car%20Audio');
               const link=page.locator('#brands a[aria-label="'+name+'"]').first();
@@ -208,6 +224,7 @@ jobs:
               const price=page.locator('article.product [data-product-price]').first();
               await price.waitFor({timeout:15000});
               assert.match(await price.innerText(),/^R[\d,.]+ incl\. VAT/);
+              await readable(page.locator('article.product [data-product-description]').first());
               console.log('STOCKED_ROUTE_PRICE_OK',viewport.width,name);
             }
             await page.close();
@@ -239,4 +256,14 @@ jobs:
           cmp stocked-preview/catalogue.js /tmp/hosted-catalogue.js
           curl -fsS "$base/" -o /tmp/hosted-index.html
           cmp stocked-preview/index.html /tmp/hosted-index.html
+          curl -fsS "$base/assets/audio-catalogue-primary-preview.json?sha=$GITHUB_SHA" -o /tmp/hosted-primary.json
+          cmp stocked-preview/assets/audio-catalogue-primary-preview.json /tmp/hosted-primary.json
+          curl -fsS "$base/assets/gw-premium-shell.css?sha=$GITHUB_SHA" -o /tmp/hosted-shell.css
+          cmp stocked-preview/assets/gw-premium-shell.css /tmp/hosted-shell.css
+          curl -fsS "$base/index-new.html?sha=$GITHUB_SHA" -o /tmp/hosted-home.html
+          cmp stocked-preview/index-new.html /tmp/hosted-home.html
+          curl -fsS "$base/preview-audio-products.html?sha=$GITHUB_SHA" -o /tmp/hosted-products.html
+          cmp stocked-preview/preview-audio-products.html /tmp/hosted-products.html
+          curl -fsS "$base/assets/new-parts-review.json?sha=$GITHUB_SHA" -o /tmp/hosted-parts.json
+          cmp stocked-preview/assets/new-parts-review.json /tmp/hosted-parts.json
           echo "STOCKED_PREVIEW_VERIFIED $base/ $GITHUB_SHA"

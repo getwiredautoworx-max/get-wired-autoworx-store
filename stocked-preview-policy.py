@@ -83,3 +83,14 @@ def allowed_asset(relative):
     if p.as_posix() in STATIC_JSON:
         return True
     return p.suffix.lower() in ASSET_SUFFIXES
+
+
+from decimal import Decimal, ROUND_HALF_UP
+
+def planetworld_price(rrp):
+    """Owner rule 10 Dec 2026. RRP already includes VAT."""
+    r = Decimal(str(rrp)).quantize(Decimal('.01'), rounding=ROUND_HALF_UP)
+    if not r.is_finite() or r <= 0:
+        raise ValueError('Positive VAT-inclusive RRP required')
+    discount = 10 if Decimal('1000') <= r <= Decimal('10000') else 5 if r > Decimal('10000') else 0
+    return (r * (Decimal(100-discount)/100)).quantize(Decimal('.01'), rounding=ROUND_HALF_UP), discount

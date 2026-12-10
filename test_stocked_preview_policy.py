@@ -10,6 +10,13 @@ class PublicProjectionTests(unittest.TestCase):
     def setUp(self):
         self.review = {'division': 'Car Audio', 'collection': 'Car Audio & Video', 'imageStatus': 'official_manufacturer_image_verified_review_only', 'supplierName': 'Planetworld', 'dealerCost': 10, 'sourceSupplierWorkbookRow': 9, 'hasStock': True, 'unknownInternalField': 'private', 'manufacturerPage': 'https://example.com/model', 'description': 'internal description'}
         self.priced = {'brand': 'Kicker', 'title': 'Speaker', 'modelNumber': 'K1', 'component': 'Speakers', 'description': 'Audio Connections speaker', 'reviewPrice': 950, 'recommendedPrice': 1000, 'discountPercent': 5, 'imageUrl': 'assets/photos/k1.webp', 'availabilityDisplay': 'In stock', 'technicalSpecifications': {'Power': '100 W', 'dealerCost': 10, 'nested': [{'Source SKU': 'private', 'Impedance': '4 ohms'}]}}
+    def test_owner_price_boundaries(self):
+        from decimal import Decimal
+        for rrp, expected, discount in [('999.99','999.99',0),('1000','900.00',10),('1000.05','900.05',10),('5000','4500.00',10),('10000','9000.00',10),('10000.01','9500.01',5),('15000','14250.00',5),('99','99.00',0),('5599','5039.10',10)]:
+            self.assertEqual(policy.planetworld_price(rrp),(Decimal(expected),discount))
+        for value in ['0','-1','NaN']:
+            with self.assertRaises(ValueError):
+                policy.planetworld_price(value)
     def test_preserves_routes_and_prices(self):
         p = policy.project_product(self.review, self.priced)
         self.assertEqual((p['division'], p['collection'], p['reviewPrice'], p['recommendedPrice'], p['discountPercent']), ('Car Audio', 'Car Audio & Video', 950, 1000, 5))
