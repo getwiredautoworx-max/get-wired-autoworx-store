@@ -357,6 +357,17 @@ jobs:
             release-output/release-manifest.json
           if-no-files-found: error
           retention-days: 30
+      - name: Prevent regression below the verified expanded release
+        if: steps.release_gate.outputs.deploy == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('stocked-preview')
+          a=json.loads((root/'assets/audio-catalogue-primary-preview.json').read_text())['records']
+          p=json.loads((root/'assets/new-parts-review.json').read_text())['records']
+          assert len(a)>=619 and len(p)>=2139, 'Superseded partial preview cannot replace verified 2758-product release. Use preserve-expanded-preview workflow.'
+          PY
       - name: Publish only to non-production Pages
         if: steps.release_gate.outputs.deploy == 'true'
         uses: cloudflare/wrangler-action@v4
