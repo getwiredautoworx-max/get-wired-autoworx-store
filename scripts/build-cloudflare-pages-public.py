@@ -57,7 +57,7 @@ PUBLIC_REVIEW_DATA_FILES = [
 ]
 
 REQUIRED_ASSET_FILES = [
-    "gw-logo.png", "car-audio-video-category.svg", "product-image-fallback.js", "category-cleanup.js",
+    "gw-logo.png", "car-audio-video-category.svg", "product-image-fallback.js", "category-cleanup.js", "catalogue-price-display.js",
     "progressive-store-enhancements.js", "product-placeholder.svg", "category-tree.json", "storefront-subpage-shell.css",
 ]
 FORBIDDEN_DIRS = {

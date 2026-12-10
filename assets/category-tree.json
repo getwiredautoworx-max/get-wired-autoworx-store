@@ -262,6 +262,15 @@
       "active": true,
       "sort_order": 1001,
       "direct_active_products": 0
+    },
+    {
+      "id": "aa530930-84c5-5a84-b1bb-1e2896d67f3b",
+      "name": "Fuel Pumps",
+      "slug": "fuel-pumps",
+      "parent_id": "ba263c9f-d038-48bd-bca0-944f3ebdc5e9",
+      "active": true,
+      "sort_order": 50,
+      "direct_active_products": 0
     }
   ]
 }

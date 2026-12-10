@@ -1,0 +1,54 @@
+name: ASC production overlay QA and live host check
+on:
+  push:
+    branches: [main]
+    paths: ['.asc-production-overlay-trigger']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build public overlay and verify exact image hashes
+        run: python scripts/build-asc-production-overlay.py
+      - name: Check standard storefront policy
+        run: |
+          node tests/three-category-storefront-structure.test.cjs
+          node tests/pricing-display-policy.test.cjs
+          python scripts/public-sku-audit.py
+      - name: Install browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Exercise native production routes using approved catalogue fixture, no live writes
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/asc-production-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8765/ >/dev/null
+          node scripts/asc-production-browser-qa.mjs
+      - name: Upload approved Axxess overlay
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASC-production-Axxess-overlay
+          path: release-output/ASC-production-Axxess-overlay.zip
+          if-no-files-found: error
+      - name: Check current production host exact source without publishing anything
+        run: |
+          set -euo pipefail
+          match=1
+          for f in index-new.html category.html products.html product.html product-details.js assets/catalogue-price-display.js assets/progressive-store-enhancements.js; do
+            if curl -fsSL --max-time 25 "https://www.getwiredauto.co.za/$f?qa=$GITHUB_SHA" -o /tmp/livefile && cmp -s "$f" /tmp/livefile; then
+              echo "LIVE_FILE_MATCH $f"
+            else
+              echo "LIVE_FILE_DIFFERS_OR_UNAVAILABLE $f"
+              match=0
+            fi
+          done
+          echo "AXXESS_EXACT_SOURCE_MATCH=$match"
+          if [ "$match" = 0 ]; then echo "::warning::Axxess upload required before activating staged catalogue"; fi
