@@ -137,3 +137,7 @@ assert all((out/n).is_file() for n in ['owner-preview.html','index-new.html','pr
 (out/'_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: SAMEORIGIN\n')
 (out/'qa-build-result.json').write_text(json.dumps({'commit':os.environ['GITHUB_SHA'],'result':'PASS','preview_only':True,'products':619,'discounted':464,'unchanged':155,'catalogue_sha256':hashlib.sha256((out/'catalogue.js').read_bytes()).hexdigest()}))
 print('RRP_REVIEW_PASS',len(result),'excluded',rejected)
+
+# Add the newly supplied parts only after the verified 619-product audio build.
+import subprocess, sys
+subprocess.run([sys.executable, str(Path(__file__).with_name('build-new-parts-preview.py'))], check=True)
