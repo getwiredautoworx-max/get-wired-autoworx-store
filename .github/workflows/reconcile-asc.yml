@@ -1,0 +1,66 @@
+name: Reconcile complete ASC catalogue and preview
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.asc-reconcile-trigger']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: e7f8710edf1e488d45b5a94c36d9c55e1f5bc996
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-full-store
+          run-id: 48511181418
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5 pillow
+      - run: python reconcile-asc.py
+      - run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node asc-reconciliation-browser.mjs
+      - run: python package-reconciled-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-reconciled-store
+          path: release-output/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify exact hosted catalogue
+        run: |
+          base=https://approved-storefront-preview.get-wired-autoworx-store.pages.dev
+          for i in $(seq 1 20); do
+            if curl -fsSL "$base/qa-build-result.json?sha=$GITHUB_SHA" -o /tmp/marker && cmp /tmp/marker stocked-preview/qa-build-result.json; then break; fi
+            sleep 3
+          done
+          cmp /tmp/marker stocked-preview/qa-build-result.json
+          for f in index-new.html preview-category.html assets/category-tree.json assets/new-parts-review.json assets/audio-catalogue-primary-preview.json; do
+            curl -fsSL "$base/$f?sha=$GITHUB_SHA" -o /tmp/hosted
+            cmp /tmp/hosted "stocked-preview/$f"
+          done
+          echo ASC_RECONCILED_HOSTED_PASS

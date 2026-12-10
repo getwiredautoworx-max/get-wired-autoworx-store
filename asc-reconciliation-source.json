@@ -1,0 +1,163 @@
+{
+  "source": "e7f8710edf1e488d45b5a94c36d9c55e1f5bc996",
+  "files": {
+    "ASC_Automotive_Fuses_Part1 github upload.zip": {
+      "size": 24619470,
+      "sha": "006bed3ff4da83dd3aefdcf010b6847c2dfc5597"
+    },
+    "ASC_Automotive_Fuses_Part2 github upload.zip": {
+      "size": 24652585,
+      "sha": "8b5bc5605de798f6cf7360823e462875976de3a6"
+    },
+    "ASC_Automotive_Switches_Revision2_Part1 github upload.zip": {
+      "size": 20455459,
+      "sha": "a9aca9e37c6319e597cb63e4ae0401c084e05e1b"
+    },
+    "ASC_Automotive_Switches_Revision2_Part2 github upload.zip": {
+      "size": 20379881,
+      "sha": "eefb478469042093c942543dbebabb71fb579917"
+    },
+    "ASC_Automotive_Switches_Revision2_Part3 github upload.zip": {
+      "size": 20315185,
+      "sha": "ed00e2e9700fbfa24807db6338a6b6be650507c8"
+    },
+    "ASC_Automotive_Switches_Revision2_Part4 github upload.zip": {
+      "size": 20713136,
+      "sha": "27e6691fca94a0f894aaabfb56e45cae32faa579"
+    },
+    "ASC_Car_Mats_Filtered_Part1 github upload.zip": {
+      "size": 16191495,
+      "sha": "027a46157100659fc07f6d43ea54db93a7e0049f"
+    },
+    "ASC_Car_Mats_Filtered_Part2 github upload.zip": {
+      "size": 16190169,
+      "sha": "833c6606c02c14f58c5da79d7a2b39f97ffca610"
+    },
+    "ASC_Fuel_Pumps_Revision2_Part1.zip": {
+      "size": 16614254,
+      "sha": "cc2e268fa6c837702c6f7a65c2b4f3817ea84a6c"
+    },
+    "ASC_Fuel_Pumps_Revision2_Part2.zip": {
+      "size": 17970766,
+      "sha": "87640211a57f2e31ecbdeaacde6bb3ccab446c31"
+    },
+    "ASC_Specialised_Tools_Part1 github upload.zip": {
+      "size": 17314162,
+      "sha": "e56491dd92f75ceebd9c8bb8b56b113e348ce82c"
+    },
+    "ASC_Specialised_Tools_Part2 github upload.zip": {
+      "size": 17739433,
+      "sha": "d349e1362c9c4d05a742e4698334332a759f1fb6"
+    },
+    "Get_Wired_Automotive_Globes_Store_Upload (2).zip": {
+      "size": 25643733,
+      "sha": "a9c6e92f749e90a6ee9b9b02eabd1537fb7e7c68"
+    },
+    "Get_Wired_Automotive_Sensors_Store_Upload.zip": {
+      "size": 23134790,
+      "sha": "c5ef84f95aa36edb63213659fca68c4f95a90af6"
+    },
+    "Get_Wired_Car_Aerials_Store_Upload (2).zip": {
+      "size": 12712476,
+      "sha": "e5eb57b4838a962ca5862035b6807c940528917f"
+    }
+  },
+  "groups": {
+    "Car Aerials": {
+      "source": 78,
+      "expected": 77,
+      "match": "Car_Aerials"
+    },
+    "Automotive Globes": {
+      "source": 158,
+      "expected": 155,
+      "match": "Automotive_Globes"
+    },
+    "Fuel Pumps": {
+      "source": 129,
+      "expected": 122,
+      "match": "Fuel_Pumps"
+    },
+    "Automotive Fuses & Circuit Protection": {
+      "source": 187,
+      "expected": 183,
+      "match": "Automotive_Fuses",
+      "prefix": "GWAF",
+      "extra": [
+        1,
+        60
+      ]
+    },
+    "Automotive Switches": {
+      "source": 368,
+      "expected": 333,
+      "match": "Automotive_Switches",
+      "prefix": "GWSW",
+      "extra": [
+        40,
+        301,
+        323
+      ]
+    },
+    "Automotive Sensors": {
+      "source": 106,
+      "expected": 97,
+      "match": "Automotive_Sensors",
+      "prefix": "GWAS",
+      "extra": [
+        22,
+        51,
+        52,
+        62,
+        80
+      ]
+    },
+    "Specialised Automotive Tools": {
+      "source": 114,
+      "expected": 96,
+      "match": "Specialised_Tools",
+      "prefix": "GWST",
+      "extra": [
+        41,
+        52,
+        57,
+        59,
+        74,
+        76,
+        77,
+        78,
+        79,
+        85,
+        87,
+        96
+      ]
+    },
+    "Car Mats": {
+      "source": 117,
+      "expected": 98,
+      "match": "Car_Mats",
+      "prefix": "GWCM",
+      "extra": [
+        17,
+        20,
+        46,
+        48,
+        55,
+        56,
+        92,
+        108,
+        109,
+        130,
+        131,
+        132,
+        141
+      ]
+    }
+  },
+  "base": {
+    "run": 48511181418,
+    "artifact": 16387571159,
+    "zip_sha256": "e47452a3f2a0addcc557baac4854dbfca56737c513a6e72d022491b2929da24d",
+    "commit": "439be156bc9b27d61a231a0bea09699a550d6717"
+  }
+}
