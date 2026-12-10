@@ -1,0 +1,875 @@
+{
+  "version": 1,
+  "archiveMode": "Original source archives; NOT unrestricted import",
+  "stats": {
+    "Trailer_And_Towing": {
+      "source": 164,
+      "sourceGit": "24f889563e639c3cc6694dcc8dde502d3eb4beb5",
+      "sourceSha256": "95765423d95726ec6f2a48c368e84babf0016ad354d079b5cebdc94b3f355647",
+      "sourceBytes": 35298670,
+      "packages": [
+        {
+          "filename": "ASC_Trailer_And_Towing_Part1.zip",
+          "bytes": 17625375,
+          "gitBlob": "21146846e43099eda40562756ddf7781ed48081e",
+          "sha256": "77b1a2d100c7c5809bf888db82b8b14505443789f11c957c95f9550baec95ac3",
+          "images": 89,
+          "workbook": true
+        },
+        {
+          "filename": "ASC_Trailer_And_Towing_Part2.zip",
+          "bytes": 17673317,
+          "gitBlob": "f77ab81d7dc9b60865783f7f539671f8b59f687f",
+          "sha256": "334bf4d799251d02c3e01e7f13604b4abc5573cea3ed54b1ecabde5cf405462e",
+          "images": 75,
+          "workbook": false
+        }
+      ],
+      "duplicateRecords": 70,
+      "heldNonDuplicates": 32,
+      "eligibleForReview": 62,
+      "candidateSkuAllowlist": [
+        "GWTR-001",
+        "GWTR-013",
+        "GWTR-014",
+        "GWTR-020",
+        "GWTR-022",
+        "GWTR-024",
+        "GWTR-027",
+        "GWTR-028",
+        "GWTR-029",
+        "GWTR-030",
+        "GWTR-033",
+        "GWTR-037",
+        "GWTR-038",
+        "GWTR-039",
+        "GWTR-040",
+        "GWTR-041",
+        "GWTR-045",
+        "GWTR-048",
+        "GWTR-054",
+        "GWTR-056",
+        "GWTR-057",
+        "GWTR-071",
+        "GWTR-072",
+        "GWTR-104",
+        "GWTR-105",
+        "GWTR-113",
+        "GWTR-120",
+        "GWTR-121",
+        "GWTR-122",
+        "GWTR-123",
+        "GWTR-124",
+        "GWTR-125",
+        "GWTR-126",
+        "GWTR-127",
+        "GWTR-128",
+        "GWTR-129",
+        "GWTR-130",
+        "GWTR-131",
+        "GWTR-132",
+        "GWTR-133",
+        "GWTR-134",
+        "GWTR-136",
+        "GWTR-137",
+        "GWTR-140",
+        "GWTR-141",
+        "GWTR-142",
+        "GWTR-143",
+        "GWTR-144",
+        "GWTR-145",
+        "GWTR-146",
+        "GWTR-148",
+        "GWTR-149",
+        "GWTR-150",
+        "GWTR-151",
+        "GWTR-152",
+        "GWTR-153",
+        "GWTR-155",
+        "GWTR-156",
+        "GWTR-158",
+        "GWTR-159",
+        "GWTR-161",
+        "GWTR-163"
+      ]
+    },
+    "Viscous_Units_And_Fan_Blades": {
+      "source": 79,
+      "sourceGit": "fba7c7780a0e0e7157907b25c0041b3d2f040c6f",
+      "sourceSha256": "8d6ce4533d0d824ab381eb84d6bd2be4ed47e4ae42fe7fe7fd8ecdc4046d44eb",
+      "sourceBytes": 22220196,
+      "packages": [
+        {
+          "filename": "ASC_Viscous_Units_And_Fan_Blades.zip",
+          "bytes": 22220196,
+          "gitBlob": "fba7c7780a0e0e7157907b25c0041b3d2f040c6f",
+          "sha256": "8d6ce4533d0d824ab381eb84d6bd2be4ed47e4ae42fe7fe7fd8ecdc4046d44eb",
+          "images": 79,
+          "workbook": true
+        }
+      ],
+      "duplicateRecords": 0,
+      "heldNonDuplicates": 25,
+      "eligibleForReview": 54,
+      "candidateSkuAllowlist": [
+        "GWVF-001",
+        "GWVF-002",
+        "GWVF-003",
+        "GWVF-004",
+        "GWVF-005",
+        "GWVF-006",
+        "GWVF-007",
+        "GWVF-008",
+        "GWVF-010",
+        "GWVF-011",
+        "GWVF-013",
+        "GWVF-014",
+        "GWVF-015",
+        "GWVF-017",
+        "GWVF-018",
+        "GWVF-019",
+        "GWVF-020",
+        "GWVF-023",
+        "GWVF-024",
+        "GWVF-025",
+        "GWVF-027",
+        "GWVF-028",
+        "GWVF-031",
+        "GWVF-032",
+        "GWVF-034",
+        "GWVF-037",
+        "GWVF-038",
+        "GWVF-039",
+        "GWVF-040",
+        "GWVF-042",
+        "GWVF-043",
+        "GWVF-044",
+        "GWVF-047",
+        "GWVF-049",
+        "GWVF-050",
+        "GWVF-052",
+        "GWVF-054",
+        "GWVF-055",
+        "GWVF-056",
+        "GWVF-058",
+        "GWVF-059",
+        "GWVF-060",
+        "GWVF-061",
+        "GWVF-065",
+        "GWVF-067",
+        "GWVF-068",
+        "GWVF-069",
+        "GWVF-072",
+        "GWVF-074",
+        "GWVF-075",
+        "GWVF-076",
+        "GWVF-077",
+        "GWVF-078",
+        "GWVF-079"
+      ]
+    },
+    "W10_Windshields": {
+      "source": 50,
+      "sourceGit": "68c63e0a172234642d36a30f195a07e90f20a34c",
+      "sourceSha256": "afa0bc741d0d036ac4bac54507bfb505d6a84f1e203fe4da6edb04bb728e70fa",
+      "sourceBytes": 8557344,
+      "packages": [
+        {
+          "filename": "ASC_W10_Windshields.zip",
+          "bytes": 8557344,
+          "gitBlob": "68c63e0a172234642d36a30f195a07e90f20a34c",
+          "sha256": "afa0bc741d0d036ac4bac54507bfb505d6a84f1e203fe4da6edb04bb728e70fa",
+          "images": 50,
+          "workbook": true
+        }
+      ],
+      "duplicateRecords": 0,
+      "heldNonDuplicates": 28,
+      "eligibleForReview": 22,
+      "candidateSkuAllowlist": [
+        "GWWW-001",
+        "GWWW-002",
+        "GWWW-003",
+        "GWWW-006",
+        "GWWW-010",
+        "GWWW-012",
+        "GWWW-015",
+        "GWWW-016",
+        "GWWW-022",
+        "GWWW-023",
+        "GWWW-024",
+        "GWWW-025",
+        "GWWW-028",
+        "GWWW-029",
+        "GWWW-030",
+        "GWWW-031",
+        "GWWW-032",
+        "GWWW-040",
+        "GWWW-045",
+        "GWWW-047",
+        "GWWW-048",
+        "GWWW-049"
+      ]
+    }
+  },
+  "canonicalDuplicates": {
+    "GWTR-002": "GWMT-167",
+    "GWTR-009": "GWMT-168",
+    "GWTR-010": "GWMT-169",
+    "GWTR-018": "GWMT-242",
+    "GWTR-019": "GWMT-243",
+    "GWTR-034": "GWMT-172",
+    "GWTR-035": "GWMT-175",
+    "GWTR-046": "GWMT-238",
+    "GWTR-050": "GWMT-222",
+    "GWTR-051": "GWMT-223",
+    "GWTR-052": "GWMT-224",
+    "GWTR-053": "GWMT-225",
+    "GWTR-055": "GWMT-227",
+    "GWTR-058": "GWMT-230",
+    "GWTR-059": "GWMT-165",
+    "GWTR-060": "GWMT-240",
+    "GWTR-061": "GWMT-177",
+    "GWTR-062": "GWMT-178",
+    "GWTR-063": "GWMT-179",
+    "GWTR-064": "GWMT-231",
+    "GWTR-065": "GWMT-232",
+    "GWTR-066": "GWMT-233",
+    "GWTR-067": "GWMT-200",
+    "GWTR-068": "GWMT-201",
+    "GWTR-069": "GWMT-202",
+    "GWTR-070": "GWMT-203",
+    "GWTR-073": "GWMT-170",
+    "GWTR-074": "GWMT-204",
+    "GWTR-075": "GWMT-205",
+    "GWTR-076": "GWMT-241",
+    "GWTR-077": "GWMT-180",
+    "GWTR-078": "GWMT-181",
+    "GWTR-079": "GWMT-182",
+    "GWTR-080": "GWMT-183",
+    "GWTR-081": "GWMT-184",
+    "GWTR-082": "GWMT-185",
+    "GWTR-083": "GWMT-186",
+    "GWTR-085": "GWMT-188",
+    "GWTR-086": "GWMT-189",
+    "GWTR-087": "GWMT-206",
+    "GWTR-088": "GWMT-207",
+    "GWTR-089": "GWMT-208",
+    "GWTR-090": "GWMT-209",
+    "GWTR-091": "GWMT-210",
+    "GWTR-092": "GWMT-211",
+    "GWTR-093": "GWMT-212",
+    "GWTR-094": "GWMT-213",
+    "GWTR-095": "GWMT-214",
+    "GWTR-096": "GWMT-190",
+    "GWTR-098": "GWMT-252",
+    "GWTR-099": "GWMT-218",
+    "GWTR-100": "GWMT-219",
+    "GWTR-101": "GWMT-220",
+    "GWTR-102": "GWMT-216",
+    "GWTR-103": "GWMT-217",
+    "GWTR-106": "GWMT-176",
+    "GWTR-107": "GWMT-239",
+    "GWTR-108": "GWMT-221",
+    "GWTR-109": "GWMT-191",
+    "GWTR-110": "GWMT-192",
+    "GWTR-111": "GWMT-193",
+    "GWTR-112": "GWMT-194",
+    "GWTR-114": "GWMT-195",
+    "GWTR-116": "GWMT-196",
+    "GWTR-117": "GWMT-197",
+    "GWTR-118": "GWMT-199",
+    "GWTR-119": "GWMT-198",
+    "GWTR-164": "GWMT-244",
+    "GWTR-006": "GWSG-369",
+    "GWTR-007": "GWSG-370"
+  },
+  "excludedOrHeld": {
+    "GWTR-002": [
+      "Existing supplier-code identity: GWMT-167; do not create duplicate"
+    ],
+    "GWTR-009": [
+      "Existing supplier-code identity: GWMT-168; do not create duplicate"
+    ],
+    "GWTR-010": [
+      "Existing supplier-code identity: GWMT-169; do not create duplicate"
+    ],
+    "GWTR-018": [
+      "Existing supplier-code identity: GWMT-242; do not create duplicate"
+    ],
+    "GWTR-019": [
+      "Existing supplier-code identity: GWMT-243; do not create duplicate"
+    ],
+    "GWTR-034": [
+      "Existing supplier-code identity: GWMT-172; do not create duplicate"
+    ],
+    "GWTR-035": [
+      "Existing supplier-code identity: GWMT-175; do not create duplicate"
+    ],
+    "GWTR-046": [
+      "Existing supplier-code identity: GWMT-238; do not create duplicate"
+    ],
+    "GWTR-050": [
+      "Existing supplier-code identity: GWMT-222; do not create duplicate"
+    ],
+    "GWTR-051": [
+      "Existing supplier-code identity: GWMT-223; do not create duplicate"
+    ],
+    "GWTR-052": [
+      "Existing supplier-code identity: GWMT-224; do not create duplicate"
+    ],
+    "GWTR-053": [
+      "Existing supplier-code identity: GWMT-225; do not create duplicate"
+    ],
+    "GWTR-055": [
+      "Existing supplier-code identity: GWMT-227; do not create duplicate"
+    ],
+    "GWTR-058": [
+      "Existing supplier-code identity: GWMT-230; do not create duplicate"
+    ],
+    "GWTR-059": [
+      "Existing supplier-code identity: GWMT-165; do not create duplicate"
+    ],
+    "GWTR-060": [
+      "Existing supplier-code identity: GWMT-240; do not create duplicate"
+    ],
+    "GWTR-061": [
+      "Existing supplier-code identity: GWMT-177; do not create duplicate"
+    ],
+    "GWTR-062": [
+      "Existing supplier-code identity: GWMT-178; do not create duplicate"
+    ],
+    "GWTR-063": [
+      "Existing supplier-code identity: GWMT-179; do not create duplicate"
+    ],
+    "GWTR-064": [
+      "Existing supplier-code identity: GWMT-231; do not create duplicate"
+    ],
+    "GWTR-065": [
+      "Existing supplier-code identity: GWMT-232; do not create duplicate"
+    ],
+    "GWTR-066": [
+      "Existing supplier-code identity: GWMT-233; do not create duplicate"
+    ],
+    "GWTR-067": [
+      "Existing supplier-code identity: GWMT-200; do not create duplicate"
+    ],
+    "GWTR-068": [
+      "Existing supplier-code identity: GWMT-201; do not create duplicate"
+    ],
+    "GWTR-069": [
+      "Existing supplier-code identity: GWMT-202; do not create duplicate"
+    ],
+    "GWTR-070": [
+      "Existing supplier-code identity: GWMT-203; do not create duplicate"
+    ],
+    "GWTR-073": [
+      "Existing supplier-code identity: GWMT-170; do not create duplicate"
+    ],
+    "GWTR-074": [
+      "Existing supplier-code identity: GWMT-204; do not create duplicate"
+    ],
+    "GWTR-075": [
+      "Existing supplier-code identity: GWMT-205; do not create duplicate"
+    ],
+    "GWTR-076": [
+      "Existing supplier-code identity: GWMT-241; do not create duplicate"
+    ],
+    "GWTR-077": [
+      "Existing supplier-code identity: GWMT-180; do not create duplicate"
+    ],
+    "GWTR-078": [
+      "Existing supplier-code identity: GWMT-181; do not create duplicate"
+    ],
+    "GWTR-079": [
+      "Existing supplier-code identity: GWMT-182; do not create duplicate"
+    ],
+    "GWTR-080": [
+      "Existing supplier-code identity: GWMT-183; do not create duplicate"
+    ],
+    "GWTR-081": [
+      "Existing supplier-code identity: GWMT-184; do not create duplicate"
+    ],
+    "GWTR-082": [
+      "Existing supplier-code identity: GWMT-185; do not create duplicate"
+    ],
+    "GWTR-083": [
+      "Existing supplier-code identity: GWMT-186; do not create duplicate"
+    ],
+    "GWTR-085": [
+      "Existing supplier-code identity: GWMT-188; do not create duplicate"
+    ],
+    "GWTR-086": [
+      "Existing supplier-code identity: GWMT-189; do not create duplicate"
+    ],
+    "GWTR-087": [
+      "Existing supplier-code identity: GWMT-206; do not create duplicate",
+      "Malformed/truncated dimension, description or material claim; confirm exact source"
+    ],
+    "GWTR-088": [
+      "Existing supplier-code identity: GWMT-207; do not create duplicate"
+    ],
+    "GWTR-089": [
+      "Existing supplier-code identity: GWMT-208; do not create duplicate"
+    ],
+    "GWTR-090": [
+      "Existing supplier-code identity: GWMT-209; do not create duplicate"
+    ],
+    "GWTR-091": [
+      "Existing supplier-code identity: GWMT-210; do not create duplicate"
+    ],
+    "GWTR-092": [
+      "Existing supplier-code identity: GWMT-211; do not create duplicate"
+    ],
+    "GWTR-093": [
+      "Existing supplier-code identity: GWMT-212; do not create duplicate"
+    ],
+    "GWTR-094": [
+      "Existing supplier-code identity: GWMT-213; do not create duplicate"
+    ],
+    "GWTR-095": [
+      "Existing supplier-code identity: GWMT-214; do not create duplicate"
+    ],
+    "GWTR-096": [
+      "Existing supplier-code identity: GWMT-190; do not create duplicate"
+    ],
+    "GWTR-098": [
+      "Existing supplier-code identity: GWMT-252; do not create duplicate",
+      "Malformed/truncated dimension, description or material claim; confirm exact source"
+    ],
+    "GWTR-099": [
+      "Existing supplier-code identity: GWMT-218; do not create duplicate"
+    ],
+    "GWTR-100": [
+      "Existing supplier-code identity: GWMT-219; do not create duplicate"
+    ],
+    "GWTR-101": [
+      "Existing supplier-code identity: GWMT-220; do not create duplicate"
+    ],
+    "GWTR-102": [
+      "Existing supplier-code identity: GWMT-216; do not create duplicate"
+    ],
+    "GWTR-103": [
+      "Existing supplier-code identity: GWMT-217; do not create duplicate"
+    ],
+    "GWTR-106": [
+      "Existing supplier-code identity: GWMT-176; do not create duplicate"
+    ],
+    "GWTR-107": [
+      "Existing supplier-code identity: GWMT-239; do not create duplicate"
+    ],
+    "GWTR-108": [
+      "Existing supplier-code identity: GWMT-221; do not create duplicate"
+    ],
+    "GWTR-109": [
+      "Existing supplier-code identity: GWMT-191; do not create duplicate"
+    ],
+    "GWTR-110": [
+      "Existing supplier-code identity: GWMT-192; do not create duplicate"
+    ],
+    "GWTR-111": [
+      "Existing supplier-code identity: GWMT-193; do not create duplicate"
+    ],
+    "GWTR-112": [
+      "Existing supplier-code identity: GWMT-194; do not create duplicate"
+    ],
+    "GWTR-114": [
+      "Existing supplier-code identity: GWMT-195; do not create duplicate"
+    ],
+    "GWTR-116": [
+      "Existing supplier-code identity: GWMT-196; do not create duplicate",
+      "Malformed/truncated dimension, description or material claim; confirm exact source"
+    ],
+    "GWTR-117": [
+      "Existing supplier-code identity: GWMT-197; do not create duplicate"
+    ],
+    "GWTR-118": [
+      "Existing supplier-code identity: GWMT-199; do not create duplicate"
+    ],
+    "GWTR-119": [
+      "Existing supplier-code identity: GWMT-198; do not create duplicate"
+    ],
+    "GWTR-164": [
+      "Existing supplier-code identity: GWMT-244; do not create duplicate"
+    ],
+    "GWTR-006": [
+      "Existing supplier-code identity: GWSG-369; do not create duplicate"
+    ],
+    "GWTR-007": [
+      "Existing supplier-code identity: GWSG-370; do not create duplicate"
+    ],
+    "GWTR-003": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-004": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-005": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-011": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-012": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-015": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-016": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-017": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-023": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-025": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-031": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-032": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-036": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-047": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-084": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-115": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-162": [
+      "Safety-critical towing/load rating requires original manufacturer/catalogue confirmation before publication"
+    ],
+    "GWTR-008": [
+      "Air-brake hose working pressure/compatibility not established"
+    ],
+    "GWTR-049": [
+      "Air-brake hose working pressure/compatibility not established"
+    ],
+    "GWTR-021": [
+      "Visible clipped, washed-out or watermark-obscured image; verify source image"
+    ],
+    "GWTR-042": [
+      "Visible clipped, washed-out or watermark-obscured image; verify source image"
+    ],
+    "GWTR-043": [
+      "Visible clipped, washed-out or watermark-obscured image; verify source image"
+    ],
+    "GWTR-044": [
+      "Visible clipped, washed-out or watermark-obscured image; verify source image"
+    ],
+    "GWTR-138": [
+      "Visible clipped, washed-out or watermark-obscured image; verify source image"
+    ],
+    "GWTR-147": [
+      "Visible clipped, washed-out or watermark-obscured image; verify source image"
+    ],
+    "GWTR-154": [
+      "Visible clipped, washed-out or watermark-obscured image; verify source image"
+    ],
+    "GWTR-157": [
+      "Visible clipped, washed-out or watermark-obscured image; verify source image"
+    ],
+    "GWTR-160": [
+      "Visible clipped, washed-out or watermark-obscured image; verify source image"
+    ],
+    "GWTR-026": [
+      "Malformed/truncated dimension, description or material claim; confirm exact source"
+    ],
+    "GWTR-097": [
+      "Malformed/truncated dimension, description or material claim; confirm exact source"
+    ],
+    "GWTR-135": [
+      "Shared T-handle description with distinct variants; confirm mechanism/fitment"
+    ],
+    "GWTR-139": [
+      "Shared T-handle description with distinct variants; confirm mechanism/fitment"
+    ],
+    "GWVF-012": [
+      "Open-ended fitment year or malformed source description"
+    ],
+    "GWVF-021": [
+      "Open-ended fitment year or malformed source description"
+    ],
+    "GWVF-026": [
+      "Open-ended fitment year or malformed source description"
+    ],
+    "GWVF-041": [
+      "Open-ended fitment year or malformed source description"
+    ],
+    "GWVF-009": [
+      "Visual damage or heavy watermark obscures fan/clutch details"
+    ],
+    "GWVF-016": [
+      "Visual damage or heavy watermark obscures fan/clutch details"
+    ],
+    "GWVF-022": [
+      "Visual damage or heavy watermark obscures fan/clutch details"
+    ],
+    "GWVF-030": [
+      "Visual damage or heavy watermark obscures fan/clutch details"
+    ],
+    "GWVF-033": [
+      "Visual damage or heavy watermark obscures fan/clutch details"
+    ],
+    "GWVF-035": [
+      "Visual damage or heavy watermark obscures fan/clutch details"
+    ],
+    "GWVF-036": [
+      "Visual damage or heavy watermark obscures fan/clutch details"
+    ],
+    "GWVF-051": [
+      "Visual damage or heavy watermark obscures fan/clutch details"
+    ],
+    "GWVF-057": [
+      "Visual damage or heavy watermark obscures fan/clutch details",
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWVF-062": [
+      "Visual damage or heavy watermark obscures fan/clutch details"
+    ],
+    "GWVF-066": [
+      "Visual damage or heavy watermark obscures fan/clutch details"
+    ],
+    "GWVF-029": [
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWVF-045": [
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWVF-046": [
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWVF-048": [
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWVF-053": [
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWVF-063": [
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWVF-064": [
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWVF-070": [
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWVF-071": [
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWVF-073": [
+      "Ambiguous/malformed engine or vehicle application; original source required"
+    ],
+    "GWWW-004": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-005": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-007": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-008": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-009": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-011": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-013": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-014": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-017": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-018": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-019": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-020": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-026": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-027": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-033": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-034": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-035": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-036": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-037": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-038": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-039": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-041": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-042": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-043": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-044": [
+      "Open-ended model year requires fitment confirmation; no assumed current-year applicability"
+    ],
+    "GWWW-021": [
+      "Unspecified model generation or cab variant; exact application unresolved"
+    ],
+    "GWWW-050": [
+      "Unspecified model generation or cab variant; exact application unresolved"
+    ],
+    "GWWW-046": [
+      "Ambiguous model spelling; confirm catalogue fitment"
+    ]
+  },
+  "priorRecordReview": {
+    "GWMT-203": "GWTR-070 states 150 x 80 mm, prior source 1450 x 80 mm; suppress disputed dimension or hold until original evidence corroborates. Do not add duplicate."
+  },
+  "metadataCorrections": {
+    "GWTR-002": {
+      "removeEngineCompatibility": true
+    },
+    "GWTR-017": {
+      "removeEngineCompatibility": true
+    },
+    "GWTR-051": {
+      "removeEngineCompatibility": true
+    },
+    "GWTR-071": {
+      "removeEngineCompatibility": true,
+      "dimensionFromDescription": "1.2M"
+    },
+    "GWTR-073": {
+      "removeEngineCompatibility": true
+    },
+    "GWTR-147": {
+      "removeEngineCompatibility": true
+    },
+    "GWTR-151": {
+      "removeEngineCompatibility": true,
+      "dimensionFromDescription": "1.2M"
+    },
+    "GWTR-162": {
+      "removeEngineCompatibility": true
+    },
+    "GWVF-047": {
+      "yearRange": "1980-1986",
+      "removeLeadingOCR": "wr "
+    },
+    "GWVF-044": {
+      "removeLeadingOCR": "ww ww "
+    },
+    "GWVF-076": {
+      "wattage": "80–90W"
+    },
+    "GWVF-059": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-062": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-066": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-074": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-075": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-077": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-078": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-021": {
+      "removeUncorroboratedEngineCompatibility": true
+    },
+    "GWVF-070": {
+      "removeUncorroboratedEngineCompatibility": true
+    },
+    "GWVF-071": {
+      "removeUncorroboratedEngineCompatibility": true
+    },
+    "GWWW-001": {
+      "yearRange": "2015–2019"
+    },
+    "GWWW-016": {
+      "yearRange": "2012–2018"
+    },
+    "GWWW-028": {
+      "yearRange": "2010–2015"
+    },
+    "GWWW-040": {
+      "yearRange": "2011–2018"
+    },
+    "GWWW-046": {
+      "verifyVehicleSpelling": "Source says BAIC BEING X55; do not invent exact model name"
+    }
+  },
+  "routing": {
+    "Trailer_And_Towing": {
+      "department": "Trailer & Towing",
+      "reuseExisting": true,
+      "preserveSourceSubcategories": true
+    },
+    "Viscous_Units_And_Fan_Blades": {
+      "department": "Engine Spares",
+      "categories": [
+        "Fan Blades",
+        "Viscous Fan Clutches",
+        "Electric Radiator Fans & Motors"
+      ],
+      "preserveMakeSubcategories": true
+    },
+    "W10_Windshields": {
+      "department": "Car Care & Accessories",
+      "parent": "Exterior Accessories",
+      "category": "Window Wind Deflectors (W10 Range)",
+      "preserveMakeSubcategories": true
+    }
+  },
+  "rules": {
+    "noInventedFitmentOrSafetyRatings": true,
+    "exactSkuAllowlistRequired": true,
+    "requireSourcePins": true,
+    "noDuplicateProductListings": true,
+    "priceDisplay": "Price On Request due to Limited Stock and Availability",
+    "preservePriorHeldRecords": true,
+    "noPublicTrading": true
+  }
+}
