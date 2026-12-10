@@ -193,8 +193,7 @@ Deno.serve(async req=>{
       const {data:o,error:oe}=await qdb.from("quote_customer_offers").select("id,quote_request_id").eq("quote_request_id",id).order("created_at",{ascending:false}).limit(1).maybeSingle();
       if(oe) throw oe; if(!o) return json({ok:false,error:"Offer not found."},404);
       const {data:pl}=await qdb.from("quote_payment_links").select("id").eq("offer_id",o.id).order("created_at",{ascending:false}).limit(1).maybeSingle();
-      if(pl?.id){await qdb.from("quote_payment_links").update({status,paid_at:status==="PAID"?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq("id",pl.id);}
-      if(status==="PAID") await qdb.from("quote_requests").update({status:"PAID",updated_at:new Date().toISOString()}).eq("id",id);
+      if(pl?.id){const {error:paymentError}=await qdb.from("quote_payment_links").update({status,paid_at:null,updated_at:new Date().toISOString()}).eq("id",pl.id).neq("status","PAID");if(paymentError)throw paymentError;}
       await event(id,"PAYMENT_"+status,{offer_id:o.id,payment_reference:b.payment_reference||null},a.user.id);
       return json({ok:true,payment_status:status});
     }
@@ -204,6 +203,9 @@ Deno.serve(async req=>{
       const {data:q,error:qe}=await qdb.from("quote_requests").select("id,status,supplier_id").eq("id",id).single();
       if(qe||!q) return json({ok:false,error:"Quote not found."},404);
       if(q.status!=="PAID") return json({ok:false,error:"Procurement authorization requires confirmed customer payment."},409);
+      // A legacy status alone is not proof of cleared funds. The provider-backed reconciliation integration is not yet enabled.
+      const paymentReconciliationReady=false;
+      if(!paymentReconciliationReady) return json({ok:false,error:"Verified payment reconciliation is not yet enabled; procurement remains blocked."},409);
       if(!q.supplier_id) return json({ok:false,error:"Procurement cannot be authorized until an actual supplier is assigned."},409);
       const {data:activeSupplier,error:ase}=await qdb.from("supplier_connections").select("id")
         .eq("id",q.supplier_id).eq("active",true).maybeSingle();
@@ -241,7 +243,7 @@ Deno.serve(async req=>{
 
     if(req.method==="POST"&&action==="status"){
       const id=String(b.quote_id||""), status=String(b.status||"");
-      const allowed=["SENT_TO_SUPPLIER","OWNER_REVIEW","QUOTED_TO_CUSTOMER","ACCEPTED_PAYMENT_PENDING","PAID","DISPATCHED","DELIVERED","EXPIRED","DECLINED","CANCELLED"];
+      const allowed=["SENT_TO_SUPPLIER","OWNER_REVIEW","EXPIRED","DECLINED","CANCELLED"];
       if(!allowed.includes(status)) return json({ok:false,error:"Invalid quote status."},400);
       if(status==="SUPPLIER_ORDERED") return json({ok:false,error:"Use authorize_procurement after payment confirmation."},409);
       const {data,error}=await qdb.from("quote_requests").update({status,updated_at:new Date().toISOString()}).eq("id",id).select("*").single();

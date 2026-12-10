@@ -51,3 +51,12 @@ const procurement = edge.slice(procurementStart, procurementEnd > procurementSta
 assert.ok(procurement.includes('if(!q.supplier_id)'), "procurement must require an assigned supplier");
 assert.ok(procurement.includes('sr.supplier_id!==q.supplier_id'), "procurement must match supplier response to assigned supplier");
 console.log("PASS — unmapped requests cannot auto-route, offers/procurement require a matched supplier response, and owner UI requires explicit selection.");
+
+assert.ok(offer.includes('legacyOfferTotals'),'Offer must use server-derived packaging and validated price');
+assert.ok(offer.includes('quote_valid_until'),'Offer requires supplier validity');
+assert.ok(edge.includes('Verified payment reconciliation is required'),'Unverified manual payment marking must be blocked');
+const statusBlock=edge.slice(edge.indexOf('if(req.method==="POST"&&action==="status")'));
+assert.ok(!statusBlock.includes('"PAID"'),'Generic status endpoint cannot mark payment paid');
+assert.ok(admin.includes('id="qrValid"'),'Owner UI must collect validity');
+assert.ok(!admin.includes('quantity:1,packaging_total:'),'Owner UI must not force every offer to quantity one');
+console.log('PASS — server-calculated packaging and manual payment bypass controls');
