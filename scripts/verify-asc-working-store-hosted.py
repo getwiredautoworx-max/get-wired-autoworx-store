@@ -6,7 +6,7 @@ import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
@@ -28,17 +28,35 @@ def checked_url(base):
 
 def verify(name, expected, base, commit):
     request = Request(f"{base}/{quote(name)}?verify={commit}",
-                      headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache"})
+                      headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache",
+                               "User-Agent": "Get-Wired-release-verifier/1.0"})
+    observed = ""
     for wait in (0, 1, 3, 8):
         if wait:
             time.sleep(wait)
         try:
             with urlopen(request, timeout=20) as response:
-                if urlsplit(response.url).netloc == urlsplit(base).netloc:
-                    if hashlib.sha256(response.read()).hexdigest() == expected:
-                        return name, True
-        except (OSError, URLError):
-            continue
+                raw = response.read()
+                actual = hashlib.sha256(raw).hexdigest()
+                hostname = urlsplit(response.url).hostname
+                if hostname == urlsplit(base).hostname and actual == expected:
+                    return name, True
+                observed = f"HTTP {response.status}, host={hostname}, bytes={len(raw)}, sha256={actual}"
+                if name == "qa-build-result.json":
+                    try:
+                        marker = json.loads(raw)
+                    except (UnicodeDecodeError, json.JSONDecodeError):
+                        marker = None
+                    if isinstance(marker, dict):
+                        build = marker.get("commit")
+                        if isinstance(build, str) and len(build) == 40 and all(c in "0123456789abcdef" for c in build):
+                            observed += f", hosted commit={build}"
+        except HTTPError as error:
+            observed = f"HTTP {error.code}, host={urlsplit(error.url).hostname}"
+        except (OSError, URLError) as error:
+            observed = type(error).__name__
+    if name == "qa-build-result.json":
+        print(f"Build marker check {base}: {observed}, expected sha256={expected}", flush=True)
     return name, False
 
 
@@ -60,17 +78,21 @@ def main():
     images = {name for name in files if name.startswith("assets/new-parts/") and name.endswith(".webp")}
     if len(parts) != manifest["asc"] or len(expected_images) != len(parts) or not expected_images <= images or not ROUTES <= files.keys():
         raise ValueError("Package is missing ASC assets or required storefront routes")
+    bad_markers = []
     for base in args.preview:
         # Verify the build marker before scheduling the full image comparison.
         marker, matches = verify("qa-build-result.json", files["qa-build-result.json"], base, manifest["commit"])
         if not matches:
-            raise ValueError(f"Hosted build marker differs at {base}/{marker}")
+            bad_markers.append(f"{base}/{marker}")
+            continue
         with ThreadPoolExecutor(max_workers=12) as pool:
             checks = pool.map(lambda name: verify(name, files[name], base, manifest["commit"]), sorted(images | ROUTES))
             failures = [name for name, match in checks if not match]
         if failures:
             raise ValueError(f"Hosted release differs at {base}: {len(failures)} files, first ten {failures[:10]}")
         print(f"ASC_HOSTED_RELEASE_PASS {base} routes={len(ROUTES)} images={len(images)}")
+    if bad_markers:
+        raise ValueError(f"Hosted build marker differs: {', '.join(bad_markers)}")
 
 
 if __name__ == "__main__":
