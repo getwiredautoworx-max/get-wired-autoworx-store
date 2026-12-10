@@ -1,0 +1,86 @@
+name: Preserve expanded store and review latest policies
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.preserve-expanded-trigger']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-expanded-store
+          run-id: 48541527327
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python preserve-expanded-preview.py
+      - name: Test local-only quote review on mobile and desktop
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({headless:true});
+          const base='http://127.0.0.1:8766';
+          for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+            const page=await browser.newPage({viewport});
+            const remote=[];
+            await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(base+'/')){remote.push(url);return route.abort()}return route.continue()});
+            await page.goto(base+'/quote-review-demo.html');
+            assert.equal(await page.locator('#submit').isDisabled(),true);
+            await page.locator('#terms').check();
+            assert.equal(await page.locator('#submit').isDisabled(),true);
+            await page.locator('#returns').check();
+            assert.equal(await page.locator('#submit').isDisabled(),false);
+            await page.locator('#submit').click();
+            assert.match(await page.locator('#status').innerText(),/No transaction was made/);
+            assert.equal(remote.length,0);
+            for(const path of ['/terms-and-conditions.html','/returns-refunds.html'])assert.equal((await page.request.get(base+path)).status(),200);
+            await page.close();
+          }
+          await browser.close();
+          JS
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-expanded-policy-review
+          path: release-output/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish to existing non-production preview only
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+      - run: python verify-expanded-hosted.py
+      - name: Verify hosted policy review hashes
+        run: |
+          python - <<'PY'
+          import json,hashlib,urllib.request
+          from pathlib import Path
+          root=Path('stocked-preview')
+          m=json.loads((root/'qa-build-result.json').read_text())
+          base='https://approved-storefront-preview.get-wired-autoworx-store.pages.dev'
+          for n,digest in m['policy_sha256'].items():
+              with urllib.request.urlopen(base+'/'+n+'?sha='+m['commit'],timeout=30) as r:
+                  assert hashlib.sha256(r.read()).hexdigest()==digest,n
+          print('HOSTED_POLICY_OVERLAY_PASS')
+          PY
