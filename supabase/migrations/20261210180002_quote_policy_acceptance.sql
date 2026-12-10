@@ -52,4 +52,20 @@ BEGIN
 END; $;
 REVOKE ALL ON FUNCTION public.accept_store_quote_v2(text,uuid,numeric,text,boolean,boolean) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.accept_store_quote_v2(text,uuid,numeric,text,boolean,boolean) TO service_role;
+-- Prevent a legacy status update or supplier-response race from reopening an accepted quote.
+CREATE OR REPLACE FUNCTION gw_private.guard_accepted_quote()
+RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog AS $
+BEGIN
+ IF EXISTS(SELECT 1 FROM gw_private.quote_customer_offers WHERE quote_request_id=OLD.id AND accepted_at IS NOT NULL) THEN
+  IF NEW.status IN ('REQUESTED','SENT_TO_SUPPLIER','SUPPLIER_RESPONSE','OWNER_REVIEW','QUOTED_TO_CUSTOMER')
+     OR NEW.product_id IS DISTINCT FROM OLD.product_id OR NEW.public_sku IS DISTINCT FROM OLD.public_sku
+     OR NEW.product_name IS DISTINCT FROM OLD.product_name OR NEW.quantity IS DISTINCT FROM OLD.quantity
+     OR NEW.supplier_id IS DISTINCT FROM OLD.supplier_id
+  THEN RAISE EXCEPTION 'Accepted quote is locked'; END IF;
+ END IF;
+ RETURN NEW;
+END; $;
+REVOKE ALL ON FUNCTION gw_private.guard_accepted_quote() FROM PUBLIC,anon,authenticated;
+DROP TRIGGER IF EXISTS guard_accepted_quote ON gw_private.quote_requests;
+CREATE TRIGGER guard_accepted_quote BEFORE UPDATE ON gw_private.quote_requests FOR EACH ROW EXECUTE FUNCTION gw_private.guard_accepted_quote();
 COMMIT;

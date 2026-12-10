@@ -127,8 +127,9 @@ Deno.serve(async req=>{
 
     if(req.method==="POST"&&action==="record_supplier_response"){
       const id=String(b.quote_id||"");
-      const {data:q,error:qe}=await qdb.from("quote_requests").select("id,supplier_id,quantity").eq("id",id).single();
+      const {data:q,error:qe}=await qdb.from("quote_requests").select("id,supplier_id,quantity,status").eq("id",id).single();
       if(qe||!q) return json({ok:false,error:"Quote not found."},404);
+      if(!["REQUESTED","SENT_TO_SUPPLIER","SUPPLIER_RESPONSE","OWNER_REVIEW","QUOTED_TO_CUSTOMER"].includes(q.status)) return json({ok:false,error:"Accepted or closed quotations cannot be revised."},409);
       const supplierId=String(b.supplier_id||q.supplier_id||"").trim();
       if(!supplierId) return json({ok:false,error:"Select the actual active supplier before recording a supplier response. Unmapped requests must not be routed automatically."},409);
       const {data:supplier,error:se}=await qdb.from("supplier_connections")
@@ -239,6 +240,9 @@ Deno.serve(async req=>{
     }
 
     if(req.method==="POST"&&action==="delivery_update"){
+      // No dispatch or collection mutation before a trusted reconciliation/release adapter is installed.
+      const fulfilmentReconciliationReady=false;
+      if(!fulfilmentReconciliationReady) return json({ok:false,error:"Verified fulfilment reconciliation is not yet enabled."},409);
       const id=String(b.quote_id||""), method=String(b.delivery_method||"");
       const allowed=["COURIER","PAXI","LOCKER","COLLECTION","OTHER"]; if(!allowed.includes(method)) return json({ok:false,error:"Invalid delivery method."},400);
       const {data:q,error}=await qdb.from("quote_requests").select("id").eq("id",id).single(); if(error||!q) return json({ok:false,error:"Quote not found."},404);
@@ -255,7 +259,8 @@ Deno.serve(async req=>{
       const allowed=["SENT_TO_SUPPLIER","OWNER_REVIEW","EXPIRED","DECLINED","CANCELLED"];
       if(!allowed.includes(status)) return json({ok:false,error:"Invalid quote status."},400);
       if(status==="SUPPLIER_ORDERED") return json({ok:false,error:"Use authorize_procurement after payment confirmation."},409);
-      const {data,error}=await qdb.from("quote_requests").update({status,updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
+      const {data,error}=await qdb.from("quote_requests").update({status,updated_at:new Date().toISOString()}).eq("id",id).in("status",["REQUESTED","SENT_TO_SUPPLIER","SUPPLIER_RESPONSE","OWNER_REVIEW","QUOTED_TO_CUSTOMER"]).select("*").maybeSingle();
+      if(!error&&!data) return json({ok:false,error:"Accepted or closed quotations require a dedicated resolution workflow."},409);
       if(error) throw error; await event(id,status,{},a.user.id); return json({ok:true,quote:data});
     }
 
