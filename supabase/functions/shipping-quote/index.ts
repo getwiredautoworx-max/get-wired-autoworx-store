@@ -1,4 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { canonicalCheckoutItems } from "../_shared/checkout-cart.mjs";
 import { cartCanonical, destinationCanonical, digest, signQuote, type QuoteItem } from "../_shared/delivery-quote.ts";
 
 const corsHeaders = {
@@ -23,8 +24,8 @@ function adminHeaders(): Record<string, string> {
   return headers;
 }
 async function authoritativeParcel(supabaseUrl: string, items: Item[]) {
-  const canonical = cartCanonical(items), quantities = new Map<string, number>();
-  for (const item of items) { const sku = String(item.public_sku).trim().toUpperCase(); quantities.set(sku, (quantities.get(sku) || 0) + Number(item.quantity ?? item.qty)); }
+  const normalized = canonicalCheckoutItems(items);
+  const canonical = cartCanonical(normalized), quantities = new Map<string, number>(normalized.map(item => [item.public_sku, item.quantity] as [string, number]));
   const skus = [...quantities.keys()], url = new URL(supabaseUrl + "/rest/v1/products");
   url.searchParams.set("select", "public_sku,active,weight_kg,length_cm,width_cm,height_cm");
   url.searchParams.set("public_sku", "in.(" + skus.join(",") + ")"); url.searchParams.set("active", "eq.true");

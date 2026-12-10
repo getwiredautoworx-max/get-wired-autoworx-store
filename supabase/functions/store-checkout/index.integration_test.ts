@@ -19,6 +19,7 @@ Deno.test("checkout handler rejects forged or altered delivery quotes before RPC
       rpcCalls++;
       const requestBody = JSON.parse(String(_init?.body || "{}"));
       if (requestBody.p_policy_version !== "GW-TERMS-RETURNS-PRIVACY-2026-10-30" || requestBody.p_customer_user_id !== "00000000-0000-4000-8000-000000000001" || requestBody.p_order_payload?.p_terms_accepted !== true) throw new Error("Durable policy audit arguments were not passed to the atomic order RPC");
+      if (JSON.stringify(requestBody.p_order_payload.p_items) !== JSON.stringify([{public_sku:"GW-12345678",quantity:2}])) throw new Error("Non-canonical or browser-controlled cart reached the order RPC");
       return new Response(JSON.stringify({ order_id: "test-order", order_number: 1001, subtotal: 310.5, packaging_fee: 70, delivery_fee: 85.5, total: 466, payment_status: "pending", policy_version: "GW-TERMS-RETURNS-PRIVACY-2026-10-30", policy_acknowledged_at: "2026-10-30T10:00:00Z" }), { status: 200, headers: { "Content-Type": "application/json" } });
     }
     throw new Error("Unexpected fetch in isolated checkout test: " + url);
@@ -75,6 +76,8 @@ Deno.test("checkout handler rejects forged or altered delivery quotes before RPC
     const changedFee = await submit({ ...base, p_delivery_fee: 90 });
     if (changedFee.status !== 400 || rpcCalls !== 0) throw new Error("Changed delivery fee reached order RPC");
 
+    const overflow = await submit({ ...base, p_delivery_method: "pickup", p_delivery_fee: 0, p_delivery_quote: null, p_items: [{public_sku:"GW-12345678",quantity:60},{public_sku:"GW-12345678",quantity:40}] });
+    if (overflow.status !== 400 || rpcCalls !== 0) throw new Error("Duplicate SKU bypassed quantity cap at pickup");
     const valid = await submit(base);
     if (valid.status !== 200 || Number(rpcCalls) !== 1) throw new Error("Valid bound quote did not reach mocked order RPC");
     const result = await valid.json();
@@ -82,7 +85,7 @@ Deno.test("checkout handler rejects forged or altered delivery quotes before RPC
     if (result.payment_instructions?.bank_name !== "Test Bank" || result.payment_instructions?.payment_reference !== "GW-1001") throw new Error("Complete Direct EFT instructions were not returned with the order reference");
 
     Deno.env.delete("DIRECT_EFT_BRANCH_CODE");
-    const incompleteBankConfig = await submit(base);
+    const incompleteBankConfig = await submit({ ...base, p_items: [{public_sku:"GW-12345678",quantity:1,price:1},{public_sku:"GW-12345678",quantity:1,price:1}] });
     const incompleteResult = await incompleteBankConfig.json();
     if (incompleteBankConfig.status !== 200 || incompleteResult.payment_instructions) throw new Error("Partial Direct EFT bank configuration must not be exposed");
   } finally {

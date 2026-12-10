@@ -4,6 +4,8 @@ on:
     paths:
       - 'supabase/functions/shipping-quote/**'
       - 'supabase/functions/store-checkout/**'
+      - 'supabase/functions/_shared/checkout-cart*'
+      - 'supabase/functions/_shared/delivery-quote*'
       - 'supabase/migrations/**'
       - 'checkout-v2.html'
       - 'scripts/checkout-direct-eft-whatsapp.test.mjs'
@@ -46,6 +48,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Run canonical checkout cart regression tests
+        run: node --test supabase/functions/_shared/checkout-cart.test.mjs
       - name: Validate nonce migration in isolated PostgreSQL
         run: |
           npm install --no-save @electric-sql/pglite

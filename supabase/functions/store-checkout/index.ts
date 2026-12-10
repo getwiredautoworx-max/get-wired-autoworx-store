@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { cartCanonical, validateBoundQuote, validatePickup, type QuoteItem } from "../_shared/delivery-quote.ts";
+import { validateBoundQuote, validatePickup, type QuoteItem } from "../_shared/delivery-quote.ts";
+import { canonicalCheckoutItems } from "../_shared/checkout-cart.mjs";
 import { validateCustomerSession } from "../_shared/customer-auth.ts";
 
 const POLICY_VERSION = "GW-TERMS-RETURNS-PRIVACY-2026-10-30";
@@ -81,11 +82,10 @@ export async function handleRequest(req: Request): Promise<Response> {
 
     // Only products with an explicitly verified current selling price may enter paid checkout.
     // The RPC is service_role-only, so this server-side gate cannot be bypassed by the public client.
-    const items = payload.p_items as Array<Record<string, unknown>>;
-    const publicSkus = [...new Set(items.map(item => String(item.public_sku ?? item.sku ?? "").trim()).filter(Boolean))];
-    if (!items.length || items.length > 100 || items.some(item => !/^GW-[A-Z0-9]{8}$/.test(String(item.public_sku ?? item.sku ?? "").trim())) || !publicSkus.length) {
-      throw new Error("Every cart item must have a valid public SKU.");
-    }
+    // The existing order RPC checks each SKU before deducting stock. Aggregate duplicates first, for pickup as well as delivery.
+    const items = canonicalCheckoutItems(payload.p_items);
+    payload.p_items = items;
+    const publicSkus = items.map(item => item.public_sku);
     const productsUrl = new URL(supabaseUrl + "/rest/v1/products");
     productsUrl.searchParams.set("select", "public_sku,active,specifications,price,cost_price,weight_kg,length_cm,width_cm,height_cm");
     productsUrl.searchParams.set("public_sku", "in.(" + publicSkus.join(",") + ")");
@@ -121,6 +121,7 @@ export async function handleRequest(req: Request): Promise<Response> {
     // Never trust browser-supplied live=true, price, or matching delivery fee on its own.
     const deliveryMethod = String(payload.p_delivery_method || "delivery").toLowerCase();
     const deliveryFee = Number(payload.p_delivery_fee);
+    if (deliveryMethod !== "pickup" && deliveryMethod !== "delivery") throw new Error("Unsupported delivery method.");
     if (deliveryMethod === "pickup") {
       validatePickup(deliveryFee, payload.p_delivery_quote);
     } else {
@@ -131,14 +132,7 @@ export async function handleRequest(req: Request): Promise<Response> {
         return new Response(JSON.stringify({ error: "A secure, current delivery quotation is required. Please request a new quote.", code: "DELIVERY_QUOTE_REQUIRED" }),
           { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } });
       }
-      const cartQuantities = new Map<string, number>();
-      // Shared canonicalization enforces the same SKU/quantity rules used when the quote was issued.
-      cartCanonical(items as QuoteItem[]);
-      for (const item of items) {
-        const sku = String(item.public_sku ?? item.sku ?? "").trim().toUpperCase();
-        const qty = Number(item.quantity ?? item.qty);
-        cartQuantities.set(sku, (cartQuantities.get(sku) || 0) + qty);
-      }
+      const cartQuantities = new Map<string, number>(items.map(item => [item.public_sku, item.quantity] as [string, number]));
       const productsBySku = new Map((verifiedRows as Array<Record<string, unknown>>).map(product => [String(product.public_sku), product]));
       let verifiedWeight = 0, verifiedLength = 0, verifiedWidth = 0, verifiedHeight = 0;
       for (const [sku, qty] of cartQuantities) {

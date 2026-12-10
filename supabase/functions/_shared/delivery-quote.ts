@@ -1,3 +1,5 @@
+import { canonicalCheckoutItems, joinDestination } from "./checkout-cart.mjs";
+
 export type QuoteItem = { public_sku?: string; sku?: string; qty?: number; quantity?: number };
 export type QuoteClaims = Record<string, unknown>;
 
@@ -17,21 +19,11 @@ export function quoteTimeValid(claims: QuoteClaims, now = Date.now()): boolean {
 }
 
 export function cartCanonical(items: QuoteItem[]): string {
-  const quantities = new Map<string, number>();
-  for (const item of items) {
-    const sku = String(item.public_sku ?? item.sku ?? "").trim().toUpperCase();
-    const qty = Number(item.quantity ?? item.qty);
-    if (!/^GW-[A-Z0-9]{8}$/.test(sku) || !Number.isInteger(qty) || qty < 1 || qty > 99) {
-      throw new Error("Cart items need a valid SKU and quantity.");
-    }
-    quantities.set(sku, (quantities.get(sku) || 0) + qty);
-  }
-  return [...quantities.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([sku, qty]) => sku + ":" + qty).join("|");
+  return canonicalCheckoutItems(items).map(({public_sku,quantity}) => public_sku + ":" + quantity).join("|");
 }
 
 export function destinationCanonical(body: Record<string, unknown>): string {
-  return [body.address ?? body.p_delivery_address, body.city ?? body.p_city, body.province ?? body.p_province, body.postal_code ?? body.p_postal_code]
-    .map(normalise).join("|");
+  return joinDestination([body.address ?? body.p_delivery_address, body.city ?? body.p_city, body.province ?? body.p_province, body.postal_code ?? body.p_postal_code].map(normalise));
 }
 
 function b64url(bytes: Uint8Array): string {
