@@ -1,0 +1,51 @@
+name: Verify stocked working-store search and header
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.asc-working-store-ui']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: false
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            index-new.html
+            assets/storefront-subpage-shell.css
+            scripts/assemble-asc-working-store.py
+            scripts/apply-stocked-storefront-ui.py
+            tests/asc-working-store-browser.mjs
+            tests/part-search-browser-qa.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-working-store-candidate
+          run-id: 48587603441
+          github-token: ${{ github.token }}
+          path: baseline
+      - name: Update only the storefront UI and produce matching package
+        run: python3 scripts/apply-stocked-storefront-ui.py baseline stocked-preview release-output "$GITHUB_SHA"
+      - name: Verify stocked desktop/mobile browsing and search
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview > /tmp/gw-store-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node tests/asc-working-store-browser.mjs
+          GW_QA_BASE=http://127.0.0.1:8766 node tests/part-search-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-working-store-candidate
+          path: release-output/
+          if-no-files-found: error
+          retention-days: 30
