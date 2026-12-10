@@ -1549,6 +1549,7 @@ document.getElementById('mobileCartLink').onclick=e=>{e.preventDefault();documen
   results.innerHTML=matches.slice(0,25).map(({product:p,vehicle})=>
    '<div class="partSearchResult"><div><b>'+escapeHtml(p.name)+'</b>'+
    '<small>GW SKU: '+escapeHtml(p.public_sku||'Not assigned')+' · '+escapeHtml(Number(p.stock_quantity||0)>0?'In stock':'Availability to confirm')+' · '+escapeHtml((p.ownerPreviewOnly&&p.priceDisplay)||window.gwQuotePrice?.(p)||money())+'</small>'+
+   (window.gwSavings?.markup(p)||'')+
    (vehicle?'<small>Listed application: '+escapeHtml(vehicle)+' · Confirm fitment before ordering</small>':'')+
    '</div><button type="button" data-view-part="'+escapeHtml(p.id)+'">VIEW PART</button></div>'
   ).join('');
