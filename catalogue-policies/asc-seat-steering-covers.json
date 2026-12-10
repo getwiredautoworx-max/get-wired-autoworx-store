@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "source": {
+    "filename": "Get_Wired_Seat_And_Steering_Wheel_Covers_Store_Upload.zip",
+    "sha256": "02494a06d2292b11fe43f4b4b88293a679e8e775f39f592b1b47c34b1c37a6a3",
+    "sourceRecords": 107,
+    "parts": [
+      {
+        "filename": "ASC_Seat_And_Steering_Wheel_Covers_Part1.zip",
+        "gitBlob": "73d79773dcdd6e87558d55d6eaa5d44fcad022d2",
+        "bytes": 16352367
+      },
+      {
+        "filename": "ASC_Seat_And_Steering_Wheel_Covers_Part2.zip",
+        "gitBlob": "394b875b063dc7d56057b4d8159cb4b54694ce22",
+        "bytes": 16778037
+      }
+    ]
+  },
+  "department": {
+    "id": "f98e7589-20a0-4825-9707-2680d29e5cb6",
+    "name": "Car Care & Accessories"
+  },
+  "categories": [
+    {
+      "id": "b4332bab-a908-4c27-9fe4-68965617620e",
+      "name": "Seat Covers",
+      "reuseExistingEmptyCategory": true,
+      "previousName": "Seat Covers & Interior Accessories",
+      "sourceCount": 55,
+      "firstSku": "GWSC-001",
+      "lastSku": "GWSC-055",
+      "subcategories": [
+        {
+          "sourceSubcategory": "Seat Covers — 9-Piece Full Sets",
+          "sourceCount": 29
+        },
+        {
+          "sourceSubcategory": "Seat Covers — 8-Piece Full Sets",
+          "sourceCount": 5
+        },
+        {
+          "sourceSubcategory": "Seat Covers — Front & Bench Sets",
+          "sourceCount": 2
+        },
+        {
+          "sourceSubcategory": "Seat Covers — SUV & 10-Piece Sets",
+          "sourceCount": 1
+        },
+        {
+          "sourceSubcategory": "Seat Covers — Bakkie & Waterproof Sets",
+          "sourceCount": 1
+        },
+        {
+          "sourceSubcategory": "Seat Covers — Heavy Duty & Premium Sets",
+          "sourceCount": 1
+        },
+        {
+          "sourceSubcategory": "Seat & Seat-Belt Cover Sets — Front",
+          "sourceCount": 9
+        },
+        {
+          "sourceSubcategory": "Seat & Seat-Belt Cover Sets — Full",
+          "sourceCount": 7
+        }
+      ]
+    },
+    {
+      "id": "owner-steering-wheel-covers",
+      "name": "Steering Wheel Covers",
+      "sourceCount": 52,
+      "firstSku": "GWSC-056",
+      "lastSku": "GWSC-107",
+      "subcategories": [
+        {
+          "sourceSubcategory": "Steering Wheel Covers — PU Leather Covers",
+          "sourceCount": 16
+        },
+        {
+          "sourceSubcategory": "Steering Wheel Covers — Standard Covers",
+          "sourceCount": 14
+        },
+        {
+          "sourceSubcategory": "Steering Wheel Covers — Multi-Colour Covers",
+          "sourceCount": 11
+        },
+        {
+          "sourceSubcategory": "Steering Wheel Covers — Patterned & Novelty Covers",
+          "sourceCount": 5
+        },
+        {
+          "sourceSubcategory": "Steering Wheel Covers — Wood Grain & Carbon",
+          "sourceCount": 4
+        },
+        {
+          "sourceSubcategory": "Steering Wheel Covers — Vinyl Covers",
+          "sourceCount": 2
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "independentSiblingCategories": true,
+    "preserveSkuAndSourceWorkbook": true,
+    "verifySourceSubcategoryAndSkuRange": true,
+    "hideEmptyCategories": true,
+    "excludeMissingImagesAndDiscontinued": true,
+    "retainExistingImageAndTechnicalHolds": true,
+    "noAutomaticPublication": true,
+    "doNotRenameExistingDepartment": true,
+    "doNotCreateCombinedCategory": true
+  }
+}
