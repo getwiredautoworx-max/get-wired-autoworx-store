@@ -1456,21 +1456,45 @@ document.getElementById('vehicleSearch')?.addEventListener('click',function(){
 let searchTimer;
 function normSearch(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function editDistance(a,b){if(a===b)return 0;if(!a)return b.length;if(!b)return a.length;let prev=Array(b.length+1).fill(0);for(let j=0;j<=b.length;j++)prev[j]=j;for(let i=1;i<=a.length;i++){let cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[b.length]}
+function gwSearchTerms(value){
+ return normSearch(value).replace(/\b(?:ignition )?coil packs?\b/g,'ignition coil').replace(/\bsteering wheel covers\b/g,'steering wheel cover').replace(/\bseat covers\b/g,'seat cover');
+}
+function gwBuildSearchIndex(rows){
+ return rows.map(p=>{
+  const name=gwSearchTerms(p.name);
+  const identifiers=[p.public_sku,p.model_number,p.modelNumber,p.specifications?.Model,p.specifications?.model_number].map(normSearch).filter(Boolean);
+  const hay=gwSearchTerms([p.name,...identifiers,p.brand,p.description,text(p.compatible_vehicles),text(p.specifications)].filter(Boolean).join(' '));
+  return {p,name,identifiers,compact:identifiers.map(s=>s.replace(/ /g,'')),hay,words:[...new Set(hay.split(/\s+/).filter(Boolean))]};
+ });
+}
+function gwRankSearch(index,query){
+ const q=gwSearchTerms(query);if(!q)return [];
+ const compact=q.replace(/ /g,'');
+ const exact=index.filter(r=>r.identifiers.includes(q)||(compact.length>=4&&/\d/.test(compact)&&r.compact.includes(compact)));
+ if(exact.length)return exact.map(r=>r.p);
+ const terms=q.split(/\s+/).filter(Boolean);
+ return index.map(r=>{
+  let score=0;
+  for(const t of terms){
+   let best=0;
+   if(r.hay.includes(t))best=30;
+   else if(t.length>=4&&!/\d/.test(t)&&r.words.some(w=>Math.abs(w.length-t.length)<=Math.max(1,Math.floor(t.length/4))&&w.length>=3&&editDistance(t,w)<=Math.max(1,Math.floor(t.length/4))))best=12;
+   if(!best)return null;
+   score+=best;
+  }
+  if(r.identifiers.some(s=>s.includes(q)))score+=180;
+  if(r.name===q)score+=500;else if(r.name.includes(q))score+=140;
+  if(r.p.featured)score+=2;
+  return {p:r.p,score};
+ }).filter(Boolean).sort((a,b)=>b.score-a.score||String(a.p.name).localeCompare(String(b.p.name))).map(x=>x.p);
+}
+let gwSearchIndexSource=null,gwSearchIndex=[];
 function search(q){
- q=normSearch(q); clearTimeout(searchTimer);
+ q=normSearch(q);clearTimeout(searchTimer);
  searchTimer=setTimeout(()=>{
   if(!q){document.getElementById('shop').classList.remove('visible');render('featuredGrid',products.filter(p=>p.featured).slice(0,4));return}
-  const terms=q.split(/\s+/).filter(Boolean);
-  const scored=products.map(p=>{
-   const name=normSearch(p.name),sku=normSearch(p.public_sku),hay=normSearch((p.name||'')+' '+(p.public_sku||'')+' '+(p.description||'')+' '+text(p.compatible_vehicles)+' '+text(p.specifications));
-   const words=hay.split(/\s+/).filter(Boolean); let score=0;
-   for(const t of terms){let best=0;if(hay.includes(t))best=30;else if(words.some(w=>w.length>=Math.max(3,t.length-1)&&editDistance(t,w)<=Math.max(1,Math.floor(t.length/4))))best=12;if(!best)return null;score+=best}
-   if(sku===q)score+=1000;else if(sku.includes(q))score+=180;
-   if(name===q)score+=500;else if(name.includes(q))score+=140;
-   if(p.featured)score+=2;
-   return {p,score};
-  }).filter(Boolean).sort((a,b)=>b.score-a.score||String(a.p.name).localeCompare(String(b.p.name))).map(x=>x.p);
-  show(scored);
+  if(gwSearchIndexSource!==products||gwSearchIndex.length!==products.length){gwSearchIndex=gwBuildSearchIndex(products);gwSearchIndexSource=products;}
+  show(gwRankSearch(gwSearchIndex,q));
  },180);
 }
 document.addEventListener('click',e=>{const lm=e.target.closest('[data-load-more]');if(lm){render(activeGrid,activeResults,true);return}const cb=e.target.closest('[data-cart-action]');if(cb){cartChange(Number(cb.dataset.cartIndex),cb.dataset.cartAction);return}const b=e.target.closest('.catBtn');if(b){if(b.matches('a.catalogueLink'))return;const wrap=b.closest('.catWrap'),nested=wrap&&Array.from(wrap.children).find(el=>el.classList&&el.classList.contains('children'));if(nested&&nested.children.length){const open=!wrap.classList.contains('open');const parent=wrap.parentElement;if(parent)Array.from(parent.children).filter(w=>w!==wrap&&w.classList&&w.classList.contains('catWrap')&&w.classList.contains('open')).forEach(w=>{w.classList.remove('open');const btn=Array.from(w.children).find(el=>el.classList&&el.classList.contains('catBtn'));if(btn)btn.setAttribute('aria-expanded','false')});wrap.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));return}if(b.dataset.filter){e.preventDefault();location.href='category.html?id='+encodeURIComponent(b.dataset.filter)}return}const f=e.target.closest('.child[data-filter]');if(f){e.preventDefault();location.href='category.html?id='+encodeURIComponent(f.dataset.filter);return}const c=e.target.closest('.product');if(c&&!e.target.closest('button')){const p=products.find(x=>x.id===c.dataset.id);if(p)openProduct(p)}if(e.target.closest('.product button')){const p=products.find(x=>x.id===e.target.closest('.product').dataset.id);if(p){if(!priceVerified(p))window.open(priceQuoteUrl(p),'_blank','noopener');else if(Number(p.stock_quantity||0)>0)add(p.id);else window.open('https://wa.me/27744884234?text='+encodeURIComponent('Hi Get Wired AutoWorx, please confirm stock and availability for '+p.name+' (SKU '+p.public_sku+').'),'_blank','noopener')}}});document.getElementById('searchInput')?.addEventListener('input',e=>search(e.target.value));document.getElementById('shopAllLink').onclick=()=>show(products);document.getElementById('allProductsLink').onclick=()=>show(products);
