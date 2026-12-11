@@ -63,7 +63,11 @@ BEGIN
  IF NOT EXISTS(SELECT 1 FROM public.veyron_admin_users WHERE user_id=p_staff AND enabled IS TRUE AND role IN ('owner','admin')) THEN RAISE EXCEPTION 'OWNER_REQUIRED'; END IF;
  IF p_expected_revision IS NULL OR p_expected_revision<0 OR p_valid_until IS NULL OR p_valid_until<=now_at OR p_valid_until>now_at+interval '7 days' THEN RAISE EXCEPTION 'INVALID_VALIDITY'; END IF;
  IF jsonb_typeof(p_confirmations) IS DISTINCT FROM 'array' OR jsonb_array_length(p_confirmations) NOT BETWEEN 1 AND 100 THEN RAISE EXCEPTION 'INVALID_CONFIRMATIONS'; END IF;
- SELECT * INTO STRICT req FROM gw_private.basket_quote_requests WHERE id=p_request FOR UPDATE;
+ -- Requests are immutable, so serialize issue/revision by a transaction-scoped advisory lock.
+ -- This avoids granting UPDATE on the original customer request solely for a row lock.
+ IF p_request IS NULL THEN RAISE EXCEPTION 'INVALID_REQUEST'; END IF;
+ PERFORM pg_advisory_xact_lock(hashtextextended(p_request::text,71021));
+ SELECT * INTO STRICT req FROM gw_private.basket_quote_requests WHERE id=p_request;
  SELECT * INTO q FROM gw_private.basket_quotes WHERE id=req.id FOR UPDATE;
  IF FOUND THEN
   IF q.status<>'SENT' THEN RAISE EXCEPTION 'QUOTE_LOCKED'; END IF;
