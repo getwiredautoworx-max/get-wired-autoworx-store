@@ -26,6 +26,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Regulator-hardware-eligibility-audit
-          path: regulator-hardware-audit.json
+          path: |
+            regulator-hardware-audit.json
+            regulator-hardware-editorial-review.json
           if-no-files-found: error
           retention-days: 30

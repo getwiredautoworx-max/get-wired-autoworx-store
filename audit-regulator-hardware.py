@@ -86,5 +86,56 @@ for sku in sorted(selected_skus):
     counts[group+' | '+state]+=1
     report.append({'sku':sku,'group':group,'category':category,'department':department,'status':state,'holds':holds})
 assert len(report)==540
+# Second pass: use original approved routing for regulators; classify only unambiguous
+# low-risk hardware by its exact source subcategory, and preserve all previous holds.
+eligible=[];review=[];summary=Counter();source_categories=Counter()
+for record in report:
+    if record['status']=='HOLD':continue
+    sku=record['sku'];d=selected[sku+'-row']
+    title=clean(d.get('Product Name'));desc=clean(d.get('Product Description'));sub=clean(d.get('Subcategory'))
+    source_categories[record['group']+' | '+sub]+=1
+    reason=[]
+    if d.get('Selling Price') is not None or d.get('Stock Quantity') is not None:reason.append('Unexpected price/stock')
+    if clean(d.get('Price Display'))!='Price On Request due to Limited Stock and Availability' or clean(d.get('Availability Status'))!='Confirmation Required':reason.append('Unexpected quote policy')
+    if not title or not desc:reason.append('Incomplete product identity')
+    if re.search(r'\b(?:approx(?:imately)?|unknown|unclear|unreadable|verify|review required|to be confirmed|illegible|truncated)\b',title+' '+desc,re.I):reason.append('Unresolved source wording')
+    if record['group']=='Regulators':
+        if sku in policy['canonicalDuplicates']:reason.append('Canonical identity already exists')
+        dept=record['department'];cat=record['category']
+        if not dept:reason.append('No approved regulator department')
+        # Only title/description, never the unreliable extracted engine/voltage fields.
+        # Avoid technical fitment claims without original catalogue corroboration.
+        if sku in {'GWRG-024','GWRG-101'}:reason.append('Prior engine-field classification correction')
+    else:
+        # Preserve source subcategory, never infer stainless grade or a load rating.
+        # Proposed general hardware department is a candidate, not a live category change.
+        normalized=sub.casefold()
+        dept=None;cat=sub
+        if re.search(r'\b(?:marine|boat|outboard|anchor)\b',normalized):dept='Marine'
+        elif re.search(r'\b(?:trailer|towing|towbar|tow bar)\b',normalized):dept='Trailer & Towing'
+        elif re.search(r'\b(?:wheel weights?|tyre|tire|wheel accessories)\b',normalized):dept='Car Care & Accessories'
+        elif re.search(r'\b(?:hinges?|clamps?|fasteners?|bolts?|nuts?|screws?|washers?|brackets?|handles?|clips?|hooks?|links?|chains?|shackles?|rigging|wire ropes?|pulleys?|turnbuckles?)\b',normalized):dept='Hardware & Fasteners'
+        elif re.search(r'\b(?:tools?|pliers?|spanners?)\b',normalized):dept='Workshop Tools & Equipment'
+        else:reason.append('Source category needs explicit routing')
+        if sku in {'GWSG-003','GWSG-005','GWSG-006','GWSG-283'}:reason.append('Prior fractional dimension discrepancy')
+        if re.search(r'\b(?:load|breaking|lifting|hoist|pulley|shackle|winch|towing|coupl(?:er|ing)|anchor|pressure|gas|brake|seat.?belt|steering|wheel stud)\b',title+' '+desc+' '+sub,re.I):reason.append('Safety-critical source corroboration')
+    # Strip private code without disclosing the source key in output. No other text invented.
+    code=identity[sku]
+    def sanitize(value):
+        return re.sub(r'\s+',' ',re.sub(r'(?<!\w)'+re.escape(code)+r'(?!\w)','',value,flags=re.I)).strip(' ,;')
+    safe_title=sanitize(title);safe_desc=sanitize(desc)
+    if not safe_title or not safe_desc:reason.append('Missing public-safe description')
+    if reason:
+        review.append({'sku':sku,'group':record['group'],'category':sub,'reasons':reason})
+        summary[record['group']+' | additional hold']+=1
+    else:
+        eligible.append({'publicSku':sku,'department':dept,'category':cat,'title':safe_title,'description':safe_desc,'brand':'','specifications':{},'fitment':{},'priceDisplay':'Price On Request due to Limited Stock and Availability','availabilityDisplay':'Availability to confirm','warranty':'Product specific warranty','source_image_sha256':sha(selected[sku])})
+        summary[record['group']+' | staged review candidate']+=1
+assert len(eligible)+len(review)==402
+assert len({p['publicSku'] for p in eligible})==len(eligible)
+Path('regulator-hardware-editorial-review.json').write_text(json.dumps({'source_commit':cfg['source'],'summary':dict(summary),'source_subcategories':dict(source_categories),'candidates':eligible,'additional_holds':review,'publication_authorized':False},indent=2))
+print('REGULATOR_HARDWARE_EDITORIAL_REVIEW',json.dumps(dict(summary)),flush=True)
+print('REGULATOR_HARDWARE_CATEGORY_COUNTS',json.dumps(dict(source_categories)),flush=True)
+
 Path('regulator-hardware-audit.json').write_text(json.dumps({'source_commit':cfg['source'],'counts':dict(counts),'records':report,'publication_authorized':False},indent=2))
 print('REGULATOR_HARDWARE_TRIAGE',json.dumps(dict(counts)),flush=True)
