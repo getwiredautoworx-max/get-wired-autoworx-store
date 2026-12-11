@@ -65,7 +65,7 @@ CREATE FUNCTION public.gw_accept_basket_quote_candidate(
  p_expected_total numeric,p_policy text,p_terms boolean,p_returns boolean
 ) RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
 DECLARE q gw_private.basket_quotes%ROWTYPE; r gw_private.basket_delivery_rates%ROWTYPE; l gw_private.basket_quote_lines%ROWTYPE;
- x jsonb; sel jsonb; qty int; subtotal numeric:=0; units int:=0; packaging numeric:=0; delivery numeric:=0; total numeric; address text; oid uuid; ono bigint; receipt jsonb; at_time timestamptz;
+ x jsonb; sel jsonb; qty int; subtotal numeric:=0; units int:=0; packaging numeric:=0; delivery numeric:=0; total numeric; address text; oid uuid; ono bigint; cid uuid; receipt jsonb; at_time timestamptz;
 BEGIN
  IF p_customer IS NULL OR p_revision IS NULL OR p_terms IS DISTINCT FROM true OR p_returns IS DISTINCT FROM true OR p_policy IS DISTINCT FROM 'GW-TERMS-RETURNS-2026-12-10-165770c3-4dbe5daf' THEN RAISE EXCEPTION 'POLICY_OR_IDENTITY_REQUIRED'; END IF;
  IF p_method IS NULL OR p_method NOT IN ('pickup','delivery') OR (p_method='pickup' AND p_rate IS NOT NULL) THEN RAISE EXCEPTION 'INVALID_FULFILMENT'; END IF;
@@ -95,8 +95,12 @@ BEGIN
  ELSE address:='Customer pickup from Get Wired AutoWorx'; END IF;
  total:=subtotal+packaging+delivery;
  IF p_expected_total IS DISTINCT FROM total OR total<=0 THEN RAISE EXCEPTION 'TOTAL_CHANGED'; END IF;
- INSERT INTO public.orders(customer_name,customer_email,customer_phone,delivery_address,subtotal,packaging_fee,delivery_fee,total,payment_method,payment_status,order_status,delivery_method,delivery_quote,policy_acknowledged_at,policy_version,policy_acknowledged_by,terms_accepted,returns_accepted)
- VALUES(q.customer_name,q.customer_email,q.customer_phone,address,subtotal,packaging,delivery,total,'direct_eft','pending','pending',p_method,CASE WHEN p_method='delivery' THEN jsonb_build_object('rate_id',p_rate,'price',delivery) ELSE NULL END,at_time,p_policy,p_customer,true,true)
+ -- The live customers table has a partial unique index on auth_user_id.
+ -- Link orders to the verified account, never to a client-supplied customer ID or email match.
+ INSERT INTO public.customers(auth_user_id,name,email,phone) VALUES(p_customer,q.customer_name,q.customer_email,q.customer_phone)
+ ON CONFLICT(auth_user_id) WHERE auth_user_id IS NOT NULL DO UPDATE SET name=EXCLUDED.name,email=EXCLUDED.email,phone=EXCLUDED.phone RETURNING id INTO cid;
+ INSERT INTO public.orders(customer_id,customer_name,customer_email,customer_phone,delivery_address,subtotal,packaging_fee,delivery_fee,total,payment_method,payment_status,order_status,delivery_method,delivery_quote,policy_acknowledged_at,policy_version,policy_acknowledged_by,terms_accepted,returns_accepted)
+ VALUES(cid,q.customer_name,q.customer_email,q.customer_phone,address,subtotal,packaging,delivery,total,'direct_eft','pending','pending',p_method,CASE WHEN p_method='delivery' THEN jsonb_build_object('rate_id',p_rate,'price',delivery) ELSE NULL END,at_time,p_policy,p_customer,true,true)
  RETURNING id,order_number INTO oid,ono;
  UPDATE public.orders SET payment_reference='GW-'||ono WHERE id=oid;
  FOR x IN SELECT * FROM jsonb_array_elements(sel) LOOP
