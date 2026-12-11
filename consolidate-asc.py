@@ -213,8 +213,10 @@ assert all(old[p['publicSku']]==p for p in rows if p['publicSku'] in old)
 data['records']=sorted(rows,key=lambda p:p['publicSku']);payload.write_text(json.dumps(data,ensure_ascii=False));tp.write_text(json.dumps(tax,ensure_ascii=False))
 # Dynamic homepage/category navigation: the original fixed IDs are ordering preferences, not visibility filters.
 f=out/'index-new.html';h=f.read_text()
-old_select='HOME_CATEGORY_IDS.map(id=>categories.find(c=>c.id===id&&c.active)).filter(c=>c&&categoryProductCount(c.id)>0)'
-assert h.count(old_select)==1
+old_selects=['HOME_CATEGORY_IDS.map(id=>categories.find(c=>c.id===id&&c.active)).filter(Boolean)','HOME_CATEGORY_IDS.map(id=>categories.find(c=>c.id===id&&c.active)).filter(c=>c&&categoryProductCount(c.id)>0)']
+matched=[a for a in old_selects if h.count(a)==1]
+assert len(matched)==1, ('Unsupported homepage selection implementation',h[h.index('function renderCats'):h.index('function renderCats')+250])
+old_select=matched[0]
 h=h.replace(old_select,"categories.filter(c=>c.parent_id==null&&c.active&&categoryProductCount(c.id)>0).sort((a,b)=>{const rank=c=>HOME_CATEGORY_IDS.includes(c.id)?HOME_CATEGORY_IDS.indexOf(c.id):HOME_CATEGORY_IDS.length;return rank(a)-rank(b)||(Number(a.sort_order)||0)-(Number(b.sort_order)||0)||a.name.localeCompare(b.name)})")
 assert h.count('if(HOME_CATEGORY_IDS.includes(c.id))return')==1
 h=h.replace('if(HOME_CATEGORY_IDS.includes(c.id))return','if(c.parent_id==null&&c.active)return')
