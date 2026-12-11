@@ -1,4 +1,4 @@
-name: Activate read-only customer account on approved storefront
+name: Activate account access with preview trading safeguards intact
 on:
   push:
     branches: [approved-storefront-preview-trigger]
