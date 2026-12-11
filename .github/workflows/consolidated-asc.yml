@@ -37,6 +37,12 @@ jobs:
       - run: python verify-consolidated-baseline.py
       - run: node generate-candidate-routes.mjs
       - run: python consolidate-asc.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Consolidated-intake-checkpoint
+          path: consolidated-intake-audit.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Native category and search QA on mobile and desktop
         run: |
           npm install --no-save playwright

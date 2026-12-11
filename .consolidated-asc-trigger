@@ -1,1 +1,1 @@
-Retry function-scoped legacy selection replacement, preserving separate audio tile where applicable. Strict matching and all release checks retained.
+11 Dec: validate separate audio tile by actual click and destination, retain all populated department/leaf checks; retain intake audit before browser gate.

@@ -9,7 +9,27 @@ for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
  const home=await browser.newPage({viewport});await home.goto(base+'/owner-preview.html');const frame=home.frameLocator('iframe').first();await frame.locator('#categoryGrid .rootCategoryLink').first().waitFor({timeout:30000});
  assert.equal(await frame.locator('body').evaluate(()=>window.gwProducts.length),report.total);
  assert.equal(await frame.locator('#categoryGrid .rootCategoryLink').count(),roots.length);
- for(const root of roots)assert.equal(await frame.locator('#categoryGrid a[href*="'+root.id+'"]').count(),1,root.name);
+ const audioRoot=roots.find(c=>c.id==='1a13bc42-4f54-44f6-9658-36d141b77f4b');assert.ok(audioRoot);assert.equal(total(audioRoot.id),619);
+ for(const root of roots.filter(c=>c.id!==audioRoot.id))assert.equal(await frame.locator('#categoryGrid a[href*="'+root.id+'"]').count(),1,root.name);
+ const audioTile=frame.locator('#categoryGrid .rootCategoryLink').filter({hasText:/car audio|home entertainment|audio.*entertainment/i});
+ assert.equal(await audioTile.count(),1,'Exactly one visible audio department tile');
+ const audioLink=audioTile.locator('a');assert.equal(await audioLink.count(),1);
+ const href=await audioLink.getAttribute('href');assert.ok(href,'Audio route missing');
+ const route=new URL(href,base+'/index-new.html');
+ assert.equal(route.origin,base);
+ assert.ok(route.pathname==='/preview-audio.html'||route.pathname==='/preview-category.html','Unexpected audio destination: '+href);
+ console.log('AUDIO_TILE_ROUTE',viewport.width,href);
+ const ownerFrame=home.frames().find(f=>new URL(f.url()).pathname==='/index-new.html');assert.ok(ownerFrame);
+ await Promise.all([ownerFrame.waitForURL(u=>u.pathname===route.pathname,{timeout:30000}),audioLink.click()]);
+ if(route.pathname==='/preview-category.html'){
+   assert.equal(new URL(ownerFrame.url()).searchParams.get('id'),audioRoot.id);
+   await ownerFrame.locator('#grid a.card').first().waitFor({timeout:30000});
+   const car=ownerFrame.locator('#grid a.card').filter({hasText:/car audio/i});assert.ok(await car.count()>0);
+   await Promise.all([ownerFrame.waitForURL(u=>u.pathname==='/preview-audio.html',{timeout:30000}),car.first().click()]);
+ }
+ await ownerFrame.locator('#departments button, #brands button, #components button, .audioProduct').first().waitFor({state:'attached',timeout:30000});
+ const audioRows=(await(await home.request.get(base+'/assets/audio-catalogue-primary-preview.json')).json()).records;assert.equal(audioRows.length,619);
+ console.log('AUDIO_NAVIGATION_PASS',viewport.width,ownerFrame.url());
  await home.close();
  let cursor=0;const targets=[...new Set([...branches,...leaves])];
  async function worker(){const page=await browser.newPage({viewport});while(cursor<targets.length){const c=targets[cursor++];if(c.nativeBranch){await page.goto(base+'/preview-category.html?id='+encodeURIComponent(c.id));await page.locator('#grid a.card').first().waitFor({timeout:30000});const kids=cats.filter(x=>x.parent_id===c.id&&total(x.id)>0);assert.equal(await page.locator('#grid a.card').count(),kids.length,c.name);}else{await page.goto(base+'/index-new.html?ownerPreview=1&category='+encodeURIComponent(c.id)+'#shop');await page.locator('article.product[data-id^="owner-parts-"]').first().waitFor({timeout:30000});assert.equal(await page.locator('#productCount').innerText(),direct.get(c.id)+' products',c.name);await page.locator('article.product img').first().evaluate(img=>img.decode());}}await page.close();}
