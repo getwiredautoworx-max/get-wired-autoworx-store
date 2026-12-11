@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d9eec635a06b60b4dbae30bcf420c88d60ba647c
+          ref: 5dae69f5af8519469691d9b74ee0faf0e800c3cc
           sparse-checkout: |
             supabase/candidates
             supabase/tests
