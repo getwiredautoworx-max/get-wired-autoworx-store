@@ -1,0 +1,30 @@
+name: Exact 3726 release audio quality verification
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.audio-quality-trigger']
+permissions:
+  contents: read
+jobs:
+  audio-quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            exact-audio-quality.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - run: node exact-audio-quality.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Exact-3726-audio-quality-evidence
+          path: exact-audio-quality.json
+          if-no-files-found: error
+          retention-days: 30
