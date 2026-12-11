@@ -2,7 +2,7 @@ import concurrent.futures,hashlib,json,zipfile,difflib,urllib.request,re
 from pathlib import Path
 from urllib.parse import quote
 p=Path('baseline/Get-Wired-AutoWorx-Axxess-full-store.zip')
-m=json.loads(Path('release/release-manifest.json').read_text())
+m=json.loads(Path('baseline/release-manifest.json').read_text())
 assert m['commit']=='9cab96f48e074906fde1a93fee3ed764c77a0b5a' and m['products']==2937 and m['preview_only'] is True
 assert hashlib.sha256(p.read_bytes()).hexdigest()==m['zip_sha256']
 print('INNER_AXXESS_ZIP_BYTES',p.stat().st_size,flush=True)
