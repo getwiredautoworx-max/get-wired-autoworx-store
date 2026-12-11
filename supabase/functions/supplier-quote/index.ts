@@ -171,7 +171,7 @@ Deno.serve(async req=>{
       const fulfilmentAddress=typeof b.fulfilment_address==="string"?b.fulfilment_address.trim():"";
       if(!["pickup","delivery"].includes(fulfilmentMethod)|| (fulfilmentMethod==="delivery"&&(!fulfilmentAddress||fulfilmentAddress.length>1000))) return json({ok:false,error:"Confirm collection or a delivery address before quoting."},400);
       let totals;
-      try {totals=legacyOfferTotals({requestedQuantity:q.quantity,quantity:b.quantity,unitPrice:b.unit_selling_price,stockAvailable:srRow.stock_available,deliveryTotal:b.delivery_total??0,fulfilmentMethod,extraVat:b.vat_total??0,supplierValidUntil:srRow.quote_valid_until});}
+      try {totals=legacyOfferTotals({requestedQuantity:q.quantity,quantity:b.quantity,unitPrice:b.unit_selling_price,stockAvailable:srRow.stock_available,deliveryTotal:b.delivery_total??0,fulfilmentMethod,extraVat:b.vat_total??0,supplierValidUntil:srRow.quote_valid_until,expiresAt:undefined});}
       catch(e){return json({ok:false,error:(e as Error).message},400);}
       const {unit,merchandise,packaging:pack,delivery:freight,total,expiresAt}=totals,vat=0;
       const offerToken=crypto.randomUUID().replaceAll("-","")+crypto.randomUUID().replaceAll("-","");
