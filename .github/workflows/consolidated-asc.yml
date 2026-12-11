@@ -43,6 +43,13 @@ jobs:
           path: consolidated-intake-audit.json
           if-no-files-found: error
           retention-days: 30
+      - run: python audit-release-quality.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Consolidated-quality-checkpoint
+          path: release-quality-audit.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Native category and search QA on mobile and desktop
         run: |
           npm install --no-save playwright
@@ -51,7 +58,6 @@ jobs:
           trap 'kill $!' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
           node consolidated-browser.mjs
-      - run: python audit-release-quality.py
       - run: python package-expanded-store.py
       - uses: actions/upload-artifact@v4
         with:

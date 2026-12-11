@@ -9,7 +9,13 @@ for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
  const home=await browser.newPage({viewport});await home.goto(base+'/owner-preview.html');const frame=home.frameLocator('iframe').first();await frame.locator('#categoryGrid .rootCategoryLink').first().waitFor({timeout:30000});
  assert.equal(await frame.locator('body').evaluate(()=>window.gwProducts.length),report.total);
  assert.equal(await frame.locator('#categoryGrid .rootCategoryLink').count(),roots.length);
- const audioRoot=roots.find(c=>c.id==='1a13bc42-4f54-44f6-9658-36d141b77f4b');assert.ok(audioRoot);assert.equal(total(audioRoot.id),619);
+ const audioRoot=roots.find(c=>c.id==='1a13bc42-4f54-44f6-9658-36d141b77f4b');assert.ok(audioRoot);
+ const descendants=new Set([audioRoot.id]);let growing=true;while(growing){const before=descendants.size;for(const c of cats)if(descendants.has(c.parent_id))descendants.add(c.id);growing=before!==descendants.size;}
+ const ascAudio=parts.filter(p=>descendants.has(p.categoryId));const audioPayload=JSON.parse(readFileSync('stocked-preview/assets/audio-catalogue-primary-preview.json')).records;
+ assert.equal(audioPayload.length,619);
+ assert.equal(total(audioRoot.id),audioPayload.length+ascAudio.length,'Audio root must include native accessory products as well as Planetworld');
+ assert.ok(ascAudio.length>0,'Preserve existing ASC audio accessories');
+ console.log('AUDIO_ROOT_RECONCILED',total(audioRoot.id),audioPayload.length,ascAudio.length);
  for(const root of roots.filter(c=>c.id!==audioRoot.id))assert.equal(await frame.locator('#categoryGrid a[href*="'+root.id+'"]').count(),1,root.name);
  const audioTile=frame.locator('#categoryGrid .rootCategoryLink').filter({hasText:/car audio|home entertainment|audio.*entertainment/i});
  assert.equal(await audioTile.count(),1,'Exactly one visible audio department tile');

@@ -1,1 +1,1 @@
-11 Dec: validate separate audio tile by actual click and destination, retain all populated department/leaf checks; retain intake audit before browser gate.
+11 Dec: reconcile audio root against 619 audio records plus actual native accessory descendants; run quality gate before browser testing; preserve quality evidence.
