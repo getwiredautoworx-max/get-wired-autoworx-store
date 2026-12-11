@@ -1,0 +1,85 @@
+name: Complete remaining reviewed ASC catalogue and shared search
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.final-asc-trigger']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: daf21d4d0a04409c69b85cf3497762bd4e98f698
+          path: source
+          sparse-checkout: |
+            suppliers/ASC
+            catalogue-policies
+            scripts/asc-candidate-navigation.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-consolidated-review
+          run-id: 48774376878
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: Regulator-hardware-eligibility-audit
+          run-id: 48764263556
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: editorial
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5 pillow
+      - run: python complete-reviewed-asc.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Consolidated-intake-checkpoint
+          path: consolidated-intake-audit.json
+          if-no-files-found: error
+          retention-days: 30
+      - run: python audit-release-quality.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Consolidated-quality-checkpoint
+          path: release-quality-audit.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Native category and search QA on mobile and desktop
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node final-asc-browser.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-final-ASC-review
+          path: release-output/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Consolidated-intake-audit
+          path: |
+            consolidated-intake-audit.json
+            release-quality-audit.json
+      - name: Publish existing non-production preview only
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+      - run: python verify-consolidated-hosted.py
