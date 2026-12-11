@@ -1,5 +1,13 @@
 # Production readiness — 10 December 2026
 
+## 11 December — current execution checkpoint (supersedes older pending verification)
+
+- Priority 1 CLOSED: independent read-only workflow 48644066996 job 149501193278 SUCCESS. Logs confirm EXACT_HOSTED_RELEASE_PASS: new immutable https://7635b704.get-wired-autoworx-store.pages.dev/ and existing preview alias each matched all 2,139 ASC image hashes, catalogue data, release marker, home/category files, owner preview and current terms, returns, privacy and local-only quote demo. 2,758 products (2,139 ASC + 619 Planetworld) remain the verified baseline. Artifact 16453459430. This does not establish trading readiness. Production-domain smoke test 48670569509 HTTP 404 is a separate production blocker; no Axxess or DNS change authorized.
+- Priority 2 IN PROGRESS: exact filtered 179 thermostat/housing SKUs (117 Thermostats + 62 Thermostat Housings), preserving all prior 2,758 products, committed existing preview-control branch at 9cab96f48e074906fde1a93fee3ed764c77a0b5a. Workflow 48733918861 started; verify actual run before closing. Source pins 36 earlier canonical archives + 3 exact approved filtered archives, duplicate-code and image gates, native sibling categories under Engine Spares, desktop/mobile search and category test, package and non-production publication. Target 2,937 total = 2,318 ASC + 619 Planetworld. Never use original unfiltered housing ZIP.
+- Independently executed existing buildCandidateNavigation helper against all 366 exact D9/coils/Renault/Suzuki allowlist entries; all 366 routed successfully (64 Car Care & Accessories, 135 Auto Electrical, 34 Engine, 3 Workshop Tools, 18 Brakes & Clutch, 56 Body & Exterior, 40 Steering & Suspension, 16 Marine); 95 Renault & Dacia, 76 Suzuki and 16 Suzuki Outboard collection members. Checked cross-policy public SKU sets: thermostat 179 + trailer/viscous/W10 138 + D9/coils/Renault/Suzuki 366 = 683 unique allowlisted IDs. This is a routing/identity check, not fresh source image QA, publication or proof of no supplier-code overlaps. Remaining 504 await native integration following verified thermostat baseline; regulators, seat/steering and hardware still need exact conservative eligibility and routing, and missing ignition ZIPs/catalogues remain outstanding. No automatic merge of divergent audio branch.
+- Next action: inspect 48733918861 results, fix any source/QA/hosted blocker, preserve verified fallback; then integrate remaining exact allowlists, respecting prior canonical held identities and all safety/fitment exclusions. No new paid services or production activation.
+
+
 Status: **HOLD — no deployment or live payment activation until full audit and owner approval.**
 
 ## Implementation baseline
