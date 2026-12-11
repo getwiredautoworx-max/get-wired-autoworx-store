@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ff2ce2cee5079c2049bf72498d707466a7bb4588
+          ref: ccb9c3f188a4ce04390fa55f5af03118a8ef3e2a
           sparse-checkout: |
             supabase/functions
             supabase/migrations
@@ -38,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ff2ce2cee5079c2049bf72498d707466a7bb4588
+          ref: ccb9c3f188a4ce04390fa55f5af03118a8ef3e2a
           sparse-checkout: |
             supabase/functions
             supabase/migrations
@@ -63,7 +63,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ff2ce2cee5079c2049bf72498d707466a7bb4588
+          ref: ccb9c3f188a4ce04390fa55f5af03118a8ef3e2a
           sparse-checkout: |
             supabase/functions
             supabase/migrations

@@ -1,1 +1,1 @@
-Retry 11 Dec: include owner app assets omitted by sparse checkout; separate source, isolated database, and Edge checks into independent jobs. Preserve all assertions and no production access.
+Verify shared Find a Part ranking and TypeScript quotation expiry fix against updated main, all three independent source/isolated database/Edge groups. No live changes.
