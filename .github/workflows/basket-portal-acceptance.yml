@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f913351ed44397762896e2cd277aa68b9d1fbde4
+          ref: 1c7ec86fa268424e8f247a8842e4ebf93ad4e90d
           sparse-checkout: |
             supabase/candidates
             supabase/tests
@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f913351ed44397762896e2cd277aa68b9d1fbde4
+          ref: 1c7ec86fa268424e8f247a8842e4ebf93ad4e90d
           sparse-checkout: |
             supabase/functions/_shared
             supabase/functions/basket-quote
