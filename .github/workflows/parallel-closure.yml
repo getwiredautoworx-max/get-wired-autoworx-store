@@ -1,0 +1,53 @@
+name: Parallel hosted verification and catalogue reconciliation
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/parallel-closure.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  hosted-navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            test-category-visibility.mjs
+            verify-existing-hosted.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48784666892
+          artifact-ids: 16523285807
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+          merge-multiple: true
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - env:
+          TEST_BASE: https://ec60a1a1.get-wired-autoworx-store.pages.dev
+        run: node test-category-visibility.mjs
+      - run: python verify-existing-hosted.py
+  offline-catalogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            reconcile-exact-catalogue.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48784666892
+          artifact-ids: 16523285807
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+          merge-multiple: true
+      - run: python reconcile-exact-catalogue.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Inactive-catalogue-reconciliation-review
+          path: reconciliation-output/
