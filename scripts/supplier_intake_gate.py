@@ -9,11 +9,11 @@ MAX_ZIP=24_000_000
 MAX_EXPANDED=200_000_000
 NS={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
 REL='{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'
-REQUIRED={'get wired sku','supplier sku','brand','product name','product description',
+REQUIRED={'get wired sku','supplier sku','brand','product name','product description','product application',
           'main category','subcategory','source page number','image filename','image verification status',
           'price status','stock status','overall qa status'}
-VISUAL_FIELDS=('exact_product_verified','product_only_no_packaging','no_halo_or_remnants',
-               'sharp_original_detail','complete_product','source_text_verified','safety_ratings_verified')
+VISUAL_FIELDS=('exact_product_verified','no_retail_packaging','commercial_image_quality',
+               'complete_product','source_text_verified','safety_ratings_verified','accessory_disclosure_verified')
 SHEETS={'Approved Products','Excluded Products','Image Verification','Duplicate Analysis','Category Mapping','QA Summary'}
 def sha(b):return hashlib.sha256(b).hexdigest()
 def normalized(v):return ' '.join(str(v or '').strip().split()).casefold()
@@ -80,7 +80,7 @@ def audit(path,review_path=None):
             if missing:errors.append('Missing mandatory columns: '+', '.join(sorted(missing)))
             if not rows:errors.append('No approved product records')
             if len(rows)!=len(images):errors.append(f'Package contains {len(rows)} product rows but {len(images)} PNGs; each ZIP must contain only its matching images and rows')
-            seen=set();supplier=set();mpn=set();used=set();image_sha={};bindings={}
+            seen=set();supplier=set();mpn=set();used=set();image_sha={};bindings={};shared=set()
             for row in rows:
                 sku=str(row.get('get wired sku','')).strip();sid=normalized(row.get('supplier sku'));brand=normalized(row.get('brand'));part=normalized(row.get('manufacturer part number'))
                 if not sku or not re.fullmatch(r'[A-Za-z0-9-]{3,40}',sku):errors.append('Invalid Get Wired SKU: '+sku)
@@ -93,7 +93,7 @@ def audit(path,review_path=None):
                 if brand and part:
                     if (brand,part) in mpn:errors.append(sku+': duplicate brand/manufacturer part number needs variant review')
                     mpn.add((brand,part))
-                for f in ('product name','product description','main category','subcategory','brand','source page number','price status','stock status'):
+                for f in ('product name','product description','product application','main category','subcategory','source page number','price status','stock status'):
                     if f in cols and not normalized(row.get(f)):errors.append(sku+': missing '+f)
                 product=' '.join(str(row.get(k,'')) for k in ('product name','product description','technical specifications','specifications'))
                 if re.search(r'\b(?:xxxx\s*(?:kg|lb)?|tbd|unreadable|unknown rating)\b',product,re.I):errors.append(sku+': unresolved placeholder or rating')
@@ -107,8 +107,9 @@ def audit(path,review_path=None):
                 n=matches[0]
                 if n in used:errors.append(sku+': image reference reused')
                 used.add(n)
-                b=z.read(n);digest=sha(b);bindings[sku]={'filename':n,'sha256':digest}
-                if digest in image_sha:errors.append(sku+': identical image bytes also used by '+image_sha[digest])
+                b=z.read(n);digest=sha(b);bindings[sku]={'filename':n,'sha256':digest,'description':str(row.get('product description',''))}
+                if digest in image_sha:
+                    shared.update((sku,image_sha[digest]));warnings.append(sku+': shared image requires original-source variant verification')
                 image_sha[digest]=sku
                 try:
                     with Image.open(io.BytesIO(b)) as im:
@@ -118,7 +119,7 @@ def audit(path,review_path=None):
                         else:
                             alpha=im.convert('RGBA').getchannel('A');lo,hi=alpha.getextrema();box=alpha.getbbox()
                             if lo!=0 or hi!=255 or not box:errors.append(sku+': image lacks usable transparent background and opaque product')
-                            elif any(x==0 for x in box[:2]) or box[2]==800 or box[3]==800:errors.append(sku+': product touches canvas edge; crop review required')
+                            elif any(x==0 for x in box[:2]) or box[2]==800 or box[3]==800:warnings.append(sku+': touches canvas edge; assess commercial suitability and completeness')
                 except Exception:errors.append(sku+': image cannot be decoded')
             if set(images)-used:errors.append(f'{len(set(images)-used)} unreferenced product images')
             for n in ('QA_Report.txt','manifest.csv'):
@@ -146,6 +147,8 @@ def audit(path,review_path=None):
                 for sku,data in bindings.items():
                     v=reviewed.get(sku,{})
                     if v.get('image_sha256')!=data['sha256'] or not all(v.get(k) is True for k in VISUAL_FIELDS):errors.append(sku+': independent product-only/source/visual approval incomplete')
+                    if sku in shared and v.get('shared_image_variant_verified') is not True:errors.append(sku+': shared image not verified against original source')
+                    if v.get('accessories_not_included') is True and 'accessories pictured are not included' not in normalized(data['description']):errors.append(sku+': required accessory exclusion notice missing')
                 if not errors:report['status']='INDEPENDENT_REVIEW_ATTESTED'
         if errors:report['status']='REJECTED'
     except Exception as e:

@@ -4,7 +4,7 @@ from xml.sax.saxutils import escape
 from PIL import Image,ImageDraw
 from supplier_intake_gate import audit,VISUAL_FIELDS,SHEETS
 def xlsx(rows):
-    headers=['Get Wired SKU','Supplier SKU','Brand','Product Name','Product Description','Main Category','Subcategory','Source Page Number','Image Filename','Image Verification Status','Price Status','Stock Status','Overall QA Status']
+    headers=['Get Wired SKU','Supplier SKU','Brand','Product Name','Product Description','Product Application','Main Category','Subcategory','Source Page Number','Image Filename','Image Verification Status','Price Status','Stock Status','Overall QA Status']
     names=['Approved Products']+sorted(SHEETS-{'Approved Products'})
     out=io.BytesIO()
     with zipfile.ZipFile(out,'w') as z:
@@ -18,7 +18,7 @@ def xlsx(rows):
 class IntakeTest(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.p=Path(self.tmp.name)/'catalogue.zip';self.review=Path(self.tmp.name)/'review.json'
-        self.row=['GWX-001','S-1','Fixture','Part','Accurate fixture','Auto Electrical Spares','Terminals','1','GWX-001.png','Passed','To be confirmed','To be confirmed','Approved']
+        self.row=['GWX-001','S-1','Fixture','Part','Accurate fixture','Electrical connection','Auto Electrical Spares','Terminals','1','GWX-001.png','Passed','To be confirmed','To be confirmed','Approved']
     def tearDown(self):self.tmp.cleanup()
     def write(self,rows=None,opaque=False,wrong_size=False,unsafe=False):
         image=Image.new('RGB' if opaque else 'RGBA',(400,400) if wrong_size else (800,800),'white' if opaque else (0,0,0,0));ImageDraw.Draw(image).rectangle((50,50,300,300),fill='red');out=io.BytesIO();image.save(out,format='PNG');raw=out.getvalue();self.digest=hashlib.sha256(raw).hexdigest()
@@ -32,11 +32,15 @@ class IntakeTest(unittest.TestCase):
         self.write();r=audit(self.p);self.assertEqual(r['status'],'STRUCTURAL_PASS_VISUAL_REVIEW_REQUIRED',r)
     def test_independent_review_requires_product_only(self):
         self.write();review={'package_sha256':hashlib.sha256(self.p.read_bytes()).hexdigest(),'reviewer':'Test fixture','products':{'GWX-001':{'image_sha256':self.digest,**{x:True for x in VISUAL_FIELDS}}}}
-        review['products']['GWX-001']['product_only_no_packaging']=False;self.review.write_text(json.dumps(review));self.assertEqual(audit(self.p,self.review)['status'],'REJECTED')
-        review['products']['GWX-001']['product_only_no_packaging']=True;self.review.write_text(json.dumps(review));self.assertEqual(audit(self.p,self.review)['status'],'INDEPENDENT_REVIEW_ATTESTED')
+        review['products']['GWX-001']['no_retail_packaging']=False;self.review.write_text(json.dumps(review));self.assertEqual(audit(self.p,self.review)['status'],'REJECTED')
+        review['products']['GWX-001']['no_retail_packaging']=True;self.review.write_text(json.dumps(review));self.assertEqual(audit(self.p,self.review)['status'],'INDEPENDENT_REVIEW_ATTESTED')
         review['package_sha256']='wrong';self.review.write_text(json.dumps(review));self.assertEqual(audit(self.p,self.review)['status'],'REJECTED')
     def test_missing_and_duplicate_images(self):
         self.write([self.row,self.row]);r=audit(self.p);self.assertEqual(r['status'],'REJECTED');self.assertTrue(any('duplicate' in x.lower() for x in r['errors']))
+    def test_accessory_disclosure(self):
+        self.write();review={'package_sha256':hashlib.sha256(self.p.read_bytes()).hexdigest(),'reviewer':'Test fixture','products':{'GWX-001':{'image_sha256':self.digest,**{x:True for x in VISUAL_FIELDS},'accessories_not_included':True}}}
+        self.review.write_text(json.dumps(review));self.assertEqual(audit(self.p,self.review)['status'],'REJECTED')
+        self.row[4]+='. Accessories pictured are not included.';self.write();review['package_sha256']=hashlib.sha256(self.p.read_bytes()).hexdigest();self.review.write_text(json.dumps(review));self.assertEqual(audit(self.p,self.review)['status'],'INDEPENDENT_REVIEW_ATTESTED')
     def test_no_transparency(self):
         self.write(opaque=True);self.assertEqual(audit(self.p)['status'],'REJECTED')
     def test_wrong_size(self):
