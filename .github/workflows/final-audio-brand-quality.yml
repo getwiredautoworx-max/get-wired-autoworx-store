@@ -26,12 +26,14 @@ jobs:
           run-id: '48778112718'
           artifact-ids: '16518664059'
           path: baseline
+          merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: '48782428409'
           artifact-ids: '16522116737'
           path: visual
+          merge-multiple: true
       - run: pip install pillow
       - run: python final-audio-quality.py
       - run: |
