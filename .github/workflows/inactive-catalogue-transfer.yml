@@ -1,0 +1,34 @@
+name: Prepare canonical inactive catalogue transfer
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/inactive-catalogue-transfer.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            prepare-inactive-catalogue-transfer.py
+            reviewed-catalogue-transfer
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48785937053
+          artifact-ids: 16524375391
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: catalogue-evidence
+          merge-multiple: true
+      - run: python prepare-inactive-catalogue-transfer.py
+      - name: Save customer-facing-only catalogue transfer in existing control branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reviewed-catalogue-transfer/
+          git commit -m "Save verified canonical catalogue identity transfer [skip ci]"
+          git push origin HEAD:approved-storefront-preview-trigger
