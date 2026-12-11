@@ -20,6 +20,7 @@ jobs:
             supabase/tests
             tests
             scripts
+            android-owner-app/app/src/main/assets
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,6 +32,24 @@ jobs:
           node scripts/shipping-quote-private-collection.test.mjs
           node scripts/checkout-direct-eft-whatsapp.test.mjs
           node scripts/supplier-quote-routing-static.test.mjs
+  isolated-database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ff2ce2cee5079c2049bf72498d707466a7bb4588
+          sparse-checkout: |
+            supabase/functions
+            supabase/migrations
+            supabase/candidates
+            supabase/tests
+            tests
+            scripts
+            android-owner-app/app/src/main/assets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Run isolated database regression tests without connecting to production
         run: |
           npm install --no-save @electric-sql/pglite
@@ -38,6 +57,21 @@ jobs:
           node supabase/tests/checkout-policy-audit-migration.test.mjs
           node supabase/tests/checkout-idempotency-candidate.test.mjs
           node supabase/tests/payment-collection-transaction-candidate.test.mjs
+  edge-handlers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ff2ce2cee5079c2049bf72498d707466a7bb4588
+          sparse-checkout: |
+            supabase/functions
+            supabase/migrations
+            supabase/candidates
+            supabase/tests
+            tests
+            scripts
+            android-owner-app/app/src/main/assets
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x

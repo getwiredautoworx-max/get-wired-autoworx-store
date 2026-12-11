@@ -1,1 +1,1 @@
-Run read-only independent trading and checkout tests against pinned main source. No live database, payment, DNS or deployment changes.
+Retry 11 Dec: include owner app assets omitted by sparse checkout; separate source, isolated database, and Edge checks into independent jobs. Preserve all assertions and no production access.
