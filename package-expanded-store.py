@@ -12,7 +12,7 @@ for f in root.rglob('*'):
         assert not f.is_symlink() and (rel=='_headers' or f.suffix.lower() in {'.html','.js','.css','.json','.png','.jpg','.jpeg','.webp','.gif','.svg','.ico','.woff','.woff2','.txt'})
         assert not any(x.startswith('.') or x.lower() in {'suppliers','staging','supabase','releases','android-owner-app'} for x in Path(rel).parts)
         files[rel]=f.read_bytes()
-files['.htaccess']=b'Options -Indexes\nDirectoryIndex index.html\n<IfModule mod_headers.c>\nHeader always set X-Robots-Tag "noindex, nofollow"\nHeader always set X-Content-Type-Options "nosniff"\nHeader always set X-Frame-Options "SAMEORIGIN"\n</IfModule>\n<FilesMatch "^\\\\.">\nRequire all denied\n</FilesMatch>\n'
+files['.htaccess']=b'Options -Indexes\nDirectoryIndex index.html\n<IfModule mod_headers.c>\nHeader always set X-Robots-Tag "noindex, nofollow"\nHeader always set X-Content-Type-Options "nosniff"\nHeader always set X-Frame-Options "SAMEORIGIN"\n</IfModule>\n<FilesMatch "^\\.">\nRequire all denied\n</FilesMatch>\n'
 files['robots.txt']=b'User-agent: *\nDisallow: /\n'
 zpath=out/'Get-Wired-AutoWorx-Axxess-full-store.zip'
 with zipfile.ZipFile(zpath,'w',zipfile.ZIP_DEFLATED) as z:
