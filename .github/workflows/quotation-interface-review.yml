@@ -1,0 +1,81 @@
+name: Quotation basket and owner dashboard review
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/quotation-interface-review.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      deployment: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            build-quotation-interface-review.py
+            test-quotation-interface-review.mjs
+            package-expanded-store.py
+            reviewed-catalogue-transfer/identity-map.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 73722cc10d379cb6185c76dcf97c937d59e2462a
+          path: quote-source
+          sparse-checkout: |
+            assets/quotation-model.js
+            assets/quotation-ui.js
+            assets/quotation-ui.css
+            assets/quotation-model.test.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48803743245
+          artifact-ids: 16534095378
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+          merge-multiple: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node quote-source/assets/quotation-model.test.mjs
+      - run: pip install beautifulsoup4==4.13.5
+      - run: python build-quotation-interface-review.py
+      - run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          node test-quotation-interface-review.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Quotation-interface-review-package
+          path: release-output/
+      - uses: cloudflare/wrangler-action@v4
+        id: deploy
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+  hosted:
+    needs: review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: test-quotation-interface-review.mjs
+          sparse-checkout-cone-mode: false
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - env:
+          TEST_BASE: ${{ needs.review.outputs.deployment }}
+        run: |
+          test -n "$TEST_BASE"
+          echo "QUOTATION_UI_DEPLOYMENT $TEST_BASE"
+          node test-quotation-interface-review.mjs
