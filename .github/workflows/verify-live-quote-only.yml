@@ -1,0 +1,17 @@
+name: Verify live quotation only service
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/verify-live-quote-only.yml']
+permissions:
+  contents: read
+jobs:
+  live-denial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: test-live-quote-only.mjs
+          sparse-checkout-cone-mode: false
+      - run: node test-live-quote-only.mjs
