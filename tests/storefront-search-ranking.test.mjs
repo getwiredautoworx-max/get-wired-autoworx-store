@@ -8,3 +8,11 @@ const cases=[["gwcs118",["GWCS-118"]],["GWCS-119",["GWCS-119"]],["coil packs toy
 const index=api.gwBuildSearchIndex(products);
 for(const [q,want] of cases)assert.deepEqual(api.gwRankSearch(index,q).map(p=>p.public_sku||p.model_number),want,q);
 console.log('SEARCH_REGRESSION_PASS',cases.length);
+
+const bridge=html.slice(html.indexOf('function normSearch('),html.indexOf('function search(q){'));
+const host={};new Function('text','window',bridge)(v=>JSON.stringify(v??''),host);
+for(const [q,want] of cases)assert.deepEqual(host.gwRankCatalogueProducts(products,q).map(p=>p.public_sku||p.model_number),want,q+' via shared ranking');
+assert.ok(html.includes('const matches=window.gwRankCatalogueProducts(all,q).map(p=>({p}));'),'Find a Part uses same ranking');
+assert.ok(html.includes('show(gwRankCatalogueProducts(products,q));'),'Store search uses same ranking');
+assert.equal(host.gwRankCatalogueProducts([...products,{name:'Horn',public_sku:'GWEL-123'}],'GWEL123')[0].public_sku,'GWEL-123');
+console.log('SHARED_STORE_AND_PART_SEARCH_PASS');
