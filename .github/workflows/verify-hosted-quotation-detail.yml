@@ -1,0 +1,21 @@
+name: Hosted quotation detail verification
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/verify-hosted-quotation-detail.yml']
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: test-quotation-interface-review.mjs
+          sparse-checkout-cone-mode: false
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - env:
+          TEST_BASE: https://81693ca1.get-wired-autoworx-store.pages.dev
+        run: node test-quotation-interface-review.mjs
