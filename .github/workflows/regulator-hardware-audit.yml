@@ -1,0 +1,31 @@
+name: Read-only regulator and hardware eligibility audit
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.regulator-hardware-audit-trigger']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: daf21d4d0a04409c69b85cf3497762bd4e98f698
+          path: source
+          sparse-checkout: |
+            suppliers/ASC
+            catalogue-policies
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5 pillow
+      - run: python audit-regulator-hardware.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Regulator-hardware-eligibility-audit
+          path: regulator-hardware-audit.json
+          if-no-files-found: error
+          retention-days: 30
