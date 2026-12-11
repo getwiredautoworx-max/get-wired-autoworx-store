@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const tree=[{id:'audio',name:'Audio',parent_id:null,active:true},{id:'engine',name:'Engine Spares',parent_id:null,active:true,sort_order:20},{id:'steering',name:'Steering',parent_id:null,active:true,sort_order:10},{id:'empty',name:'Empty',parent_id:null,active:true},{id:'hidden',name:'Hidden',parent_id:null,active:false},{id:'child',name:'Coils',parent_id:'engine',active:true}];
+const counts={audio:619,engine:179,steering:7,empty:0,hidden:8,child:5};
+for(const path of ['index-new.html','category.html','preview-category.html']){const s=readFileSync(path,'utf8'),m=s.match(/function gwPopulatedRoots\([^\n]+/);assert.ok(m,path);const fn=new Function(m[0]+';return gwPopulatedRoots')();assert.deepEqual(fn(tree,c=>counts[c.id],['audio']).map(c=>c.id),['audio','steering','engine']);counts.empty=1;assert.ok(fn(tree,c=>counts[c.id],['audio']).some(c=>c.id==='empty'));counts.empty=0;assert.ok(s.includes('gwPopulatedRoots('));}
+assert.ok(!readFileSync('preview-category.html','utf8').includes('9 verified review-only catalogue listings'));console.log('DYNAMIC_ROOT_NAVIGATION_PASS');

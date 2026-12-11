@@ -22,6 +22,7 @@ node = shutil.which("node")
 if not node:
     raise SystemExit("Node.js is required to run storefront regression tests before Pages packaging")
 subprocess.run([node, str(ROOT / "tests" / "three-category-storefront-structure.test.cjs")], cwd=ROOT, check=True)
+subprocess.run([node, str(ROOT / "tests" / "dynamic-root-navigation.test.mjs")], cwd=ROOT, check=True)
 for test in ["checkout-policy-pickup-source.test.mjs", "quote-policy-acceptance-source.test.mjs", "legacy-quote-policy.test.mjs", "hybrid-quote.test.mjs", "checkout-policy-acceptance.test.mjs", "secure-collection.test.mjs"]:
     subprocess.run([node, str(ROOT / "tests" / test)], cwd=ROOT, check=True)
 
