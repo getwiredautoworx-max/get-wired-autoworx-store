@@ -1,4 +1,4 @@
-name: Activate account access with preview trading safeguards intact
+name: Customer account immediate page-level trading protection
 on:
   push:
     branches: [approved-storefront-preview-trigger]
