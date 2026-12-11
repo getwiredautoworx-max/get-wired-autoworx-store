@@ -1,1 +1,1 @@
-11 Dec: full read-only audit of 2937-product published package and canonical source coverage; no deployment.
+Audit latest 3146 release; report source overlap and empty workbook exceptions explicitly instead of aborting before coverage report. Read-only.

@@ -5,7 +5,7 @@ const checks=[];
 for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
  const home=await browser.newPage({viewport});await home.goto(base+'/owner-preview.html');const frame=home.frameLocator('iframe').first();
  await frame.locator('#categoryGrid .rootCategoryLink').first().waitFor({timeout:30000});
- assert.equal(await frame.locator('body').evaluate(()=>window.gwProducts.length),2937);
+ assert.equal(await frame.locator('body').evaluate(()=>window.gwProducts.length),3146);
  for(const root of report.categories.filter(c=>c.total>0&&!cats.find(x=>x.id===c.id).parent_id&&c.nativeBranch)){
   try{await frame.locator('#categoryGrid a[href*="'+root.id+'"]').first().waitFor({timeout:3000});checks.push({width:viewport.width,path:root.path,check:'home',ok:true})}catch(e){checks.push({width:viewport.width,path:root.path,check:'home',ok:false,error:e.message.slice(0,220)})}
  }

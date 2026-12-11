@@ -20,8 +20,8 @@ jobs:
             suppliers/ASC
       - uses: actions/download-artifact@v4
         with:
-          name: Get-Wired-AutoWorx-Axxess-thermostat-review
-          run-id: 48733918861
+          name: Get-Wired-AutoWorx-Axxess-coils-covers-review
+          run-id: 48736055723
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: baseline
       - uses: actions/setup-python@v5
@@ -29,6 +29,7 @@ jobs:
           python-version: '3.12'
       - run: pip install openpyxl==3.1.5
       - run: python audit-all-categories.py
+      - run: python verify-current-catalogue.py
       - name: Check every populated native ASC category on desktop and mobile
         run: |
           npm install --no-save playwright
