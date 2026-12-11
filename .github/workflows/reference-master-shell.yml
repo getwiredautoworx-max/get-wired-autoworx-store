@@ -1,4 +1,4 @@
-name: Reference-master unified storefront shell
+name: Reference-master unified storefront shell — exact artifact layout
 on:
   push:
     branches: [approved-storefront-preview-trigger]

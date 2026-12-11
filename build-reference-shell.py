@@ -2,7 +2,7 @@ import hashlib,html,io,json,os,re,zipfile,shutil
 from pathlib import Path
 from bs4 import BeautifulSoup
 from PIL import Image,ImageChops,ImageOps,ImageDraw,ImageFilter
-root=Path('stocked-preview');base=Path('baseline');m=json.loads((base/'release-manifest.json').read_text())
+root=Path('stocked-preview');base=Path('baseline');manifest=list(base.rglob('release-manifest.json'));assert len(manifest)==1,manifest;base=manifest[0].parent;m=json.loads(manifest[0].read_text())
 assert m['commit']=='be8338167de7f3025fc8ae6877d6a0a582f5bbfc' and m['products']==3726
 sha=lambda b:hashlib.sha256(b).hexdigest()
 raw=(base/'Get-Wired-AutoWorx-Axxess-full-store.zip').read_bytes();assert sha(raw)==m['zip_sha256']
