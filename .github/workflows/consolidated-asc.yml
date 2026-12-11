@@ -1,4 +1,4 @@
-name: Consolidate all eligible ASC catalogues and dynamic navigation
+name: Consolidate exact approved ASC catalogue and dynamic navigation
 on:
   push:
     branches: [approved-storefront-preview-trigger]
@@ -18,10 +18,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: ddafec586d93a4b4463b1262dba6a3f3adbaf831
+          ref: daf21d4d0a04409c69b85cf3497762bd4e98f698
           path: source
           sparse-checkout: |
             suppliers/ASC
+            catalogue-policies
+            scripts/asc-candidate-navigation.mjs
       - uses: actions/download-artifact@v4
         with:
           name: Get-Wired-AutoWorx-Axxess-coils-covers-review
@@ -32,9 +34,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install openpyxl==3.1.5 pillow
-      - run: python verify-coils-covers-baseline.py
+      - run: python verify-consolidated-baseline.py
+      - run: node generate-candidate-routes.mjs
       - run: python consolidate-asc.py
-      - name: Verify every populated ASC category on mobile and desktop
+      - name: Native category and search QA on mobile and desktop
         run: |
           npm install --no-save playwright
           npx playwright install chromium
@@ -50,13 +53,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: Consolidated-catalogue-audit
-          path: |
-            consolidated-audit.json
-            consolidated-browser-audit.json
-          if-no-files-found: warn
+          name: Consolidated-intake-audit
+          path: consolidated-intake-audit.json
       - name: Publish existing non-production preview only
         uses: cloudflare/wrangler-action@v4
         with:
