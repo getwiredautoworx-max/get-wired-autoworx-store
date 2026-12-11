@@ -1,0 +1,66 @@
+name: Close audio quality exceptions and integrated basket order sandbox
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.final-quality-trading-trigger']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  basket-transaction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7ae8614eef706dac0bec970d53c4b0485828822f
+          sparse-checkout: |
+            supabase/candidates
+            supabase/tests
+            supabase/functions/_shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @electric-sql/pglite@0.3.14
+      - run: node supabase/tests/basket-quote-order-candidate.test.mjs
+  audio-quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            repair-audio-brand-quality.py
+            test-audio-brand-quality.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-final-ASC-review
+          run-id: 48778112718
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests beautifulsoup4
+      - run: python repair-audio-brand-quality.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - name: Test exact patched audio pages
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node test-audio-brand-quality.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Audio-brand-quality-patch-review
+          path: |
+            brand-quality-evidence.json
+            brand-patch/
+          if-no-files-found: error
+          retention-days: 30
