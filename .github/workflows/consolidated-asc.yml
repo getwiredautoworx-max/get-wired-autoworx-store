@@ -1,0 +1,67 @@
+name: Consolidate all eligible ASC catalogues and dynamic navigation
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.consolidated-asc-trigger']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ddafec586d93a4b4463b1262dba6a3f3adbaf831
+          path: source
+          sparse-checkout: |
+            suppliers/ASC
+      - uses: actions/download-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-coils-covers-review
+          run-id: 48736055723
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5 pillow
+      - run: python verify-coils-covers-baseline.py
+      - run: python consolidate-asc.py
+      - name: Verify every populated ASC category on mobile and desktop
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node consolidated-browser.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-Axxess-consolidated-review
+          path: release-output/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Consolidated-catalogue-audit
+          path: |
+            consolidated-audit.json
+            consolidated-browser-audit.json
+          if-no-files-found: warn
+      - name: Publish existing non-production preview only
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+      - run: python verify-expanded-hosted.py

@@ -1,0 +1,3877 @@
+{
+  "source": "ddafec586d93a4b4463b1262dba6a3f3adbaf831",
+  "archives": [
+    {
+      "path": "suppliers/ASC/ASC_Automotive_Fuses_Part1 github upload.zip",
+      "sha": "006bed3ff4da83dd3aefdcf010b6847c2dfc5597",
+      "size": 24619470
+    },
+    {
+      "path": "suppliers/ASC/ASC_Automotive_Fuses_Part2 github upload.zip",
+      "sha": "8b5bc5605de798f6cf7360823e462875976de3a6",
+      "size": 24652585
+    },
+    {
+      "path": "suppliers/ASC/ASC_Automotive_Switches_Revision2_Part1 github upload.zip",
+      "sha": "a9aca9e37c6319e597cb63e4ae0401c084e05e1b",
+      "size": 20455459
+    },
+    {
+      "path": "suppliers/ASC/ASC_Automotive_Switches_Revision2_Part2 github upload.zip",
+      "sha": "eefb478469042093c942543dbebabb71fb579917",
+      "size": 20379881
+    },
+    {
+      "path": "suppliers/ASC/ASC_Automotive_Switches_Revision2_Part3 github upload.zip",
+      "sha": "ed00e2e9700fbfa24807db6338a6b6be650507c8",
+      "size": 20315185
+    },
+    {
+      "path": "suppliers/ASC/ASC_Automotive_Switches_Revision2_Part4 github upload.zip",
+      "sha": "27e6691fca94a0f894aaabfb56e45cae32faa579",
+      "size": 20713136
+    },
+    {
+      "path": "suppliers/ASC/ASC_Car_Mats_Filtered_Part1 github upload.zip",
+      "sha": "027a46157100659fc07f6d43ea54db93a7e0049f",
+      "size": 16191495
+    },
+    {
+      "path": "suppliers/ASC/ASC_Car_Mats_Filtered_Part2 github upload.zip",
+      "sha": "833c6606c02c14f58c5da79d7a2b39f97ffca610",
+      "size": 16190169
+    },
+    {
+      "path": "suppliers/ASC/ASC_D9_Dress_Up_Kits_Part1 github upload.zip",
+      "sha": "2e66bb402c9abe4fb12d4d1979fd00681e29bcda",
+      "size": 13503026
+    },
+    {
+      "path": "suppliers/ASC/ASC_D9_Dress_Up_Kits_Part2 github upload.zip",
+      "sha": "d58ddf6a4ad73d1dfd03a237e8c7b113e8e236d6",
+      "size": 13494996
+    },
+    {
+      "path": "suppliers/ASC/ASC_Fuel_Pumps_Revision2_Part1.zip",
+      "sha": "cc2e268fa6c837702c6f7a65c2b4f3817ea84a6c",
+      "size": 16614254
+    },
+    {
+      "path": "suppliers/ASC/ASC_Fuel_Pumps_Revision2_Part2.zip",
+      "sha": "87640211a57f2e31ecbdeaacde6bb3ccab446c31",
+      "size": 17970766
+    },
+    {
+      "path": "suppliers/ASC/ASC_Ignition_Coils_Special_Part1 github upload.zip",
+      "sha": "2dc16763277247d7569b38a99f2fe08f5f4d23db",
+      "size": 13727762
+    },
+    {
+      "path": "suppliers/ASC/ASC_Ignition_Coils_Special_Part2 github upload.zip",
+      "sha": "7e5bb7141b3edce7fd5b6dd2f1b8856146fb57eb",
+      "size": 13730539
+    },
+    {
+      "path": "suppliers/ASC/ASC_KT_Wheel_Covers_Part1 github upload.zip",
+      "sha": "459164ba3421df4b13b3e56f5bc3d17444d68c9f",
+      "size": 17354014
+    },
+    {
+      "path": "suppliers/ASC/ASC_KT_Wheel_Covers_Part2 github upload.zip",
+      "sha": "ee3804dfd1bd5325c948cb3f790bb8cf669440bb",
+      "size": 17354758
+    },
+    {
+      "path": "suppliers/ASC/ASC_KT_Wheel_Covers_Part3 github upload.zip",
+      "sha": "f4cdb78227bd9e1513121f1829110c55eacd792d",
+      "size": 17990828
+    },
+    {
+      "path": "suppliers/ASC/ASC_Lubricants_Chemicals_Cleaning_Part1 github upload.zip",
+      "sha": "d5fbe54182435db83ebd94e2a364c930aff4020e",
+      "size": 21857726
+    },
+    {
+      "path": "suppliers/ASC/ASC_Lubricants_Chemicals_Cleaning_Part2 github upload.zip",
+      "sha": "132c0716565dfe0d83c7f9421eb2c5376f99687d",
+      "size": 21754930
+    },
+    {
+      "path": "suppliers/ASC/ASC_Lubricants_Chemicals_Cleaning_Part3 github upload.zip",
+      "sha": "cdb72d4f21a0b1f46b1259ed99bac81be3db2ec4",
+      "size": 20575982
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Towing_Trailer_Part1 github upload.zip",
+      "sha": "d8ebe8ef6b6467be8d632eca7349c71abfb90499",
+      "size": 22515111
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Towing_Trailer_Part2 github upload.zip",
+      "sha": "422180b841c87d5ed24330915e2c6ead0ba20aa0",
+      "size": 22364142
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Towing_Trailer_Part3 github upload.zip",
+      "sha": "7e0381c23ceeed819870965edcb8195868a5af3e",
+      "size": 22526081
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Towing_Trailer_Part4 github upload.zip",
+      "sha": "104d525cc217393b63e8a57c5856e6e2d4e6e512",
+      "size": 22849922
+    },
+    {
+      "path": "suppliers/ASC/ASC_Mirrors_Part1 github upload.zip",
+      "sha": "bc32d68e80c25cb5dafbe0032b38bad5328d8b99",
+      "size": 18186959
+    },
+    {
+      "path": "suppliers/ASC/ASC_Mirrors_Part2 github upload.zip",
+      "sha": "8c88f0b1af05de5605feee43d682f10f70109ea0",
+      "size": 18176187
+    },
+    {
+      "path": "suppliers/ASC/ASC_Panel_Clips_Part1 github upload.zip",
+      "sha": "19419779da94a4d199f186feef807d72bf79e6e0",
+      "size": 18089003
+    },
+    {
+      "path": "suppliers/ASC/ASC_Panel_Clips_Part2 github upload.zip",
+      "sha": "ffa9e7ff8eb3f7a46e261604d8c23d7e1486c200",
+      "size": 18026018
+    },
+    {
+      "path": "suppliers/ASC/ASC_Regulators_Part1 github upload.zip",
+      "sha": "f8823a3edccb7c073af3d2d16ebe4f4f3b5d2478",
+      "size": 18168359
+    },
+    {
+      "path": "suppliers/ASC/ASC_Regulators_Part2 github upload.zip",
+      "sha": "fc39ddafbc390fd3a3c766641ccc968ad18fdf91",
+      "size": 18201912
+    },
+    {
+      "path": "suppliers/ASC/ASC_Renault_And_Dacia_Parts_Part1 github upload.zip",
+      "sha": "d7222ce0d967881ec135995a240c93fbacbbdb92",
+      "size": 13629060
+    },
+    {
+      "path": "suppliers/ASC/ASC_Renault_And_Dacia_Parts_Part2 github upload.zip",
+      "sha": "1ea077948905bfa55dc878b337ba9890b3906f76",
+      "size": 13639089
+    },
+    {
+      "path": "suppliers/ASC/ASC_Seat_And_Steering_Wheel_Covers_Part1 github upload.zip",
+      "sha": "73d79773dcdd6e87558d55d6eaa5d44fcad022d2",
+      "size": 16352367
+    },
+    {
+      "path": "suppliers/ASC/ASC_Seat_And_Steering_Wheel_Covers_Part2 github upload.zip",
+      "sha": "394b875b063dc7d56057b4d8159cb4b54694ce22",
+      "size": 16778037
+    },
+    {
+      "path": "suppliers/ASC/ASC_Specialised_Tools_Part1 github upload.zip",
+      "sha": "e56491dd92f75ceebd9c8bb8b56b113e348ce82c",
+      "size": 17314162
+    },
+    {
+      "path": "suppliers/ASC/ASC_Specialised_Tools_Part2 github upload.zip",
+      "sha": "d349e1362c9c4d05a742e4698334332a759f1fb6",
+      "size": 17739433
+    },
+    {
+      "path": "suppliers/ASC/ASC_Stainless_And_Galvanised_Part1 github upload.zip",
+      "sha": "5132329458d75357ce22f8c600b291cb533dc020",
+      "size": 23549347
+    },
+    {
+      "path": "suppliers/ASC/ASC_Stainless_And_Galvanised_Part2 github upload.zip",
+      "sha": "34b8c5aeb203763b7de6ad26edfb20f052666fb6",
+      "size": 23550139
+    },
+    {
+      "path": "suppliers/ASC/ASC_Stainless_And_Galvanised_Part3 github upload.zip",
+      "sha": "8e845abc6da807a8386925021bc71204d55287bc",
+      "size": 23576045
+    },
+    {
+      "path": "suppliers/ASC/ASC_Suzuki_Parts_Part1 github upload.zip",
+      "sha": "c2510801021f3066e263e6b1343a7fe19d7345a9",
+      "size": 15210552
+    },
+    {
+      "path": "suppliers/ASC/ASC_Suzuki_Parts_Part2 github upload.zip",
+      "sha": "f93e5ba980d2cae65ae670899a2760611c15f7a3",
+      "size": 15176124
+    },
+    {
+      "path": "suppliers/ASC/ASC_Thermostat_Housings_Verified github upload.zip",
+      "sha": "a9adc186f1ee7d9a97662fd3e6aa73bcbf387e5b",
+      "size": 9659244
+    },
+    {
+      "path": "suppliers/ASC/ASC_Thermostats_Verified_Part1 github upload.zip",
+      "sha": "8d820259887b72d71dde493c49b0bbb60c581c04",
+      "size": 9138799
+    },
+    {
+      "path": "suppliers/ASC/ASC_Thermostats_Verified_Part2 github upload.zip",
+      "sha": "abc2a274b53009aef81320283bac134784b0d1e3",
+      "size": 12886352
+    },
+    {
+      "path": "suppliers/ASC/ASC_Trailer_And_Towing_Part1 github upload.zip",
+      "sha": "21146846e43099eda40562756ddf7781ed48081e",
+      "size": 17625375
+    },
+    {
+      "path": "suppliers/ASC/ASC_Trailer_And_Towing_Part2 github upload.zip",
+      "sha": "f77ab81d7dc9b60865783f7f539671f8b59f687f",
+      "size": 17673317
+    },
+    {
+      "path": "suppliers/ASC/ASC_Viscous_Units_And_Fan_Blades github upload.zip",
+      "sha": "fba7c7780a0e0e7157907b25c0041b3d2f040c6f",
+      "size": 22220196
+    },
+    {
+      "path": "suppliers/ASC/Get_Wired_Automotive_Globes_Store_Upload (2).zip",
+      "sha": "a9c6e92f749e90a6ee9b9b02eabd1537fb7e7c68",
+      "size": 25643733
+    },
+    {
+      "path": "suppliers/ASC/Get_Wired_Automotive_Sensors_Store_Upload.zip",
+      "sha": "c5ef84f95aa36edb63213659fca68c4f95a90af6",
+      "size": 23134790
+    },
+    {
+      "path": "suppliers/ASC/Get_Wired_Car_Aerials_Store_Upload (2).zip",
+      "sha": "e5eb57b4838a962ca5862035b6807c940528917f",
+      "size": 12712476
+    },
+    {
+      "path": "suppliers/ASC/Get_Wired_W10_Windshields_Store_Upload.zip",
+      "sha": "68c63e0a172234642d36a30f195a07e90f20a34c",
+      "size": 8557344
+    }
+  ],
+  "groups": [
+    {
+      "name": "D9_Dress_Up_Kits",
+      "source": 147,
+      "pins": [
+        {
+          "filename": "ASC_D9_Dress_Up_Kits_Part1.zip",
+          "bytes": 13503026,
+          "images": 73,
+          "gitBlob": "2e66bb402c9abe4fb12d4d1979fd00681e29bcda",
+          "workbook": true
+        },
+        {
+          "filename": "ASC_D9_Dress_Up_Kits_Part2.zip",
+          "bytes": 13494996,
+          "images": 74,
+          "gitBlob": "d58ddf6a4ad73d1dfd03a237e8c7b113e8e236d6",
+          "workbook": false
+        }
+      ],
+      "allow": [
+        "GWD9-001",
+        "GWD9-002",
+        "GWD9-003",
+        "GWD9-004",
+        "GWD9-005",
+        "GWD9-006",
+        "GWD9-007",
+        "GWD9-008",
+        "GWD9-009",
+        "GWD9-012",
+        "GWD9-013",
+        "GWD9-014",
+        "GWD9-015",
+        "GWD9-017",
+        "GWD9-019",
+        "GWD9-020",
+        "GWD9-027",
+        "GWD9-029",
+        "GWD9-030",
+        "GWD9-031",
+        "GWD9-032",
+        "GWD9-033",
+        "GWD9-034",
+        "GWD9-035",
+        "GWD9-039",
+        "GWD9-041",
+        "GWD9-057",
+        "GWD9-066",
+        "GWD9-072",
+        "GWD9-074",
+        "GWD9-075",
+        "GWD9-086",
+        "GWD9-088",
+        "GWD9-089",
+        "GWD9-096",
+        "GWD9-100",
+        "GWD9-102",
+        "GWD9-103",
+        "GWD9-104",
+        "GWD9-106",
+        "GWD9-107",
+        "GWD9-110",
+        "GWD9-116",
+        "GWD9-118",
+        "GWD9-120",
+        "GWD9-121",
+        "GWD9-124",
+        "GWD9-130",
+        "GWD9-131",
+        "GWD9-132",
+        "GWD9-135",
+        "GWD9-136",
+        "GWD9-137",
+        "GWD9-138",
+        "GWD9-139",
+        "GWD9-140",
+        "GWD9-141",
+        "GWD9-142",
+        "GWD9-143",
+        "GWD9-144",
+        "GWD9-147"
+      ],
+      "archives": [
+        {
+          "path": "suppliers/ASC/ASC_D9_Dress_Up_Kits_Part1 github upload.zip",
+          "sha": "2e66bb402c9abe4fb12d4d1979fd00681e29bcda",
+          "size": 13503026
+        },
+        {
+          "path": "suppliers/ASC/ASC_D9_Dress_Up_Kits_Part2 github upload.zip",
+          "sha": "d58ddf6a4ad73d1dfd03a237e8c7b113e8e236d6",
+          "size": 13494996
+        }
+      ]
+    },
+    {
+      "name": "Renault_And_Dacia_Parts",
+      "source": 152,
+      "pins": [
+        {
+          "filename": "ASC_Renault_And_Dacia_Parts_Part1.zip",
+          "bytes": 13629060,
+          "images": 75,
+          "gitBlob": "d7222ce0d967881ec135995a240c93fbacbbdb92",
+          "workbook": true
+        },
+        {
+          "filename": "ASC_Renault_And_Dacia_Parts_Part2.zip",
+          "bytes": 13639089,
+          "images": 77,
+          "gitBlob": "1ea077948905bfa55dc878b337ba9890b3906f76",
+          "workbook": false
+        }
+      ],
+      "allow": [
+        "GWRD-001",
+        "GWRD-002",
+        "GWRD-003",
+        "GWRD-004",
+        "GWRD-005",
+        "GWRD-012",
+        "GWRD-013",
+        "GWRD-014",
+        "GWRD-015",
+        "GWRD-017",
+        "GWRD-018",
+        "GWRD-022",
+        "GWRD-024",
+        "GWRD-025",
+        "GWRD-026",
+        "GWRD-027",
+        "GWRD-028",
+        "GWRD-029",
+        "GWRD-030",
+        "GWRD-031",
+        "GWRD-032",
+        "GWRD-033",
+        "GWRD-039",
+        "GWRD-040",
+        "GWRD-041",
+        "GWRD-042",
+        "GWRD-044",
+        "GWRD-045",
+        "GWRD-046",
+        "GWRD-047",
+        "GWRD-048",
+        "GWRD-049",
+        "GWRD-050",
+        "GWRD-051",
+        "GWRD-052",
+        "GWRD-053",
+        "GWRD-054",
+        "GWRD-059",
+        "GWRD-060",
+        "GWRD-061",
+        "GWRD-062",
+        "GWRD-063",
+        "GWRD-065",
+        "GWRD-066",
+        "GWRD-067",
+        "GWRD-069",
+        "GWRD-071",
+        "GWRD-072",
+        "GWRD-091",
+        "GWRD-092",
+        "GWRD-093",
+        "GWRD-094",
+        "GWRD-095",
+        "GWRD-097",
+        "GWRD-098",
+        "GWRD-099",
+        "GWRD-100",
+        "GWRD-101",
+        "GWRD-102",
+        "GWRD-103",
+        "GWRD-104",
+        "GWRD-105",
+        "GWRD-106",
+        "GWRD-107",
+        "GWRD-108",
+        "GWRD-109",
+        "GWRD-110",
+        "GWRD-111",
+        "GWRD-112",
+        "GWRD-113",
+        "GWRD-114",
+        "GWRD-115",
+        "GWRD-116",
+        "GWRD-117",
+        "GWRD-118",
+        "GWRD-119",
+        "GWRD-120",
+        "GWRD-121",
+        "GWRD-122",
+        "GWRD-123",
+        "GWRD-124",
+        "GWRD-125",
+        "GWRD-127",
+        "GWRD-128",
+        "GWRD-140",
+        "GWRD-141",
+        "GWRD-142",
+        "GWRD-143",
+        "GWRD-144",
+        "GWRD-145",
+        "GWRD-148",
+        "GWRD-149",
+        "GWRD-150",
+        "GWRD-151",
+        "GWRD-152"
+      ],
+      "archives": [
+        {
+          "path": "suppliers/ASC/ASC_Renault_And_Dacia_Parts_Part1 github upload.zip",
+          "sha": "d7222ce0d967881ec135995a240c93fbacbbdb92",
+          "size": 13629060
+        },
+        {
+          "path": "suppliers/ASC/ASC_Renault_And_Dacia_Parts_Part2 github upload.zip",
+          "sha": "1ea077948905bfa55dc878b337ba9890b3906f76",
+          "size": 13639089
+        }
+      ]
+    },
+    {
+      "name": "Suzuki_Parts",
+      "source": 170,
+      "pins": [
+        {
+          "filename": "ASC_Suzuki_Parts_Part1.zip",
+          "bytes": 15210552,
+          "images": 85,
+          "gitBlob": "c2510801021f3066e263e6b1343a7fe19d7345a9",
+          "workbook": true
+        },
+        {
+          "filename": "ASC_Suzuki_Parts_Part2.zip",
+          "bytes": 15176124,
+          "images": 85,
+          "gitBlob": "f93e5ba980d2cae65ae670899a2760611c15f7a3",
+          "workbook": false
+        }
+      ],
+      "allow": [
+        "GWSZ-001",
+        "GWSZ-002",
+        "GWSZ-004",
+        "GWSZ-005",
+        "GWSZ-006",
+        "GWSZ-008",
+        "GWSZ-014",
+        "GWSZ-015",
+        "GWSZ-022",
+        "GWSZ-023",
+        "GWSZ-027",
+        "GWSZ-028",
+        "GWSZ-031",
+        "GWSZ-034",
+        "GWSZ-044",
+        "GWSZ-046",
+        "GWSZ-047",
+        "GWSZ-052",
+        "GWSZ-057",
+        "GWSZ-058",
+        "GWSZ-059",
+        "GWSZ-060",
+        "GWSZ-066",
+        "GWSZ-068",
+        "GWSZ-070",
+        "GWSZ-071",
+        "GWSZ-074",
+        "GWSZ-075",
+        "GWSZ-077",
+        "GWSZ-078",
+        "GWSZ-079",
+        "GWSZ-080",
+        "GWSZ-081",
+        "GWSZ-082",
+        "GWSZ-083",
+        "GWSZ-084",
+        "GWSZ-085",
+        "GWSZ-087",
+        "GWSZ-089",
+        "GWSZ-090",
+        "GWSZ-091",
+        "GWSZ-092",
+        "GWSZ-093",
+        "GWSZ-094",
+        "GWSZ-095",
+        "GWSZ-098",
+        "GWSZ-103",
+        "GWSZ-104",
+        "GWSZ-105",
+        "GWSZ-106",
+        "GWSZ-107",
+        "GWSZ-114",
+        "GWSZ-115",
+        "GWSZ-116",
+        "GWSZ-118",
+        "GWSZ-119",
+        "GWSZ-121",
+        "GWSZ-122",
+        "GWSZ-123",
+        "GWSZ-124",
+        "GWSZ-125",
+        "GWSZ-126",
+        "GWSZ-127",
+        "GWSZ-128",
+        "GWSZ-129",
+        "GWSZ-130",
+        "GWSZ-131",
+        "GWSZ-132",
+        "GWSZ-133",
+        "GWSZ-134",
+        "GWSZ-135",
+        "GWSZ-136",
+        "GWSZ-137",
+        "GWSZ-140",
+        "GWSZ-141",
+        "GWSZ-142",
+        "GWSZ-143",
+        "GWSZ-144",
+        "GWSZ-145",
+        "GWSZ-146",
+        "GWSZ-147",
+        "GWSZ-148",
+        "GWSZ-149",
+        "GWSZ-152",
+        "GWSZ-153",
+        "GWSZ-154",
+        "GWSZ-159",
+        "GWSZ-160",
+        "GWSZ-162",
+        "GWSZ-165",
+        "GWSZ-166",
+        "GWSZ-170"
+      ],
+      "archives": [
+        {
+          "path": "suppliers/ASC/ASC_Suzuki_Parts_Part1 github upload.zip",
+          "sha": "c2510801021f3066e263e6b1343a7fe19d7345a9",
+          "size": 15210552
+        },
+        {
+          "path": "suppliers/ASC/ASC_Suzuki_Parts_Part2 github upload.zip",
+          "sha": "f93e5ba980d2cae65ae670899a2760611c15f7a3",
+          "size": 15176124
+        }
+      ]
+    },
+    {
+      "name": "Trailer_And_Towing",
+      "source": 164,
+      "pins": [
+        {
+          "filename": "ASC_Trailer_And_Towing_Part1.zip",
+          "bytes": 17625375,
+          "gitBlob": "21146846e43099eda40562756ddf7781ed48081e",
+          "sha256": "77b1a2d100c7c5809bf888db82b8b14505443789f11c957c95f9550baec95ac3",
+          "images": 89,
+          "workbook": true
+        },
+        {
+          "filename": "ASC_Trailer_And_Towing_Part2.zip",
+          "bytes": 17673317,
+          "gitBlob": "f77ab81d7dc9b60865783f7f539671f8b59f687f",
+          "sha256": "334bf4d799251d02c3e01e7f13604b4abc5573cea3ed54b1ecabde5cf405462e",
+          "images": 75,
+          "workbook": false
+        }
+      ],
+      "allow": [
+        "GWTR-001",
+        "GWTR-013",
+        "GWTR-014",
+        "GWTR-020",
+        "GWTR-022",
+        "GWTR-024",
+        "GWTR-027",
+        "GWTR-028",
+        "GWTR-029",
+        "GWTR-030",
+        "GWTR-033",
+        "GWTR-037",
+        "GWTR-038",
+        "GWTR-039",
+        "GWTR-040",
+        "GWTR-041",
+        "GWTR-045",
+        "GWTR-048",
+        "GWTR-054",
+        "GWTR-056",
+        "GWTR-057",
+        "GWTR-071",
+        "GWTR-072",
+        "GWTR-104",
+        "GWTR-105",
+        "GWTR-113",
+        "GWTR-120",
+        "GWTR-121",
+        "GWTR-122",
+        "GWTR-123",
+        "GWTR-124",
+        "GWTR-125",
+        "GWTR-126",
+        "GWTR-127",
+        "GWTR-128",
+        "GWTR-129",
+        "GWTR-130",
+        "GWTR-131",
+        "GWTR-132",
+        "GWTR-133",
+        "GWTR-134",
+        "GWTR-136",
+        "GWTR-137",
+        "GWTR-140",
+        "GWTR-141",
+        "GWTR-142",
+        "GWTR-143",
+        "GWTR-144",
+        "GWTR-145",
+        "GWTR-146",
+        "GWTR-148",
+        "GWTR-149",
+        "GWTR-150",
+        "GWTR-151",
+        "GWTR-152",
+        "GWTR-153",
+        "GWTR-155",
+        "GWTR-156",
+        "GWTR-158",
+        "GWTR-159",
+        "GWTR-161",
+        "GWTR-163"
+      ],
+      "archives": [
+        {
+          "path": "suppliers/ASC/ASC_Trailer_And_Towing_Part1 github upload.zip",
+          "sha": "21146846e43099eda40562756ddf7781ed48081e",
+          "size": 17625375
+        },
+        {
+          "path": "suppliers/ASC/ASC_Trailer_And_Towing_Part2 github upload.zip",
+          "sha": "f77ab81d7dc9b60865783f7f539671f8b59f687f",
+          "size": 17673317
+        }
+      ]
+    },
+    {
+      "name": "Viscous_Units_And_Fan_Blades",
+      "source": 79,
+      "pins": [
+        {
+          "filename": "ASC_Viscous_Units_And_Fan_Blades.zip",
+          "bytes": 22220196,
+          "gitBlob": "fba7c7780a0e0e7157907b25c0041b3d2f040c6f",
+          "sha256": "8d6ce4533d0d824ab381eb84d6bd2be4ed47e4ae42fe7fe7fd8ecdc4046d44eb",
+          "images": 79,
+          "workbook": true
+        }
+      ],
+      "allow": [
+        "GWVF-001",
+        "GWVF-002",
+        "GWVF-003",
+        "GWVF-004",
+        "GWVF-005",
+        "GWVF-006",
+        "GWVF-007",
+        "GWVF-008",
+        "GWVF-010",
+        "GWVF-011",
+        "GWVF-013",
+        "GWVF-014",
+        "GWVF-015",
+        "GWVF-017",
+        "GWVF-018",
+        "GWVF-019",
+        "GWVF-020",
+        "GWVF-023",
+        "GWVF-024",
+        "GWVF-025",
+        "GWVF-027",
+        "GWVF-028",
+        "GWVF-031",
+        "GWVF-032",
+        "GWVF-034",
+        "GWVF-037",
+        "GWVF-038",
+        "GWVF-039",
+        "GWVF-040",
+        "GWVF-042",
+        "GWVF-043",
+        "GWVF-044",
+        "GWVF-047",
+        "GWVF-049",
+        "GWVF-050",
+        "GWVF-052",
+        "GWVF-054",
+        "GWVF-055",
+        "GWVF-056",
+        "GWVF-058",
+        "GWVF-059",
+        "GWVF-060",
+        "GWVF-061",
+        "GWVF-065",
+        "GWVF-067",
+        "GWVF-068",
+        "GWVF-069",
+        "GWVF-072",
+        "GWVF-074",
+        "GWVF-075",
+        "GWVF-076",
+        "GWVF-077",
+        "GWVF-078",
+        "GWVF-079"
+      ],
+      "archives": [
+        {
+          "path": "suppliers/ASC/ASC_Viscous_Units_And_Fan_Blades github upload.zip",
+          "sha": "fba7c7780a0e0e7157907b25c0041b3d2f040c6f",
+          "size": 22220196
+        }
+      ]
+    },
+    {
+      "name": "W10_Windshields",
+      "source": 50,
+      "pins": [
+        {
+          "filename": "ASC_W10_Windshields.zip",
+          "bytes": 8557344,
+          "gitBlob": "68c63e0a172234642d36a30f195a07e90f20a34c",
+          "sha256": "afa0bc741d0d036ac4bac54507bfb505d6a84f1e203fe4da6edb04bb728e70fa",
+          "images": 50,
+          "workbook": true
+        }
+      ],
+      "allow": [
+        "GWWW-001",
+        "GWWW-002",
+        "GWWW-003",
+        "GWWW-006",
+        "GWWW-010",
+        "GWWW-012",
+        "GWWW-015",
+        "GWWW-016",
+        "GWWW-022",
+        "GWWW-023",
+        "GWWW-024",
+        "GWWW-025",
+        "GWWW-028",
+        "GWWW-029",
+        "GWWW-030",
+        "GWWW-031",
+        "GWWW-032",
+        "GWWW-040",
+        "GWWW-045",
+        "GWWW-047",
+        "GWWW-048",
+        "GWWW-049"
+      ],
+      "archives": [
+        {
+          "path": "suppliers/ASC/Get_Wired_W10_Windshields_Store_Upload.zip",
+          "sha": "68c63e0a172234642d36a30f195a07e90f20a34c",
+          "size": 8557344
+        }
+      ]
+    },
+    {
+      "name": "Regulators",
+      "source": 156,
+      "pins": [
+        {
+          "filename": "ASC_Regulators_Part1.zip",
+          "gitBlob": "f8823a3edccb7c073af3d2d16ebe4f4f3b5d2478",
+          "bytes": 18168359
+        },
+        {
+          "filename": "ASC_Regulators_Part2.zip",
+          "gitBlob": "fc39ddafbc390fd3a3c766641ccc968ad18fdf91",
+          "bytes": 18201912
+        }
+      ],
+      "archives": [
+        {
+          "path": "suppliers/ASC/ASC_Regulators_Part1 github upload.zip",
+          "sha": "f8823a3edccb7c073af3d2d16ebe4f4f3b5d2478",
+          "size": 18168359
+        },
+        {
+          "path": "suppliers/ASC/ASC_Regulators_Part2 github upload.zip",
+          "sha": "fc39ddafbc390fd3a3c766641ccc968ad18fdf91",
+          "size": 18201912
+        }
+      ]
+    },
+    {
+      "name": "Hardware",
+      "source": 384,
+      "pins": [
+        {
+          "gitBlob": "5132329458d75357ce22f8c600b291cb533dc020",
+          "bytes": 23549347
+        },
+        {
+          "gitBlob": "34b8c5aeb203763b7de6ad26edfb20f052666fb6",
+          "bytes": 23550139
+        },
+        {
+          "gitBlob": "8e845abc6da807a8386925021bc71204d55287bc",
+          "bytes": 23576045
+        }
+      ],
+      "archives": [
+        {
+          "path": "suppliers/ASC/ASC_Stainless_And_Galvanised_Part1 github upload.zip",
+          "sha": "5132329458d75357ce22f8c600b291cb533dc020",
+          "size": 23549347
+        },
+        {
+          "path": "suppliers/ASC/ASC_Stainless_And_Galvanised_Part2 github upload.zip",
+          "sha": "34b8c5aeb203763b7de6ad26edfb20f052666fb6",
+          "size": 23550139
+        },
+        {
+          "path": "suppliers/ASC/ASC_Stainless_And_Galvanised_Part3 github upload.zip",
+          "sha": "8e845abc6da807a8386925021bc71204d55287bc",
+          "size": 23576045
+        }
+      ]
+    }
+  ],
+  "route": {
+    "GWD9-001": {
+      "publicSku": "GWD9-001",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-002": {
+      "publicSku": "GWD9-002",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-003": {
+      "publicSku": "GWD9-003",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-004": {
+      "publicSku": "GWD9-004",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-005": {
+      "publicSku": "GWD9-005",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-006": {
+      "publicSku": "GWD9-006",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-007": {
+      "publicSku": "GWD9-007",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-008": {
+      "publicSku": "GWD9-008",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-009": {
+      "publicSku": "GWD9-009",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-012": {
+      "publicSku": "GWD9-012",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-013": {
+      "publicSku": "GWD9-013",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-014": {
+      "publicSku": "GWD9-014",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-015": {
+      "publicSku": "GWD9-015",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-017": {
+      "publicSku": "GWD9-017",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-019": {
+      "publicSku": "GWD9-019",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-020": {
+      "publicSku": "GWD9-020",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-027": {
+      "publicSku": "GWD9-027",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-029": {
+      "publicSku": "GWD9-029",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-030": {
+      "publicSku": "GWD9-030",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-031": {
+      "publicSku": "GWD9-031",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-032": {
+      "publicSku": "GWD9-032",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-033": {
+      "publicSku": "GWD9-033",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-034": {
+      "publicSku": "GWD9-034",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-035": {
+      "publicSku": "GWD9-035",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-039": {
+      "publicSku": "GWD9-039",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-041": {
+      "publicSku": "GWD9-041",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-057": {
+      "publicSku": "GWD9-057",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-066": {
+      "publicSku": "GWD9-066",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-072": {
+      "publicSku": "GWD9-072",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-074": {
+      "publicSku": "GWD9-074",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-075": {
+      "publicSku": "GWD9-075",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-086": {
+      "publicSku": "GWD9-086",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-088": {
+      "publicSku": "GWD9-088",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-089": {
+      "publicSku": "GWD9-089",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-096": {
+      "publicSku": "GWD9-096",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-100": {
+      "publicSku": "GWD9-100",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-102": {
+      "publicSku": "GWD9-102",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-103": {
+      "publicSku": "GWD9-103",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-104": {
+      "publicSku": "GWD9-104",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-106": {
+      "publicSku": "GWD9-106",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-107": {
+      "publicSku": "GWD9-107",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-110": {
+      "publicSku": "GWD9-110",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-116": {
+      "publicSku": "GWD9-116",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-118": {
+      "publicSku": "GWD9-118",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-120": {
+      "publicSku": "GWD9-120",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-121": {
+      "publicSku": "GWD9-121",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-124": {
+      "publicSku": "GWD9-124",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-130": {
+      "publicSku": "GWD9-130",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-131": {
+      "publicSku": "GWD9-131",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-132": {
+      "publicSku": "GWD9-132",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-135": {
+      "publicSku": "GWD9-135",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-136": {
+      "publicSku": "GWD9-136",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-137": {
+      "publicSku": "GWD9-137",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-138": {
+      "publicSku": "GWD9-138",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-139": {
+      "publicSku": "GWD9-139",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-140": {
+      "publicSku": "GWD9-140",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-141": {
+      "publicSku": "GWD9-141",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-142": {
+      "publicSku": "GWD9-142",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-143": {
+      "publicSku": "GWD9-143",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-144": {
+      "publicSku": "GWD9-144",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWD9-147": {
+      "publicSku": "GWD9-147",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "D9 Dress Up Kits",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-001": {
+      "publicSku": "GWCS-001",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-002": {
+      "publicSku": "GWCS-002",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-003": {
+      "publicSku": "GWCS-003",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-004": {
+      "publicSku": "GWCS-004",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-005": {
+      "publicSku": "GWCS-005",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-006": {
+      "publicSku": "GWCS-006",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-007": {
+      "publicSku": "GWCS-007",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-008": {
+      "publicSku": "GWCS-008",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-009": {
+      "publicSku": "GWCS-009",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-014": {
+      "publicSku": "GWCS-014",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-015": {
+      "publicSku": "GWCS-015",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-016": {
+      "publicSku": "GWCS-016",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-017": {
+      "publicSku": "GWCS-017",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-018": {
+      "publicSku": "GWCS-018",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-019": {
+      "publicSku": "GWCS-019",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-021": {
+      "publicSku": "GWCS-021",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-023": {
+      "publicSku": "GWCS-023",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-025": {
+      "publicSku": "GWCS-025",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-026": {
+      "publicSku": "GWCS-026",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-029": {
+      "publicSku": "GWCS-029",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-030": {
+      "publicSku": "GWCS-030",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-031": {
+      "publicSku": "GWCS-031",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-034": {
+      "publicSku": "GWCS-034",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-038": {
+      "publicSku": "GWCS-038",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-039": {
+      "publicSku": "GWCS-039",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-040": {
+      "publicSku": "GWCS-040",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-041": {
+      "publicSku": "GWCS-041",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-042": {
+      "publicSku": "GWCS-042",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-043": {
+      "publicSku": "GWCS-043",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-044": {
+      "publicSku": "GWCS-044",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-049": {
+      "publicSku": "GWCS-049",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-050": {
+      "publicSku": "GWCS-050",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-051": {
+      "publicSku": "GWCS-051",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-052": {
+      "publicSku": "GWCS-052",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-053": {
+      "publicSku": "GWCS-053",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-054": {
+      "publicSku": "GWCS-054",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-055": {
+      "publicSku": "GWCS-055",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-059": {
+      "publicSku": "GWCS-059",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-061": {
+      "publicSku": "GWCS-061",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-062": {
+      "publicSku": "GWCS-062",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-063": {
+      "publicSku": "GWCS-063",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-064": {
+      "publicSku": "GWCS-064",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-065": {
+      "publicSku": "GWCS-065",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-066": {
+      "publicSku": "GWCS-066",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-068": {
+      "publicSku": "GWCS-068",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-070": {
+      "publicSku": "GWCS-070",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-072": {
+      "publicSku": "GWCS-072",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-073": {
+      "publicSku": "GWCS-073",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-074": {
+      "publicSku": "GWCS-074",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-075": {
+      "publicSku": "GWCS-075",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-076": {
+      "publicSku": "GWCS-076",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-077": {
+      "publicSku": "GWCS-077",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-081": {
+      "publicSku": "GWCS-081",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-082": {
+      "publicSku": "GWCS-082",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-083": {
+      "publicSku": "GWCS-083",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-085": {
+      "publicSku": "GWCS-085",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-086": {
+      "publicSku": "GWCS-086",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-087": {
+      "publicSku": "GWCS-087",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-088": {
+      "publicSku": "GWCS-088",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-092": {
+      "publicSku": "GWCS-092",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-093": {
+      "publicSku": "GWCS-093",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-094": {
+      "publicSku": "GWCS-094",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-096": {
+      "publicSku": "GWCS-096",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-097": {
+      "publicSku": "GWCS-097",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-098": {
+      "publicSku": "GWCS-098",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-099": {
+      "publicSku": "GWCS-099",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-100": {
+      "publicSku": "GWCS-100",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-104": {
+      "publicSku": "GWCS-104",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-105": {
+      "publicSku": "GWCS-105",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-106": {
+      "publicSku": "GWCS-106",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-107": {
+      "publicSku": "GWCS-107",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-108": {
+      "publicSku": "GWCS-108",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-109": {
+      "publicSku": "GWCS-109",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-110": {
+      "publicSku": "GWCS-110",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-111": {
+      "publicSku": "GWCS-111",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-115": {
+      "publicSku": "GWCS-115",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-116": {
+      "publicSku": "GWCS-116",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-117": {
+      "publicSku": "GWCS-117",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-118": {
+      "publicSku": "GWCS-118",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-119": {
+      "publicSku": "GWCS-119",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-120": {
+      "publicSku": "GWCS-120",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-121": {
+      "publicSku": "GWCS-121",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-125": {
+      "publicSku": "GWCS-125",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-126": {
+      "publicSku": "GWCS-126",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-139": {
+      "publicSku": "GWCS-139",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-140": {
+      "publicSku": "GWCS-140",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-141": {
+      "publicSku": "GWCS-141",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-142": {
+      "publicSku": "GWCS-142",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-143": {
+      "publicSku": "GWCS-143",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-147": {
+      "publicSku": "GWCS-147",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-148": {
+      "publicSku": "GWCS-148",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-149": {
+      "publicSku": "GWCS-149",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-150": {
+      "publicSku": "GWCS-150",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-151": {
+      "publicSku": "GWCS-151",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-152": {
+      "publicSku": "GWCS-152",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-153": {
+      "publicSku": "GWCS-153",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-154": {
+      "publicSku": "GWCS-154",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-155": {
+      "publicSku": "GWCS-155",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-159": {
+      "publicSku": "GWCS-159",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-161": {
+      "publicSku": "GWCS-161",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-162": {
+      "publicSku": "GWCS-162",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-163": {
+      "publicSku": "GWCS-163",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-164": {
+      "publicSku": "GWCS-164",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-165": {
+      "publicSku": "GWCS-165",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-166": {
+      "publicSku": "GWCS-166",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-167": {
+      "publicSku": "GWCS-167",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-171": {
+      "publicSku": "GWCS-171",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-172": {
+      "publicSku": "GWCS-172",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-173": {
+      "publicSku": "GWCS-173",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-174": {
+      "publicSku": "GWCS-174",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-175": {
+      "publicSku": "GWCS-175",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-182": {
+      "publicSku": "GWCS-182",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-183": {
+      "publicSku": "GWCS-183",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-184": {
+      "publicSku": "GWCS-184",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-185": {
+      "publicSku": "GWCS-185",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-186": {
+      "publicSku": "GWCS-186",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-187": {
+      "publicSku": "GWCS-187",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWCS-188": {
+      "publicSku": "GWCS-188",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": null,
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-001": {
+      "publicSku": "GWRD-001",
+      "department": "Engine Spares",
+      "category": "Timing Belts, Chains, Tensioners & Pulleys",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-002": {
+      "publicSku": "GWRD-002",
+      "department": "Workshop Tools & Equipment",
+      "category": "Specialised Tools",
+      "subcategory": "Timing Tools",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-003": {
+      "publicSku": "GWRD-003",
+      "department": "Workshop Tools & Equipment",
+      "category": "Specialised Tools",
+      "subcategory": "Timing Tools",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-004": {
+      "publicSku": "GWRD-004",
+      "department": "Workshop Tools & Equipment",
+      "category": "Specialised Tools",
+      "subcategory": "Timing Tools",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-005": {
+      "publicSku": "GWRD-005",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Thermostats",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-012": {
+      "publicSku": "GWRD-012",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Radiator & Expansion Bottle Caps",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-013": {
+      "publicSku": "GWRD-013",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Radiator & Expansion Bottle Caps",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-014": {
+      "publicSku": "GWRD-014",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Radiator & Expansion Bottle Caps",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-015": {
+      "publicSku": "GWRD-015",
+      "department": "Engine Spares",
+      "category": "Thermostat Housings",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-017": {
+      "publicSku": "GWRD-017",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Thermostats",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-018": {
+      "publicSku": "GWRD-018",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Thermostats",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-022": {
+      "publicSku": "GWRD-022",
+      "department": "Engine Spares",
+      "category": "Thermostat Housings",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-024": {
+      "publicSku": "GWRD-024",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Heater & Water Pipes",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-025": {
+      "publicSku": "GWRD-025",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Heater & Water Pipes",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-026": {
+      "publicSku": "GWRD-026",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Thermostats",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-027": {
+      "publicSku": "GWRD-027",
+      "department": "Engine Spares",
+      "category": "Engine Mountings",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-028": {
+      "publicSku": "GWRD-028",
+      "department": "Engine Spares",
+      "category": "Engine Mountings",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-029": {
+      "publicSku": "GWRD-029",
+      "department": "Engine Spares",
+      "category": "Engine Mountings",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-030": {
+      "publicSku": "GWRD-030",
+      "department": "Engine Spares",
+      "category": "Engine Mountings",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-031": {
+      "publicSku": "GWRD-031",
+      "department": "Engine Spares",
+      "category": "Engine Mountings",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-032": {
+      "publicSku": "GWRD-032",
+      "department": "Engine Spares",
+      "category": "Fuel System",
+      "subcategory": "Idle Speed Control Valves",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-033": {
+      "publicSku": "GWRD-033",
+      "department": "Engine Spares",
+      "category": "Fuel System",
+      "subcategory": "Idle Speed Control Valves",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-039": {
+      "publicSku": "GWRD-039",
+      "department": "Engine Spares",
+      "category": "Fuel System",
+      "subcategory": "Diesel Shut-Off Valves",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-040": {
+      "publicSku": "GWRD-040",
+      "department": "Brakes & Clutch",
+      "category": "Clutch Hydraulics",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-041": {
+      "publicSku": "GWRD-041",
+      "department": "Brakes & Clutch",
+      "category": "Clutch Hydraulics",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-042": {
+      "publicSku": "GWRD-042",
+      "department": "Body & Exterior Spares",
+      "category": "Tail Gates, Boot Lids & Gas Shocks",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-044": {
+      "publicSku": "GWRD-044",
+      "department": "Body & Exterior Spares",
+      "category": "Door Locks, Latches & Cables",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-045": {
+      "publicSku": "GWRD-045",
+      "department": "Engine Spares",
+      "category": "Engine Sundries",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-046": {
+      "publicSku": "GWRD-046",
+      "department": "Engine Spares",
+      "category": "Engine Sundries",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-047": {
+      "publicSku": "GWRD-047",
+      "department": "Engine Spares",
+      "category": "Engine Sundries",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-048": {
+      "publicSku": "GWRD-048",
+      "department": "Engine Spares",
+      "category": "Engine Sundries",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-049": {
+      "publicSku": "GWRD-049",
+      "department": "Engine Spares",
+      "category": "Engine Sundries",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-050": {
+      "publicSku": "GWRD-050",
+      "department": "Engine Spares",
+      "category": "Engine Sundries",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-051": {
+      "publicSku": "GWRD-051",
+      "department": "Engine Spares",
+      "category": "Engine Sundries",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-052": {
+      "publicSku": "GWRD-052",
+      "department": "Body & Exterior Spares",
+      "category": "Wipers & Washer Parts",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-053": {
+      "publicSku": "GWRD-053",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Water Units & Outlets",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-054": {
+      "publicSku": "GWRD-054",
+      "department": "Engine Spares",
+      "category": "Thermostats",
+      "subcategory": "Water Units & Outlets",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-059": {
+      "publicSku": "GWRD-059",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-060": {
+      "publicSku": "GWRD-060",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-061": {
+      "publicSku": "GWRD-061",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-062": {
+      "publicSku": "GWRD-062",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-063": {
+      "publicSku": "GWRD-063",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-065": {
+      "publicSku": "GWRD-065",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-066": {
+      "publicSku": "GWRD-066",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-067": {
+      "publicSku": "GWRD-067",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-069": {
+      "publicSku": "GWRD-069",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-071": {
+      "publicSku": "GWRD-071",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-072": {
+      "publicSku": "GWRD-072",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-091": {
+      "publicSku": "GWRD-091",
+      "department": "Brakes & Clutch",
+      "category": "Brake Pads, Shoes & Clips",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-092": {
+      "publicSku": "GWRD-092",
+      "department": "Brakes & Clutch",
+      "category": "Brake Pads, Shoes & Clips",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-093": {
+      "publicSku": "GWRD-093",
+      "department": "Brakes & Clutch",
+      "category": "Brake Pads, Shoes & Clips",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-094": {
+      "publicSku": "GWRD-094",
+      "department": "Brakes & Clutch",
+      "category": "Brake Pads, Shoes & Clips",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-095": {
+      "publicSku": "GWRD-095",
+      "department": "Brakes & Clutch",
+      "category": "Discs, Drums & Calipers",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-097": {
+      "publicSku": "GWRD-097",
+      "department": "Brakes & Clutch",
+      "category": "Discs, Drums & Calipers",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-098": {
+      "publicSku": "GWRD-098",
+      "department": "Brakes & Clutch",
+      "category": "Clutch Hydraulics",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-099": {
+      "publicSku": "GWRD-099",
+      "department": "Brakes & Clutch",
+      "category": "Brake Hoses, Pipes & Cables",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-100": {
+      "publicSku": "GWRD-100",
+      "department": "Brakes & Clutch",
+      "category": "Brake Hoses, Pipes & Cables",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-101": {
+      "publicSku": "GWRD-101",
+      "department": "Brakes & Clutch",
+      "category": "Clutch Cables",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-102": {
+      "publicSku": "GWRD-102",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-103": {
+      "publicSku": "GWRD-103",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-104": {
+      "publicSku": "GWRD-104",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-105": {
+      "publicSku": "GWRD-105",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-106": {
+      "publicSku": "GWRD-106",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-107": {
+      "publicSku": "GWRD-107",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-108": {
+      "publicSku": "GWRD-108",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-109": {
+      "publicSku": "GWRD-109",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-110": {
+      "publicSku": "GWRD-110",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-111": {
+      "publicSku": "GWRD-111",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-112": {
+      "publicSku": "GWRD-112",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-113": {
+      "publicSku": "GWRD-113",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-114": {
+      "publicSku": "GWRD-114",
+      "department": "Steering & Suspension",
+      "category": "Driveshafts, CV Joints, Bearings & Hubs",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-115": {
+      "publicSku": "GWRD-115",
+      "department": "Steering & Suspension",
+      "category": "Driveshafts, CV Joints, Bearings & Hubs",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-116": {
+      "publicSku": "GWRD-116",
+      "department": "Steering & Suspension",
+      "category": "Driveshafts, CV Joints, Bearings & Hubs",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-117": {
+      "publicSku": "GWRD-117",
+      "department": "Steering & Suspension",
+      "category": "Gearbox, Selector Cables, Knobs & Boots",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-118": {
+      "publicSku": "GWRD-118",
+      "department": "Steering & Suspension",
+      "category": "Other Chassis Parts",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-119": {
+      "publicSku": "GWRD-119",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-120": {
+      "publicSku": "GWRD-120",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-121": {
+      "publicSku": "GWRD-121",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-122": {
+      "publicSku": "GWRD-122",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-123": {
+      "publicSku": "GWRD-123",
+      "department": "Body & Exterior Spares",
+      "category": "Body Hinges",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-124": {
+      "publicSku": "GWRD-124",
+      "department": "Body & Exterior Spares",
+      "category": "Body Hinges",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-125": {
+      "publicSku": "GWRD-125",
+      "department": "Body & Exterior Spares",
+      "category": "Body Hinges",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-127": {
+      "publicSku": "GWRD-127",
+      "department": "Body & Exterior Spares",
+      "category": "Tail Gates, Boot Lids & Gas Shocks",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-128": {
+      "publicSku": "GWRD-128",
+      "department": "Body & Exterior Spares",
+      "category": "Mirrors",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-140": {
+      "publicSku": "GWRD-140",
+      "department": "Body & Exterior Spares",
+      "category": "Mirrors",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-141": {
+      "publicSku": "GWRD-141",
+      "department": "Body & Exterior Spares",
+      "category": "Mirrors",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-142": {
+      "publicSku": "GWRD-142",
+      "department": "Body & Exterior Spares",
+      "category": "Mirrors",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-143": {
+      "publicSku": "GWRD-143",
+      "department": "Body & Exterior Spares",
+      "category": "Mirrors",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-144": {
+      "publicSku": "GWRD-144",
+      "department": "Body & Exterior Spares",
+      "category": "Mirrors",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-145": {
+      "publicSku": "GWRD-145",
+      "department": "Body & Exterior Spares",
+      "category": "Mirrors",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-148": {
+      "publicSku": "GWRD-148",
+      "department": "Body & Exterior Spares",
+      "category": "Bumpers, Grilles, Brackets & Body Trim",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-149": {
+      "publicSku": "GWRD-149",
+      "department": "Body & Exterior Spares",
+      "category": "Bumpers, Grilles, Brackets & Body Trim",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-150": {
+      "publicSku": "GWRD-150",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "Mud Flaps",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-151": {
+      "publicSku": "GWRD-151",
+      "department": "Car Care & Accessories",
+      "category": "Exterior Accessories",
+      "subcategory": "Mud Flaps",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWRD-152": {
+      "publicSku": "GWRD-152",
+      "department": "Body & Exterior Spares",
+      "category": "Bumpers, Grilles, Brackets & Body Trim",
+      "sourceCollection": "Renault & Dacia",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-001": {
+      "publicSku": "GWSZ-001",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Oil Filters",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-002": {
+      "publicSku": "GWSZ-002",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Oil Filters",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-004": {
+      "publicSku": "GWSZ-004",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Oil Filters",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-005": {
+      "publicSku": "GWSZ-005",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Oil Filters",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-006": {
+      "publicSku": "GWSZ-006",
+      "department": "Engine Spares",
+      "category": "Cooling System",
+      "subcategory": "Water Pumps",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-008": {
+      "publicSku": "GWSZ-008",
+      "department": "Marine",
+      "category": "Propellers",
+      "subcategory": "Hub Kits",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-014": {
+      "publicSku": "GWSZ-014",
+      "department": "Engine Spares",
+      "category": "Engine Mountings",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-015": {
+      "publicSku": "GWSZ-015",
+      "department": "Engine Spares",
+      "category": "Engine Mountings",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-022": {
+      "publicSku": "GWSZ-022",
+      "department": "Marine",
+      "category": "Propellers",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-023": {
+      "publicSku": "GWSZ-023",
+      "department": "Marine",
+      "category": "Propellers",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-027": {
+      "publicSku": "GWSZ-027",
+      "department": "Marine",
+      "category": "Propellers",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-028": {
+      "publicSku": "GWSZ-028",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Fuel Lines & Connectors",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-031": {
+      "publicSku": "GWSZ-031",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Impellers",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-034": {
+      "publicSku": "GWSZ-034",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Anodes",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-044": {
+      "publicSku": "GWSZ-044",
+      "department": "Marine",
+      "category": "Propellers",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-046": {
+      "publicSku": "GWSZ-046",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Fuel Lines & Connectors",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-047": {
+      "publicSku": "GWSZ-047",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Fuel Lines & Connectors",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-052": {
+      "publicSku": "GWSZ-052",
+      "department": "Auto Electrical Spares",
+      "category": "Automotive Sensors",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-057": {
+      "publicSku": "GWSZ-057",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-058": {
+      "publicSku": "GWSZ-058",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-059": {
+      "publicSku": "GWSZ-059",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-060": {
+      "publicSku": "GWSZ-060",
+      "department": "Auto Electrical Spares",
+      "category": "Ignition Coils",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-066": {
+      "publicSku": "GWSZ-066",
+      "department": "Auto Electrical Spares",
+      "category": "Automotive Switches",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-068": {
+      "publicSku": "GWSZ-068",
+      "department": "Brakes & Clutch",
+      "category": "Discs, Drums & Calipers",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-070": {
+      "publicSku": "GWSZ-070",
+      "department": "Brakes & Clutch",
+      "category": "Discs, Drums & Calipers",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-071": {
+      "publicSku": "GWSZ-071",
+      "department": "Brakes & Clutch",
+      "category": "Discs, Drums & Calipers",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-074": {
+      "publicSku": "GWSZ-074",
+      "department": "Brakes & Clutch",
+      "category": "Discs, Drums & Calipers",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-075": {
+      "publicSku": "GWSZ-075",
+      "department": "Brakes & Clutch",
+      "category": "Brake Hoses, Pipes & Cables",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-077": {
+      "publicSku": "GWSZ-077",
+      "department": "Brakes & Clutch",
+      "category": "Clutch Bearings",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-078": {
+      "publicSku": "GWSZ-078",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-079": {
+      "publicSku": "GWSZ-079",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-080": {
+      "publicSku": "GWSZ-080",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-081": {
+      "publicSku": "GWSZ-081",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-082": {
+      "publicSku": "GWSZ-082",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-083": {
+      "publicSku": "GWSZ-083",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-084": {
+      "publicSku": "GWSZ-084",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-085": {
+      "publicSku": "GWSZ-085",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-087": {
+      "publicSku": "GWSZ-087",
+      "department": "Steering & Suspension",
+      "category": "Steering Racks, Shafts, Ends & Boots",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-089": {
+      "publicSku": "GWSZ-089",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-090": {
+      "publicSku": "GWSZ-090",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-091": {
+      "publicSku": "GWSZ-091",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-092": {
+      "publicSku": "GWSZ-092",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-093": {
+      "publicSku": "GWSZ-093",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-094": {
+      "publicSku": "GWSZ-094",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-095": {
+      "publicSku": "GWSZ-095",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-098": {
+      "publicSku": "GWSZ-098",
+      "department": "Steering & Suspension",
+      "category": "Suspension Components",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-103": {
+      "publicSku": "GWSZ-103",
+      "department": "Steering & Suspension",
+      "category": "Driveshafts, CV Joints, Bearings & Hubs",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-104": {
+      "publicSku": "GWSZ-104",
+      "department": "Steering & Suspension",
+      "category": "Driveshafts, CV Joints, Bearings & Hubs",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-105": {
+      "publicSku": "GWSZ-105",
+      "department": "Steering & Suspension",
+      "category": "Driveshafts, CV Joints, Bearings & Hubs",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-106": {
+      "publicSku": "GWSZ-106",
+      "department": "Steering & Suspension",
+      "category": "Driveshafts, CV Joints, Bearings & Hubs",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-107": {
+      "publicSku": "GWSZ-107",
+      "department": "Steering & Suspension",
+      "category": "Driveshafts, CV Joints, Bearings & Hubs",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-114": {
+      "publicSku": "GWSZ-114",
+      "department": "Steering & Suspension",
+      "category": "Gearbox Mountings",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-115": {
+      "publicSku": "GWSZ-115",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-116": {
+      "publicSku": "GWSZ-116",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-118": {
+      "publicSku": "GWSZ-118",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-119": {
+      "publicSku": "GWSZ-119",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-121": {
+      "publicSku": "GWSZ-121",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-122": {
+      "publicSku": "GWSZ-122",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-123": {
+      "publicSku": "GWSZ-123",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-124": {
+      "publicSku": "GWSZ-124",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-125": {
+      "publicSku": "GWSZ-125",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-126": {
+      "publicSku": "GWSZ-126",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-127": {
+      "publicSku": "GWSZ-127",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-128": {
+      "publicSku": "GWSZ-128",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-129": {
+      "publicSku": "GWSZ-129",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-130": {
+      "publicSku": "GWSZ-130",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-131": {
+      "publicSku": "GWSZ-131",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-132": {
+      "publicSku": "GWSZ-132",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-133": {
+      "publicSku": "GWSZ-133",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-134": {
+      "publicSku": "GWSZ-134",
+      "department": "Body & Exterior Spares",
+      "category": "Door Handles",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-135": {
+      "publicSku": "GWSZ-135",
+      "department": "Body & Exterior Spares",
+      "category": "Door Locks, Latches & Cables",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-136": {
+      "publicSku": "GWSZ-136",
+      "department": "Body & Exterior Spares",
+      "category": "Door Locks, Latches & Cables",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-137": {
+      "publicSku": "GWSZ-137",
+      "department": "Body & Exterior Spares",
+      "category": "Door Locks, Latches & Cables",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-140": {
+      "publicSku": "GWSZ-140",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-141": {
+      "publicSku": "GWSZ-141",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-142": {
+      "publicSku": "GWSZ-142",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-143": {
+      "publicSku": "GWSZ-143",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-144": {
+      "publicSku": "GWSZ-144",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-145": {
+      "publicSku": "GWSZ-145",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-146": {
+      "publicSku": "GWSZ-146",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-147": {
+      "publicSku": "GWSZ-147",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-148": {
+      "publicSku": "GWSZ-148",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-149": {
+      "publicSku": "GWSZ-149",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-152": {
+      "publicSku": "GWSZ-152",
+      "department": "Body & Exterior Spares",
+      "category": "Tail Gates, Boot Lids & Gas Shocks",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-153": {
+      "publicSku": "GWSZ-153",
+      "department": "Body & Exterior Spares",
+      "category": "Mirrors",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-154": {
+      "publicSku": "GWSZ-154",
+      "department": "Body & Exterior Spares",
+      "category": "Mirrors",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-159": {
+      "publicSku": "GWSZ-159",
+      "department": "Engine Spares",
+      "category": "Engine Sundries",
+      "subcategory": "Drain Plug Washers",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-160": {
+      "publicSku": "GWSZ-160",
+      "department": "Engine Spares",
+      "category": "Engine Sundries",
+      "subcategory": "Drain Plug Washers",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-162": {
+      "publicSku": "GWSZ-162",
+      "department": "Body & Exterior Spares",
+      "category": "Bumpers, Grilles, Brackets & Body Trim",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-165": {
+      "publicSku": "GWSZ-165",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Trim & Tilt Motors / Solenoids",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-166": {
+      "publicSku": "GWSZ-166",
+      "department": "Marine",
+      "category": "Outboard Spares",
+      "subcategory": "Trim & Tilt Motors / Solenoids",
+      "sourceCollection": "Suzuki Outboard Spares",
+      "fitmentConfirmationRequired": true
+    },
+    "GWSZ-170": {
+      "publicSku": "GWSZ-170",
+      "department": "Car Care & Accessories",
+      "category": "Car Mats",
+      "sourceCollection": "Suzuki",
+      "fitmentConfirmationRequired": true
+    }
+  },
+  "collections": {
+    "Renault & Dacia": [
+      "GWRD-001",
+      "GWRD-002",
+      "GWRD-003",
+      "GWRD-004",
+      "GWRD-005",
+      "GWRD-012",
+      "GWRD-013",
+      "GWRD-014",
+      "GWRD-015",
+      "GWRD-017",
+      "GWRD-018",
+      "GWRD-022",
+      "GWRD-024",
+      "GWRD-025",
+      "GWRD-026",
+      "GWRD-027",
+      "GWRD-028",
+      "GWRD-029",
+      "GWRD-030",
+      "GWRD-031",
+      "GWRD-032",
+      "GWRD-033",
+      "GWRD-039",
+      "GWRD-040",
+      "GWRD-041",
+      "GWRD-042",
+      "GWRD-044",
+      "GWRD-045",
+      "GWRD-046",
+      "GWRD-047",
+      "GWRD-048",
+      "GWRD-049",
+      "GWRD-050",
+      "GWRD-051",
+      "GWRD-052",
+      "GWRD-053",
+      "GWRD-054",
+      "GWRD-059",
+      "GWRD-060",
+      "GWRD-061",
+      "GWRD-062",
+      "GWRD-063",
+      "GWRD-065",
+      "GWRD-066",
+      "GWRD-067",
+      "GWRD-069",
+      "GWRD-071",
+      "GWRD-072",
+      "GWRD-091",
+      "GWRD-092",
+      "GWRD-093",
+      "GWRD-094",
+      "GWRD-095",
+      "GWRD-097",
+      "GWRD-098",
+      "GWRD-099",
+      "GWRD-100",
+      "GWRD-101",
+      "GWRD-102",
+      "GWRD-103",
+      "GWRD-104",
+      "GWRD-105",
+      "GWRD-106",
+      "GWRD-107",
+      "GWRD-108",
+      "GWRD-109",
+      "GWRD-110",
+      "GWRD-111",
+      "GWRD-112",
+      "GWRD-113",
+      "GWRD-114",
+      "GWRD-115",
+      "GWRD-116",
+      "GWRD-117",
+      "GWRD-118",
+      "GWRD-119",
+      "GWRD-120",
+      "GWRD-121",
+      "GWRD-122",
+      "GWRD-123",
+      "GWRD-124",
+      "GWRD-125",
+      "GWRD-127",
+      "GWRD-128",
+      "GWRD-140",
+      "GWRD-141",
+      "GWRD-142",
+      "GWRD-143",
+      "GWRD-144",
+      "GWRD-145",
+      "GWRD-148",
+      "GWRD-149",
+      "GWRD-150",
+      "GWRD-151",
+      "GWRD-152"
+    ],
+    "Suzuki Outboard Spares": [
+      "GWSZ-001",
+      "GWSZ-002",
+      "GWSZ-004",
+      "GWSZ-005",
+      "GWSZ-008",
+      "GWSZ-022",
+      "GWSZ-023",
+      "GWSZ-027",
+      "GWSZ-028",
+      "GWSZ-031",
+      "GWSZ-034",
+      "GWSZ-044",
+      "GWSZ-046",
+      "GWSZ-047",
+      "GWSZ-165",
+      "GWSZ-166"
+    ],
+    "Suzuki": [
+      "GWSZ-006",
+      "GWSZ-014",
+      "GWSZ-015",
+      "GWSZ-052",
+      "GWSZ-057",
+      "GWSZ-058",
+      "GWSZ-059",
+      "GWSZ-060",
+      "GWSZ-066",
+      "GWSZ-068",
+      "GWSZ-070",
+      "GWSZ-071",
+      "GWSZ-074",
+      "GWSZ-075",
+      "GWSZ-077",
+      "GWSZ-078",
+      "GWSZ-079",
+      "GWSZ-080",
+      "GWSZ-081",
+      "GWSZ-082",
+      "GWSZ-083",
+      "GWSZ-084",
+      "GWSZ-085",
+      "GWSZ-087",
+      "GWSZ-089",
+      "GWSZ-090",
+      "GWSZ-091",
+      "GWSZ-092",
+      "GWSZ-093",
+      "GWSZ-094",
+      "GWSZ-095",
+      "GWSZ-098",
+      "GWSZ-103",
+      "GWSZ-104",
+      "GWSZ-105",
+      "GWSZ-106",
+      "GWSZ-107",
+      "GWSZ-114",
+      "GWSZ-115",
+      "GWSZ-116",
+      "GWSZ-118",
+      "GWSZ-119",
+      "GWSZ-121",
+      "GWSZ-122",
+      "GWSZ-123",
+      "GWSZ-124",
+      "GWSZ-125",
+      "GWSZ-126",
+      "GWSZ-127",
+      "GWSZ-128",
+      "GWSZ-129",
+      "GWSZ-130",
+      "GWSZ-131",
+      "GWSZ-132",
+      "GWSZ-133",
+      "GWSZ-134",
+      "GWSZ-135",
+      "GWSZ-136",
+      "GWSZ-137",
+      "GWSZ-140",
+      "GWSZ-141",
+      "GWSZ-142",
+      "GWSZ-143",
+      "GWSZ-144",
+      "GWSZ-145",
+      "GWSZ-146",
+      "GWSZ-147",
+      "GWSZ-148",
+      "GWSZ-149",
+      "GWSZ-152",
+      "GWSZ-153",
+      "GWSZ-154",
+      "GWSZ-159",
+      "GWSZ-160",
+      "GWSZ-162",
+      "GWSZ-170"
+    ]
+  },
+  "corrections": {
+    "GWTR-002": {
+      "removeEngineCompatibility": true
+    },
+    "GWTR-017": {
+      "removeEngineCompatibility": true
+    },
+    "GWTR-051": {
+      "removeEngineCompatibility": true
+    },
+    "GWTR-071": {
+      "removeEngineCompatibility": true,
+      "dimensionFromDescription": "1.2M"
+    },
+    "GWTR-073": {
+      "removeEngineCompatibility": true
+    },
+    "GWTR-147": {
+      "removeEngineCompatibility": true
+    },
+    "GWTR-151": {
+      "removeEngineCompatibility": true,
+      "dimensionFromDescription": "1.2M"
+    },
+    "GWTR-162": {
+      "removeEngineCompatibility": true
+    },
+    "GWVF-047": {
+      "yearRange": "1980-1986",
+      "removeLeadingOCR": "wr "
+    },
+    "GWVF-044": {
+      "removeLeadingOCR": "ww ww "
+    },
+    "GWVF-076": {
+      "wattage": "80–90W"
+    },
+    "GWVF-059": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-062": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-066": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-074": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-075": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-077": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-078": {
+      "removeExtraneousLeadingOCR": true
+    },
+    "GWVF-021": {
+      "removeUncorroboratedEngineCompatibility": true
+    },
+    "GWVF-070": {
+      "removeUncorroboratedEngineCompatibility": true
+    },
+    "GWVF-071": {
+      "removeUncorroboratedEngineCompatibility": true
+    },
+    "GWWW-001": {
+      "yearRange": "2015–2019"
+    },
+    "GWWW-016": {
+      "yearRange": "2012–2018"
+    },
+    "GWWW-028": {
+      "yearRange": "2010–2015"
+    },
+    "GWWW-040": {
+      "yearRange": "2011–2018"
+    },
+    "GWWW-046": {
+      "verifyVehicleSpelling": "Source says BAIC BEING X55; do not invent exact model name"
+    }
+  },
+  "regRouting": [
+    {
+      "sourceSubcategory": "Alternator Voltage Regulators",
+      "department": "Auto Electrical Spares",
+      "category": "Alternator Voltage Regulators",
+      "sourceCount": 101
+    },
+    {
+      "sourceSubcategory": "Regulator Harnesses",
+      "department": "Auto Electrical Spares",
+      "category": "Regulator Harnesses",
+      "sourceCount": 1
+    },
+    {
+      "sourceSubcategory": "Window Regulators",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulators",
+      "sourceCount": 22
+    },
+    {
+      "sourceSubcategory": "Window Regulator Handles & Clips",
+      "department": "Body & Exterior Spares",
+      "category": "Window Regulator Handles & Clips",
+      "sourceCount": 26
+    },
+    {
+      "sourceSubcategory": "Marine Regulator / Rectifiers",
+      "department": "Marine",
+      "category": "Marine Regulator / Rectifiers",
+      "sourceCount": 2
+    },
+    {
+      "sourceSubcategory": "Gas & Pressure Regulators",
+      "department": "Camping & Outdoors",
+      "category": "Gas & Pressure Regulators",
+      "sourceCount": 4,
+      "sku": [
+        "GWRG-152",
+        "GWRG-153",
+        "GWRG-154",
+        "GWRG-155"
+      ],
+      "status": "HOLD_PENDING_SAFETY_SPECIFICATIONS"
+    }
+  ]
+}
