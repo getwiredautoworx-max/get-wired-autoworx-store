@@ -10,7 +10,7 @@ BEGIN
  q.expires_at,q.order_id FROM gw_private.basket_quote_requests r LEFT JOIN gw_private.basket_quotes q ON q.id=r.id
  WHERE r.customer_id=p_customer ORDER BY r.created_at DESC,r.id LIMIT 50 OFFSET p_offset)x),'[]'::jsonb);
 END $$;
-CREATE FUNCTION public.gw_list_customer_orders_candidate(p_customer uuid,p_offset integer DEFAULT 0)
+CREATE OR REPLACE FUNCTION public.gw_list_customer_orders_candidate(p_customer uuid,p_offset integer DEFAULT 0)
 RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
 BEGIN
  IF p_customer IS NULL OR p_offset IS NULL OR p_offset NOT BETWEEN 0 AND 10000 THEN RAISE EXCEPTION 'INVALID_REQUEST'; END IF;
@@ -19,7 +19,7 @@ BEGIN
  FROM public.orders o WHERE o.policy_acknowledged_by=p_customer OR (o.policy_acknowledged_by IS NULL AND EXISTS(SELECT 1 FROM public.customers c WHERE c.id=o.customer_id AND c.auth_user_id=p_customer))
  ORDER BY o.order_number DESC LIMIT 50 OFFSET p_offset)x),'[]'::jsonb);
 END $$;
-CREATE FUNCTION public.gw_customer_order_detail_candidate(p_customer uuid,p_order uuid)
+CREATE OR REPLACE FUNCTION public.gw_customer_order_detail_candidate(p_customer uuid,p_order uuid)
 RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
 DECLARE result jsonb; lines jsonb;
 BEGIN
