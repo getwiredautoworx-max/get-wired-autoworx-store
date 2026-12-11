@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 76aec8bce19449088edb2aff6d28b37c965caebd
+          ref: eb21defabd5d25d470588c8ca56cbd60d2b7802e
           sparse-checkout: |
             supabase/candidates
             supabase/tests
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 76aec8bce19449088edb2aff6d28b37c965caebd
+          ref: eb21defabd5d25d470588c8ca56cbd60d2b7802e
           sparse-checkout: |
             supabase/functions/_shared
       - uses: denoland/setup-deno@v2
