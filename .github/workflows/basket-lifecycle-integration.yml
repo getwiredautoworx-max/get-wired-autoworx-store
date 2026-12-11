@@ -1,0 +1,25 @@
+name: Basket request and owner quotation revision integration
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/basket-lifecycle-integration.yml']
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d9eec635a06b60b4dbae30bcf420c88d60ba647c
+          sparse-checkout: |
+            supabase/candidates
+            supabase/tests
+            supabase/migrations
+            supabase/functions/_shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @electric-sql/pglite@0.3.14
+      - run: node supabase/tests/basket-quote-lifecycle-candidate.test.mjs
