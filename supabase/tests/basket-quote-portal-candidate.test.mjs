@@ -44,35 +44,7 @@ await assert.rejects(accept({id:rq.request_id,revision:1,items:[{line_id:confirm
 await assert.rejects(accept({id:rq.request_id,revision:2,items:[{line_id:confirmation[1].line_id,quantity:1}],total:100}),/CONFIRMATION_REQUIRED/);
 const accepted=await accept({id:rq.request_id,revision:2,items:[{line_id:confirmation[0].line_id,quantity:2}],total:200});
 assert.equal(Number(accepted.total),200);assert.equal((await read()).status,'ACCEPTED');await assert.rejects(issue(owner,2),/QUOTE_LOCKED/);
-const rpc=async(name,args)=>(await db.query('SELECT public.'+name+'('+args.map((_,i)=>'
-await assert.rejects(accept({terms:false}),/POLICY_OR_IDENTITY_REQUIRED/);
-await assert.rejects(accept({customer:other}),/no rows/i);
-await assert.rejects(accept({revision:2}),/SUPERSEDED_QUOTE/);
-await assert.rejects(accept({items:[{line_id:a,quantity:3}]}),/CONFIRMATION_REQUIRED/);
-await assert.rejects(accept({items:[selection[0],selection[0]]}),/DUPLICATE_LINE/);
-await assert.rejects(accept({total:1}),/TOTAL_CHANGED/);
-const first=await accept();assert.equal(Number(first.total),400);assert.equal(first.packaging_fee,0);
-const replay=await accept({items:[...selection].reverse()});assert.equal(replay.order_id,first.order_id);assert.equal(replay.replay,true);
-await assert.rejects(accept({items:[selection[0]],total:200}),/ACCEPTANCE_CHANGED/);
-await assert.rejects(db.query("UPDATE gw_private.basket_quote_lines SET unit_price=1 WHERE quote_id=$1",[q]),/QUOTE_LOCKED/);
-await assert.rejects(accept({id:q2,items:[selection[0]],method:'delivery',rateId:rate,total:355}),/DELIVERY_REQUOTE_REQUIRED/);
-const delivery=await accept({id:q2,method:'delivery',rateId:rate,total:590});assert.equal(delivery.packaging_fee,105);assert.equal(delivery.delivery_fee,85);
-const saved=(await db.query('SELECT * FROM public.orders WHERE id=$1',[first.order_id])).rows[0];
-assert.equal((await db.query('SELECT count(*)::int n FROM public.customers WHERE auth_user_id=$1',[cust])).rows[0].n,1);assert.equal(saved.terms_accepted,true);assert.equal(saved.returns_accepted,true);assert.equal(saved.policy_acknowledged_by,cust);
-const pay=async(amount)=>(await db.query("SELECT public.gw_record_verified_payment_candidate($1,'BANK_CLEARED','fixture-bank-ref',$2,$3) r",[first.order_id,saved.payment_reference,amount])).rows[0].r;
-await assert.rejects(pay(399),/PAYMENT_MISMATCH/);assert.equal((await pay(400)).verified,true);assert.equal((await pay(400)).replay,true);
-const secret=new Uint8Array(32).fill(11),pin='012345',digest=await collectionDigest({secret,orderId:first.order_id,collectorId:collector,appointmentId:appt,issuanceId:issuance,pin});
-await db.query("UPDATE public.orders SET order_status='ready_for_collection' WHERE id=$1",[first.order_id]);
-await db.query("INSERT INTO gw_private.collection_authorizations(order_id,collector_id,appointment_id,issuance_id,pin_digest,approved_by,appointment_start,appointment_end,expires_at,hold,fraud_cleared) VALUES($1,$2,$3,$4,decode($5,'hex'),$6,now()-interval '5 min',now()+interval '1 hour',now()+interval '30 min',false,true)",[first.order_id,collector,appt,issuance,digest,owner]);
-const release=async(d)=>(await db.query("SELECT public.gw_release_collection_candidate($1,$2,$3,$4,$5,clock_timestamp(),decode($6,'hex')) r",[first.order_id,staff,collector,appt,issuance,d])).rows[0].r;
-assert.equal((await release('aa'.repeat(32))).released,false);assert.equal((await release(digest)).released,true);
-await assert.rejects(release(digest),/ORDER_NOT_READY|PASS_NOT_ACTIVE/);
-assert.equal((await db.query('SELECT count(*)::int n FROM public.order_items WHERE order_id=$1',[first.order_id])).rows[0].n,2);
-await db.exec('RESET ROLE');
-for(const role of ['anon','authenticated']){await db.exec('SET ROLE '+role);await assert.rejects(accept(),/permission denied/i);await assert.rejects(rpc('gw_list_customer_orders_candidate',[cust,0]),/permission denied/i);await assert.rejects(rpc('gw_list_owner_baskets_candidate',[owner,0]),/permission denied/i);await assert.rejects(db.query('SELECT * FROM gw_private.basket_quotes'),/permission denied/i);await db.exec('RESET ROLE')}
-console.log('BASKET_QUOTE_PAYMENT_COLLECTION_INTEGRATION_PASS');
-}finally{await db.close()}
-+(i+1)).join(',')+') r',args)).rows[0].r;
+const rpc=async(name,args)=>(await db.query('SELECT public.'+name+'('+args.map((_,i)=>String.fromCharCode(36)+(i+1)).join(',')+') r',args)).rows[0].r;
 const mine=await rpc('gw_list_customer_baskets_candidate',[cust,0]);assert.equal(mine.length,1);assert.equal(mine[0].status,'ACCEPTED');
 assert.deepEqual(await rpc('gw_list_customer_baskets_candidate',[other,0]),[]);
 assert.equal((await rpc('gw_list_owner_baskets_candidate',[owner,0])).length,1);
@@ -99,7 +71,7 @@ await assert.rejects(db.query("UPDATE gw_private.basket_quote_lines SET unit_pri
 await assert.rejects(accept({id:q2,items:[selection[0]],method:'delivery',rateId:rate,total:355}),/DELIVERY_REQUOTE_REQUIRED/);
 const delivery=await accept({id:q2,method:'delivery',rateId:rate,total:590});assert.equal(delivery.packaging_fee,105);assert.equal(delivery.delivery_fee,85);
 const saved=(await db.query('SELECT * FROM public.orders WHERE id=$1',[first.order_id])).rows[0];
-assert.equal(saved.terms_accepted,true);assert.equal(saved.returns_accepted,true);assert.equal(saved.policy_acknowledged_by,cust);
+assert.equal((await db.query('SELECT count(*)::int n FROM public.customers WHERE auth_user_id=$1',[cust])).rows[0].n,1);assert.equal(saved.terms_accepted,true);assert.equal(saved.returns_accepted,true);assert.equal(saved.policy_acknowledged_by,cust);
 const pay=async(amount)=>(await db.query("SELECT public.gw_record_verified_payment_candidate($1,'BANK_CLEARED','fixture-bank-ref',$2,$3) r",[first.order_id,saved.payment_reference,amount])).rows[0].r;
 await assert.rejects(pay(399),/PAYMENT_MISMATCH/);assert.equal((await pay(400)).verified,true);assert.equal((await pay(400)).replay,true);
 const secret=new Uint8Array(32).fill(11),pin='012345',digest=await collectionDigest({secret,orderId:first.order_id,collectorId:collector,appointmentId:appt,issuanceId:issuance,pin});
@@ -110,6 +82,6 @@ assert.equal((await release('aa'.repeat(32))).released,false);assert.equal((awai
 await assert.rejects(release(digest),/ORDER_NOT_READY|PASS_NOT_ACTIVE/);
 assert.equal((await db.query('SELECT count(*)::int n FROM public.order_items WHERE order_id=$1',[first.order_id])).rows[0].n,2);
 await db.exec('RESET ROLE');
-for(const role of ['anon','authenticated']){await db.exec('SET ROLE '+role);await assert.rejects(accept(),/permission denied/i);await assert.rejects(db.query('SELECT * FROM gw_private.basket_quotes'),/permission denied/i);await db.exec('RESET ROLE')}
+for(const role of ['anon','authenticated']){await db.exec('SET ROLE '+role);await assert.rejects(accept(),/permission denied/i);await assert.rejects(rpc('gw_list_customer_orders_candidate',[cust,0]),/permission denied/i);await assert.rejects(rpc('gw_list_owner_baskets_candidate',[owner,0]),/permission denied/i);await assert.rejects(db.query('SELECT * FROM gw_private.basket_quotes'),/permission denied/i);await db.exec('RESET ROLE')}
 console.log('BASKET_QUOTE_PAYMENT_COLLECTION_INTEGRATION_PASS');
 }finally{await db.close()}
