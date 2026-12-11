@@ -1,0 +1,23 @@
+name: Supplier intake gate verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/supplier_intake_gate.py
+      - scripts/test_supplier_intake_gate.py
+      - .github/workflows/supplier-intake-gate.yml
+permissions:
+  contents: read
+jobs:
+  intake-validator-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/supplier_intake_gate.py
+            scripts/test_supplier_intake_gate.py
+          sparse-checkout-cone-mode: false
+      - run: pip install pillow==11.3.0
+      - run: python -m unittest discover -s scripts -p test_supplier_intake_gate.py -v
