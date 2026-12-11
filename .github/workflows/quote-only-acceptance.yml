@@ -1,0 +1,37 @@
+name: Quote only inactive catalogue acceptance
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/quote-only-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0e688e8b9dd6bb2eafb8420e68553d1b204a44a7
+          sparse-checkout: |
+            supabase/candidates
+            supabase/tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @electric-sql/pglite@0.3.14
+      - run: node supabase/tests/basket-quote-only-live.test.mjs
+  api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0e688e8b9dd6bb2eafb8420e68553d1b204a44a7
+          sparse-checkout: |
+            supabase/functions/_shared
+            supabase/functions/basket-quote-only
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno test supabase/functions/_shared/basket-quote-only_test.ts
