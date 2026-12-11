@@ -1,0 +1,38 @@
+name: Trading payment and secure collection guard
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/trading-state-guard.yml']
+permissions:
+  contents: read
+jobs:
+  security-guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 76aec8bce19449088edb2aff6d28b37c965caebd
+          sparse-checkout: |
+            supabase/candidates
+            supabase/tests
+            supabase/migrations
+            supabase/functions/_shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @electric-sql/pglite@0.3.14
+      - run: node supabase/tests/trading-state-guard-candidate.test.mjs
+  courier-quote-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 76aec8bce19449088edb2aff6d28b37c965caebd
+          sparse-checkout: |
+            supabase/functions/_shared
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno test supabase/functions/_shared/delivery-quote_test.ts
