@@ -1,0 +1,75 @@
+name: Reference-master unified storefront shell
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/reference-master-shell.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      deployment: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            build-reference-shell.py
+            gw-reference-shell.css
+            gw-reference-shell.js
+            test-reference-shell.mjs
+            package-expanded-store.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48788022913
+          artifact-ids: 16523428413
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+          merge-multiple: true
+      - run: pip install pillow==11.3.0 beautifulsoup4==4.13.5
+      - run: npm install --no-save @fontsource/barlow-condensed@5.3.0 @fontsource/barlow@5.3.0 playwright
+      - run: python build-reference-shell.py
+      - run: |
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          node test-reference-shell.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Reference-master-shell-review
+          path: |
+            release-output/
+            reference-*.png
+      - uses: cloudflare/wrangler-action@v4
+        id: deploy
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+  hosted:
+    needs: review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            test-reference-shell.mjs
+          sparse-checkout-cone-mode: false
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - env:
+          TEST_BASE: ${{ needs.review.outputs.deployment }}
+        run: |
+          test -n "$TEST_BASE"
+          echo "Reviewing exact deployment $TEST_BASE"
+          node test-reference-shell.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Reference-master-hosted-screenshots
+          path: reference-*.png

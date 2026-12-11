@@ -1,0 +1,109 @@
+/* Reference #2: a single dark electric-blue/red automotive shell.
+   Open licensed Barlow typography hosted with the site; old theme CSS not loaded. */
+@font-face{font-family:GW Condensed;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:GW Condensed;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:GW Condensed;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:GW Condensed;src:url(fonts/barlow-condensed-latin-800-italic.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:GW Condensed;src:url(fonts/barlow-condensed-latin-900-italic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:GW Text;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:GW Text;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:GW Text;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:GW Text;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--gwDark:#030e20;--gwNavy:#061d3d;--gwBlue:#08a8ff;--gwRed:#ed101c;--gwGold:#ffdc29;--gwTitle:"GW Condensed","Arial Narrow",sans-serif;--gwText:"GW Text",sans-serif}
+html,html body.gwReference,html body.gwReference.brightTheme{margin:0!important;background:radial-gradient(ellipse at 50% 0,#0c2b50 0,#030e20 48%,#020b17 100%) fixed!important;color:#f7faff!important;font-family:var(--gwText)!important;font-size:15px!important;line-height:1.45!important;overflow-x:hidden}
+html body.gwReference *{box-sizing:border-box}
+html body.gwReference .gwLegacyChrome{display:none!important}
+html body.gwReference .gwUnifiedHeader,html body.gwReference .gwUnifiedFooter{color:white!important;width:100%!important;margin:0!important;max-width:none!important;background:linear-gradient(100deg,#020b1c,#0a294d 53%,#020b1c)!important}
+.gwTopline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px max(24px,calc((100vw - 1460px)/2));background:#020a17;color:#d5e8f6;font:600 12px/1.4 var(--gwTitle);letter-spacing:.045em;border-bottom:1px solid #27415c}
+.gwTopline a{color:#fff!important;text-decoration:none}
+.gwMasthead{max-width:1500px;display:flex;align-items:center;justify-content:space-between;margin:auto;min-height:90px;padding:8px 24px;gap:18px}
+.gwMasterLogo{flex:0 1 282px;min-width:160px;display:block}
+.gwMasterLogo img{width:100%;height:78px;object-fit:contain;object-position:left center;mix-blend-mode:screen;display:block}
+.gwTrustHead{flex:none;border-left:1px solid #58728f;padding:0 14px;color:#fff;line-height:1.1;display:flex;flex-direction:column;gap:5px;font:800 18px/1.1 var(--gwTitle);text-align:center}
+.gwTrustHead small{font:600 13px/1.1 var(--gwTitle);letter-spacing:.03em}
+.gwGold{color:var(--gwGold);font-size:24px}
+html body.gwReference .gwUnifiedHeader button,.gwSearchBand button{background:linear-gradient(#ff3640,#d40312 70%,#9e0010)!important;border:1px solid #ff737a!important;color:#fff!important;border-radius:5px!important;font:800 18px/1.15 var(--gwTitle)!important;white-space:nowrap!important;padding:12px 18px!important;cursor:pointer;box-shadow:0 2px 9px #f1002030}
+html body.gwReference .gwUnifiedHeader .gwUnifiedCart{background:transparent!important;border-color:#4a719b!important;box-shadow:none!important}
+.gwUnifiedCart span{background:#ed101c;border-radius:50%;display:inline-flex;width:21px;height:21px;align-items:center;justify-content:center;font-size:13px}
+.gwUnifiedNav{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:thin;max-width:100%;background:linear-gradient(180deg,#0b3765,#04172e);border-top:1px solid #24adff;border-bottom:2px solid #40baff;box-shadow:0 0 14px #00a6ff44}
+.gwUnifiedNav a{flex:1 0 auto;padding:10px 13px;border-right:1px solid #2a4569;font:700 16px/1.12 var(--gwTitle);text-decoration:none!important;color:#fff!important;white-space:nowrap}
+.gwUnifiedNav a:hover,.gwUnifiedNav a:focus-visible{background:#0d60a8}
+.gwUnifiedNav .gwHomeNav{background:linear-gradient(#ff3438,#d00010);padding-inline:22px;font-weight:800}
+html body.gwReference main{max-width:1500px!important;margin:0 auto!important;padding:0 24px 24px!important;min-height:55vh;background:transparent!important;color:#fff!important;box-shadow:none!important}
+html body.gwReference.gwPageInner main{padding-top:24px!important}
+html body.gwReference h1,html body.gwReference h2,html body.gwReference h3,html body.gwReference .sectionTitle h2,html body.gwReference .title h1,html body.gwReference .heading,html body.gwReference .title{font-family:var(--gwTitle)!important;font-weight:800!important;letter-spacing:.005em!important}
+html body.gwReference main h1,html body.gwReference main h2,html body.gwReference main .sectionTitle h2,html body.gwReference main .title h1{color:#fff!important;text-transform:uppercase}
+.gwReferenceHero{display:grid;grid-template-columns:30% 40% 30%;align-items:center;position:relative;overflow:hidden;margin:0 -24px 0;height:clamp(180px,16vw,248px);background:linear-gradient(100deg,#04162c,#0b3870 50%,#03142c);border-bottom:2px solid #39adff;box-shadow:0 4px 18px #007bff40}
+.gwHeroLeft,.gwHeroRight{height:100%;background-size:cover;background-position:center}
+.gwHeroLeft{background-image:linear-gradient(90deg,transparent 50%,#082a51),url(hero-left.webp)}
+.gwHeroRight{background-image:linear-gradient(90deg,#082a51,transparent 50%),url(hero-right.webp)}
+.gwHeroCopy{text-align:center;position:relative;padding:12px 0;z-index:1}
+.gwHeroCopy p{font:900 italic clamp(20px,2.3vw,35px)/1.05 var(--gwTitle);color:#fff;margin:0 0 12px}
+.gwHeroCopy p span,.gwHeroCopy em{color:var(--gwGold);font-style:inherit}
+html body.gwReference .gwHeroCopy h1{font:900 italic clamp(32px,3.3vw,56px)/1 var(--gwTitle)!important;color:white!important;background:linear-gradient(100deg,transparent,#f20b1b 9%,#bf0010 91%,transparent);padding:10px 4px;margin:0 0 11px;transform:skew(-7deg);white-space:nowrap;text-shadow:0 2px 3px #3a0000}
+.gwHeroCopy h1 strong{color:#fff}
+.gwHeroCopy div{font:700 italic clamp(14px,1.5vw,23px)/1.2 var(--gwTitle);color:white}
+.gwSearchBand{display:flex;align-items:center;margin:14px 0 17px;border:1px solid #36aaff;border-radius:7px;background:linear-gradient(#0b3964,#051b35);gap:14px;padding:8px;box-shadow:0 0 13px #078bee25}
+.gwSearchBand>button{font-style:italic!important;min-width:225px}
+#gwReferenceSearch{display:flex;flex:1;gap:0;margin:0;min-width:0}
+#gwReferenceSearch input{flex:1;min-width:0;background:#fff;color:#071a30;border:1px solid #bdc9d8;border-radius:4px 0 0 4px;padding:10px 14px;font:600 16px/1.2 var(--gwText)}
+#gwReferenceSearch button{border-radius:0 4px 4px 0!important}
+html body.gwReference.gwHome #shop,html body.gwReference.gwBrowse #categories,html body.gwReference.gwBrowse #featured,html body.gwReference.gwBrowse .gwReferenceHero,html body.gwReference.gwBrowse .gwSearchBand,html body.gwReference.gwBrowse .gwTrustBand{display:none!important}
+html body.gwReference.gwHome #categories,html body.gwReference.gwHome #featured{display:block!important;background:none!important;padding:0!important;margin:18px 0 22px!important;border:0!important;max-width:none!important}
+html body.gwReference .sectionTitle{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;background:transparent!important;border:0!important;padding:0!important;margin:10px 0 12px!important}
+html body.gwReference .sectionTitle h2{font:800 italic 30px/1.1 var(--gwTitle)!important;color:#fff!important;margin:0!important;padding:0 0 0 22px!important;position:relative!important}
+html body.gwReference .sectionTitle h2:before{content:""!important;position:absolute!important;width:11px!important;height:21px!important;top:5px!important;left:2px!important;transform:skew(-18deg)!important;background:linear-gradient(#ff293a,#d50013)!important;display:block!important}
+html body.gwReference .sectionTitle h2:after{display:none!important}
+.gwCount{color:#b4d7f2!important;font:700 16px var(--gwTitle)!important}
+html body.gwReference.gwHome #categoryGrid.cats{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important;padding:0!important;margin:0!important;align-items:stretch!important}
+html body.gwReference.gwHome #categoryGrid.cats>.rootCategoryLink.catWrap{width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;border:1px solid #7dc8ff!important;border-radius:8px!important;background:#041c3b!important;overflow:hidden!important;box-shadow:0 4px 12px #0009,0 0 8px #148bff30!important;margin:0!important}
+html body.gwReference.gwHome #categoryGrid.cats>.rootCategoryLink>a.catBtn.catalogueLink{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;height:100%!important;min-height:0!important;background:#041c3b!important;padding:0!important;border:0!important;text-decoration:none!important}
+html body.gwReference.gwHome #categoryGrid.cats .catArt{display:block!important;width:100%!important;min-height:0!important;height:auto!important;aspect-ratio:2/1!important;padding:0!important;border:0!important;background:#031c39!important;overflow:hidden!important;position:relative!important}
+html body.gwReference.gwHome #categoryGrid.cats .catArt img{position:static!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;border:0!important;border-radius:0!important}
+html body.gwReference.gwHome #categoryGrid.cats .catArt:before,html body.gwReference.gwHome #categoryGrid.cats .catArt:after{content:none!important;display:none!important}
+html body.gwReference.gwHome #categoryGrid.cats .catContent{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:62px!important;padding:9px 10px!important;background:linear-gradient(145deg,#093360,#03152e)!important;border-top:1px solid #179be5!important;color:white!important}
+html body.gwReference.gwHome #categoryGrid.cats .catContent b{font:800 italic 18px/1.08 var(--gwTitle)!important;color:white!important;text-transform:uppercase!important;white-space:normal!important;overflow-wrap:anywhere!important;display:block!important}
+html body.gwReference.gwHome #categoryGrid.cats .catContent i{font:800 24px/1 var(--gwTitle)!important;background:linear-gradient(#ff3d40,#df0015)!important;color:#fff!important;border:1px solid #ff9999!important;width:25px!important;height:25px!important;display:grid!important;place-items:center!important;flex:none!important;padding:0!important;border-radius:50%!important}
+html body.gwReference.gwHome #categoryGrid.cats .rootCategoryLink:hover{border-color:#fff!important;box-shadow:0 0 16px #15aeff!important;transform:translateY(-2px)}
+.gwTrustBand{display:flex;justify-content:space-between;gap:12px;margin:14px 0 23px;padding:12px;border:1px solid #2b75ac;border-radius:6px;background:linear-gradient(#102f4f,#04182e);font:700 16px/1.15 var(--gwTitle);color:#fff}
+.gwTrustBand span{flex:1;text-align:center;border-right:1px solid #466683}
+.gwTrustBand span:last-child{border:0}
+html body.gwReference .gwSpecialGrid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html body.gwReference .gwSpecial{display:flex;flex-direction:column;min-width:0;background:#f7f9fc!important;border:1px solid #c6d8eb;border-radius:7px;overflow:hidden;color:#101a2a!important;text-decoration:none!important;box-shadow:0 2px 14px #0005}
+.gwSpecialMedia{position:relative;height:145px;display:flex;align-items:center;justify-content:center;padding:18px;background:white}
+.gwSpecialMedia img{width:100%;height:100%;object-fit:contain}
+.gwSaving{position:absolute;left:9px;top:9px;background:#e50015;color:white;font:800 15px var(--gwTitle);padding:4px 8px;border-radius:3px}
+.gwSpecialBody{display:flex;flex-direction:column;gap:5px;padding:11px 13px;flex:1}
+.gwSpecialBrand{color:#3b4c62;font:700 13px var(--gwText)}
+html body.gwReference .gwSpecialBody h3{color:#101a2a!important;font:700 19px/1.1 var(--gwTitle)!important;margin:0;min-height:40px}
+.gwSpecialPrice{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px;margin-top:auto}
+.gwSpecialPrice strong{font:800 25px/1.2 var(--gwTitle);color:#d90013}.gwSpecialPrice s{font:600 13px var(--gwText);color:#536575}
+.gwAvailability{font:600 12px/1.2 var(--gwText);color:#435365}
+.gwSpecialAction{margin-top:5px;display:flex;justify-content:space-between;background:linear-gradient(#ff3338,#cf0010);border:1px solid #ff6161;color:white;padding:6px 10px;border-radius:4px;font:800 17px var(--gwTitle)}
+.gwSpecialNote{font:500 13px var(--gwText);color:#bacde2}.gwRed{display:none}
+html body.gwReference [hidden]{display:none!important}
+html body.gwReference .gwUnifiedFooter{display:grid;grid-template-columns:1fr 1.3fr 1.2fr .9fr 1fr;align-items:center;gap:18px;border-top:2px solid #24a8ff!important;padding:20px max(24px,calc((100vw - 1450px)/2))!important}
+.gwUnifiedFooter a{color:#fff!important;text-decoration:none;font-weight:600}
+.gwUnifiedFooter>div,.gwUnifiedFooter>a{min-width:0;border-right:1px solid #527396;padding-right:12px}
+.gwUnifiedFooter small{font:700 15px var(--gwTitle);display:block;color:#c5dcf0}
+.gwUnifiedFooter strong{font:800 29px var(--gwTitle);color:var(--gwGold)}
+.gwUnifiedFooter b{font:600 13px/1.4 var(--gwText)}.gwFooterPolicy{display:flex;flex-direction:column;gap:3px;font-size:12px}
+.gwUnifiedFooter .gwFooterTag{font:900 italic 26px/1 var(--gwTitle);color:white;background:linear-gradient(110deg,#e10d1d,#a50010);padding:12px;border:0;transform:skew(-5deg)}
+/* Shared subpage treatment: real catalogue and policy content on readable panels,
+   dark branded page frame, same controls and typography. */
+html body.gwReference.gwPageInner .crumb,html body.gwReference.gwPageInner .crumb a,html body.gwReference.gwPageInner .eyebrow,html body.gwReference.gwPageInner .count{color:#b8dcfa!important}
+html body.gwReference.gwPageInner .title,html body.gwReference.gwPageInner .title p,html body.gwReference.gwPageInner .sectionTitle,html body.gwReference.gwPageInner .sectionTitle a{background:transparent!important;color:#e4f4ff!important}
+html body.gwReference.gwPageInner main .top{background:transparent!important;color:#bfe0fb!important}
+html body.gwReference.gwPageInner main .back{color:#a3d7ff!important}
+html body.gwReference.gwPageInner main :is(.card,.product,.audioProduct,.audioCard,.brandCard,.componentCard,.panel,.audioIntro,.detail,.summary,.checkoutCard,.box,.empty,article){background:#f7f9fc!important;color:#11243a!important;border:1px solid #9fc4e5!important;border-radius:7px!important;box-shadow:0 3px 12px #0004!important}
+html body.gwReference.gwPageInner main :is(.card,.product,.audioProduct,.audioCard,.brandCard,.componentCard,.panel,.audioIntro,.detail,.summary,.checkoutCard,.box,article) :is(h1,h2,h3,h4,b,strong,p,small,label,li){color:#11243a!important;font-family:var(--gwText)!important}
+html body.gwReference.gwPageInner main :is(.card,.product,.audioProduct,.audioCard,.brandCard,.componentCard,.panel,.detail,article) :is(h2,h3,h4){font-family:var(--gwTitle)!important;font-weight:800!important}
+html body.gwReference.gwPageInner main :is(.price,.productPrice,.sellingPrice,.newPrice){color:#d80015!important;font:800 24px/1.2 var(--gwTitle)!important}
+html body.gwReference.gwPageInner main :is(button,.btn,.primary,.buy,.addCart){font-family:var(--gwTitle)!important;font-weight:700!important}
+html body.gwReference.gwPageInner main :is(button.primary,.btn.primary,.primary,.buy,.addCart){background:linear-gradient(#ff3239,#d50012)!important;color:white!important;border-color:#ff747a!important}
+html body.gwReference.gwPageInner main :is(input,select,textarea){font-family:var(--gwText)!important;background:#fff;color:#12283e;border-color:#afc4d8}
+html body.gwReference .productModal,html body.gwReference .modal,html body.gwReference .partSearchOverlay,html body.gwReference .cartPanel{font-family:var(--gwText)!important}
+html body.gwReference :is(.modal h2,.partSearchHead h2,.cartHead h2){font-family:var(--gwTitle)!important}
+html body.gwReference.gwBrowse #shop{padding:20px 0!important;background:none!important;margin:0!important;max-width:none!important}
+@media(max-width:1200px){.gwTrustHead{padding:0 8px;font-size:15px}.gwMasthead{gap:10px}.gwMasterLogo{flex-basis:235px}.gwUnifiedNav a{font-size:14px;padding-inline:10px}html body.gwReference.gwHome #categoryGrid.cats{grid-template-columns:repeat(4,minmax(0,1fr))!important}.gwReferenceHero{grid-template-columns:28% 44% 28%}}
+@media(max-width:760px){.gwTopline{justify-content:center;padding:5px 8px;font-size:12px}.gwTopline span{display:none}.gwMasthead{min-height:65px;padding:7px 11px;gap:7px}.gwMasterLogo{flex:1;min-width:110px;max-width:215px}.gwMasterLogo img{height:56px}.gwTrustHead{display:none}.gwUnifiedHeader button{font-size:14px!important;padding:9px!important}.gwUnifiedNav a{font-size:15px;padding:10px}.gwUnifiedNav .gwHomeNav{padding-inline:12px}html body.gwReference main{padding:0 12px 20px!important}html body.gwReference.gwPageInner main{padding-top:15px!important}.gwReferenceHero{margin:0 -12px;height:168px;grid-template-columns:23% 54% 23%}.gwHeroLeft,.gwHeroRight{opacity:.65}.gwHeroCopy p{font-size:21px;margin:0 0 7px}.gwHeroCopy h1{white-space:normal!important;font-size:31px!important;padding:8px 0!important;margin:0 0 7px!important}.gwHeroCopy div{font-size:13px}.gwSearchBand{gap:5px;margin:10px 0 14px;padding:5px;flex-wrap:wrap}.gwSearchBand>button{min-width:0;display:none}#gwReferenceSearch input{padding:9px;font-size:13px}.gwSearchBand button{font-size:15px!important;padding:9px!important}html body.gwReference.gwHome #categoryGrid.cats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}html body.gwReference.gwHome #categoryGrid.cats .catContent{min-height:51px!important;padding:7px 8px!important}html body.gwReference.gwHome #categoryGrid.cats .catContent b{font-size:17px!important}html body.gwReference .sectionTitle h2{font-size:25px!important}.gwTrustBand{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:7px;padding:9px}.gwTrustBand span{border:0}.gwCount{font-size:13px!important}html body.gwReference .gwSpecialGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gwSpecialMedia{height:120px;padding:17px 9px 7px}.gwSpecialBody{padding:9px}.gwSaving{font-size:12px}.gwSpecialPrice strong{font-size:22px}.gwSpecialAction{font-size:15px}.gwUnifiedFooter{grid-template-columns:1fr 1fr!important;gap:14px!important;padding:16px 12px!important}.gwUnifiedFooter strong{font-size:24px}.gwUnifiedFooter .gwFooterTag{grid-column:1/-1;text-align:center;font-size:23px;transform:none}.gwUnifiedFooter>div,.gwUnifiedFooter>a{border:0}}
