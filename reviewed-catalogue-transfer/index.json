@@ -1,0 +1,131 @@
+{
+  "source_sha256": "168bf9229175370ac33d601170058fba2a79fa98a84c079723b6d90aa722a340",
+  "products": 3726,
+  "categories": 325,
+  "legacy": 354,
+  "new": 3372,
+  "parts": [
+    {
+      "name": "categories.json",
+      "sha256": "aee770e6c62199e7fef30e72e4561edbe969d0d75b8bd87a77422e829dc8174d",
+      "md5": "deb3f812a649ac0fecab56249b1f94f7",
+      "count": 325
+    },
+    {
+      "name": "products-00.json",
+      "sha256": "58b3ee8dedf215e00679a4680def29a518a2010d56768543e3588e74842be7b6",
+      "md5": "2c4f4f03f35eca316f2fcc704baf6f05",
+      "count": 200
+    },
+    {
+      "name": "products-01.json",
+      "sha256": "12f812ee0e05566ee212db3cc83598dd37c51d9338f07410ed924ed12504309e",
+      "md5": "42d56567db67017243436ac056b89866",
+      "count": 200
+    },
+    {
+      "name": "products-02.json",
+      "sha256": "5513b8441b99799fde9380e131c8e264de287353848195e9fac43edd6d13de15",
+      "md5": "e070f6a47344412285bcf4fae3eca8e5",
+      "count": 200
+    },
+    {
+      "name": "products-03.json",
+      "sha256": "b1c0709cb46293f18c4298ad01bf9a8cec8e15d941c053307f3f94bf81b4592d",
+      "md5": "16d9252f90be3b882b22a1dd7ec07165",
+      "count": 200
+    },
+    {
+      "name": "products-04.json",
+      "sha256": "310650723eaf635c3f21518f7e0d1049ff35237866c9edecb0e3b598fa127d94",
+      "md5": "a56dfdb49e258d92fe390e0ea30ce74d",
+      "count": 200
+    },
+    {
+      "name": "products-05.json",
+      "sha256": "9c1b073e02d92bbed5b3398022f64eba9afeead52c0b4574e9fefebc740a9e22",
+      "md5": "8d98fc6720ae640e3ec900bd532539e9",
+      "count": 200
+    },
+    {
+      "name": "products-06.json",
+      "sha256": "c10e5ec6f76b8b0938300566b832f9ce7f4561deb768059e5ecca54111dbf2f0",
+      "md5": "b5013472f79a35014cefcd2db711d9e6",
+      "count": 200
+    },
+    {
+      "name": "products-07.json",
+      "sha256": "da3dbafb29fb2b814b5c36dbc770743b89afd54df68377ad6f74a7ea283df66b",
+      "md5": "b0b8084734c549ef4e546e524e4e8a39",
+      "count": 200
+    },
+    {
+      "name": "products-08.json",
+      "sha256": "83e548118038f158c554a48fbdc835ea2c469ccbc37b857a074c52bbbf0f3af0",
+      "md5": "745dcecd3af327aa6f9f2c0d006b40f8",
+      "count": 200
+    },
+    {
+      "name": "products-09.json",
+      "sha256": "5f534e3390adcc1a1d99637aa45b94d0c81beba68d97d0ee453629d1ba739a6a",
+      "md5": "077220a4b5266f476df9f7433d4bde42",
+      "count": 200
+    },
+    {
+      "name": "products-10.json",
+      "sha256": "46c725dd432bf9694ca9abce531ace67c55f5774b7bddf966f60f5e464fbbf17",
+      "md5": "874b35a5762010eeed407dfc8239ba4d",
+      "count": 200
+    },
+    {
+      "name": "products-11.json",
+      "sha256": "7b0718041140e804c56e6395152b67587950151ea41b15c881c1ad7b5fcd5703",
+      "md5": "d6a9eeaa69c2c76c2ceb16b4881c0e9f",
+      "count": 200
+    },
+    {
+      "name": "products-12.json",
+      "sha256": "aa12dee926d68b81ac1d68581325e49ef122224cd1b4f8b8077732d7bff02ae6",
+      "md5": "1e95886a3e0a906a43333bf35f30a8a8",
+      "count": 200
+    },
+    {
+      "name": "products-13.json",
+      "sha256": "7885cea0ad6441ebb923772176ba093c94c3ab3de46f47ed0d737640a158e6eb",
+      "md5": "e9438ad7ecd6e3f7a577a65263c37187",
+      "count": 200
+    },
+    {
+      "name": "products-14.json",
+      "sha256": "a02d3496f75e494db242d8a18fd939264a56bdc791bc42ef818d36726e15b14a",
+      "md5": "e6b5f6fb0a3737778997e5ad4534e521",
+      "count": 200
+    },
+    {
+      "name": "products-15.json",
+      "sha256": "c3194298aa5eae91af721b55a95880b376a2814a3efbe80b9fe5bc764d53798d",
+      "md5": "e0e834421cea869888cbd8786bca12be",
+      "count": 200
+    },
+    {
+      "name": "products-16.json",
+      "sha256": "44d7342ad12624576090e5681db74cbfb16ccc26dd370ad1b4baadac4bf2d57a",
+      "md5": "1012c3c51d5afdbf079ea08c46484667",
+      "count": 200
+    },
+    {
+      "name": "products-17.json",
+      "sha256": "f292a76d9b373402c8b79c1eaa67a9be20885d5f0a4d6d0458b05de0e058b2db",
+      "md5": "5fa988d96d152177a631543aa029b64d",
+      "count": 200
+    },
+    {
+      "name": "products-18.json",
+      "sha256": "c75aadf6fb6887e9c0dd25274c46726d9b8a05d0d3c15e11dff99c8baac7c91f",
+      "md5": "06a61bcb6bd19896986486bc2483529a",
+      "count": 126
+    }
+  ],
+  "all_inactive": true,
+  "external_image_links_omitted": 617
+}
