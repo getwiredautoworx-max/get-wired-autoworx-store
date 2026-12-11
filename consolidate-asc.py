@@ -101,11 +101,17 @@ def route(kind,sku,d,sub):
     if kind=='Trailer_And_Towing':return ['Trailer & Towing',sub]
     if kind=='W10_Windshields':return ['Car Care & Accessories','Exterior Accessories','Window Wind Deflectors (W10 Range)',sub]
     if kind=='Viscous_Units_And_Fan_Blades':
-        s=' '.join(clean(d.get(k)) for k in ('Category','Subcategory','Product Type','Product Name')).lower()
-        if 'viscous' in s:cat='Viscous Fan Clutches'
-        elif 'electric' in s or 'motor' in s:cat='Electric Radiator Fans & Motors'
-        elif 'blade' in s:cat='Fan Blades'
-        else:return None
+        # Do not classify from the broad catalogue heading, which contains every product type.
+        fields=[clean(d.get(k)).lower() for k in ('Product Type','Product Name','Subcategory')]
+        cat=None
+        for s in fields:
+            hits=set()
+            if re.search(r'\b(?:viscous|fan clutch)\b',s):hits.add('Viscous Fan Clutches')
+            if re.search(r'\b(?:electric|motor|radiator fan assembly)\b',s):hits.add('Electric Radiator Fans & Motors')
+            if re.search(r'\b(?:fan blades?|fan blades? only)\b',s):hits.add('Fan Blades')
+            if len(hits)==1:cat=hits.pop();break
+            if len(hits)>1:break
+        if not cat:return None
         return ['Engine Spares',cat,sub]
     r=routes[sku]
     path=[r['department'],r['category']]

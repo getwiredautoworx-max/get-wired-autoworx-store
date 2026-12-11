@@ -9,7 +9,7 @@ permissions:
   deployments: write
 concurrency:
   group: approved-storefront-preview
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   preview:
     runs-on: ubuntu-24.04
@@ -45,6 +45,7 @@ jobs:
           trap 'kill $!' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
           node consolidated-browser.mjs
+      - run: python audit-release-quality.py
       - run: python package-expanded-store.py
       - uses: actions/upload-artifact@v4
         with:
@@ -55,7 +56,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Consolidated-intake-audit
-          path: consolidated-intake-audit.json
+          path: |
+            consolidated-intake-audit.json
+            release-quality-audit.json
       - name: Publish existing non-production preview only
         uses: cloudflare/wrangler-action@v4
         with:
@@ -63,4 +66,4 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-      - run: python verify-expanded-hosted.py
+      - run: python verify-consolidated-hosted.py
