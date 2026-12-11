@@ -1,0 +1,42 @@
+name: Parallel customer account and quotation API acceptance
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/basket-portal-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  database-portal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f913351ed44397762896e2cd277aa68b9d1fbde4
+          sparse-checkout: |
+            supabase/candidates
+            supabase/tests
+            supabase/migrations
+            supabase/functions/_shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @electric-sql/pglite@0.3.14
+      - run: |
+          node supabase/tests/basket-quote-order-candidate.test.mjs
+          node supabase/tests/basket-quote-lifecycle-candidate.test.mjs
+          node supabase/tests/basket-quote-portal-candidate.test.mjs
+  authenticated-api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f913351ed44397762896e2cd277aa68b9d1fbde4
+          sparse-checkout: |
+            supabase/functions/_shared
+            supabase/functions/basket-quote
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno test supabase/functions/_shared/basket-quote-portal_test.ts supabase/functions/_shared/basket-quote-acceptance_test.ts supabase/functions/_shared/customer-auth_test.ts
