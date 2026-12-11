@@ -1,4 +1,4 @@
-name: Prepare canonical inactive catalogue transfer
+name: Prepare sanitized canonical catalogue transfer
 on:
   push:
     branches: [approved-storefront-preview-trigger]

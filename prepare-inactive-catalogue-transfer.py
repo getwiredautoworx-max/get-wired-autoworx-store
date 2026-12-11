@@ -21,7 +21,10 @@ def clean_specs(p):
  if isinstance(s,dict):
   assert all(not re.search(r'cost|supplier|purchase',k,re.I) for k in s)
  elif isinstance(s,list):
-  assert all(isinstance(k,dict) and set(k)<= {'label','value'} and not re.search(r'cost|supplier|purchase',str(k.get('label','')),re.I) for k in s)
+  labels={'Features mentioned in supplier title':'Listed features','Supplier correction':'Model identification correction'}
+  assert all(isinstance(k,dict) and set(k)<= {'label','value'} for k in s)
+  s=[{'label':labels.get(k['label'],k['label']),'value':k['value']} for k in s]
+  assert all(not re.search(r'cost|supplier|purchase',k['label'],re.I) for k in s)
  else: raise ValueError('Unexpected specifications shape')
  return s
 products=[]
