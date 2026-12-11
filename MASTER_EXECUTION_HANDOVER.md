@@ -1,5 +1,10 @@
 # GET WIRED AUTOWORX — MASTER EXECUTION HANDOVER
 
+## Latest parallel execution checkpoint — 11 December 2026
+- Run 48750112401 failed before deployment on another historical renderCats selector variant. Preview-control correction 1a47e039c4da2f5af55f63fcaea8b99eebc3f21d scopes replacement to unique chosen statement and preserves a separate audio tile exclusion. Three selector fixtures PASS. Retry 48750876236 in progress. Full release/browser/hosted checks still mandatory; preserve verified 3,146 release.
+- Regulator/hardware read-only audit 48750418938 still pending result; no new products published.
+- Main source search ranking 5ddf4bdf24037a3dade3390f97dc7f8b26648b27: exact/compact public SKU or model matches first, coil packs and cover plural terms normalized, no fuzzy numeric identifiers, cached normalized index; nine fixtures and inline JS parse PASS. Main source only, not integrated into published preview. Regression test now added to main public package builder. After consolidated preview passes, port the narrowly scoped search patch to that immutable package, verify desktop/mobile Find a Part and header search separately, then release; no assumed vehicle fitment. Production HOLD.
+
 ## Authoritative execution checkpoint — 11 December 2026
 
 **Production HOLD.** The verified non-production baseline is 3,146 products (2,527 ASC + 619 Planetworld), immutable https://56e197e2.get-wired-autoworx-store.pages.dev/ . Independent audit 48738539020 SUCCESS: 2,527/2,527 ASC image hashes at both immutable and alias URLs; 420/420 desktop/mobile native category checks, 212 populated nodes, 18 empty. This supersedes older 2,758/2,937 counts. No live database, DNS or payment change authorized.
