@@ -1,0 +1,74 @@
+name: Premium category and specials homepage review
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/premium-home-review.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      deployment: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            premium-home-review.py
+            gw-home-premium.css
+            test-premium-home.mjs
+            package-expanded-store.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48784666892
+          artifact-ids: 16523285807
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+          merge-multiple: true
+      - run: python premium-home-review.py
+      - run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          node test-premium-home.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Premium-home-review-package
+          path: |
+            release-output/
+            home-390.png
+            home-1440.png
+      - uses: cloudflare/wrangler-action@v4
+        id: deploy
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+  hosted:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            test-premium-home.mjs
+          sparse-checkout-cone-mode: false
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - env:
+          TEST_BASE: ${{ needs.prepare.outputs.deployment }}
+        run: |
+          test -n "$TEST_BASE"
+          echo "Reviewing $TEST_BASE"
+          node test-premium-home.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Premium-home-hosted-screenshots
+          path: home-*.png
