@@ -1,0 +1,86 @@
+name: Owner-approved storefront artwork release
+on:
+  push:
+    branches: [main]
+    paths: ['assets/approved-storeshell-upload.zip']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+concurrency:
+  group: approved-storeshell-preview
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      deployment: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: assets/approved-storeshell-upload.zip
+          sparse-checkout-cone-mode: false
+      - name: Verify owner-approved artwork transfer and unpack
+        run: |
+          echo 'dfae8b0770e2a1e840cd7abec84e3248b18d662e44fd7d33ec16e56b1cf87144  assets/approved-storeshell-upload.zip' | sha256sum -c -
+          unzip -j assets/approved-storeshell-upload.zip -d approved-shell
+      - uses: actions/checkout@v4
+        with:
+          ref: 2ab466ab95087dc40f14de499fd2acc5d2b25d05
+          path: release-tools
+          sparse-checkout: package-expanded-store.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48792352752
+          artifact-ids: 16526980561
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+          merge-multiple: true
+      - run: pip install pillow==11.3.0 beautifulsoup4==4.13.5 playwright
+      - run: python approved-shell/apply-approved-master.py baseline approved-shell/approved-master-artwork.zip stocked-preview
+      - run: |
+          python -m playwright install chromium
+          python approved-shell/test-approved-master.py stocked-preview
+      - run: python release-tools/package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Owner-approved-shell-review
+          path: |
+            release-output/
+            approved-home-*.png
+            approved-specials-*.png
+      - uses: cloudflare/wrangler-action@v4
+        id: deploy
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+  hosted:
+    needs: review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: assets/approved-storeshell-upload.zip
+          sparse-checkout-cone-mode: false
+      - run: |
+          echo 'dfae8b0770e2a1e840cd7abec84e3248b18d662e44fd7d33ec16e56b1cf87144  assets/approved-storeshell-upload.zip' | sha256sum -c -
+          unzip -j assets/approved-storeshell-upload.zip -d approved-shell
+          pip install playwright
+          python -m playwright install chromium
+      - env:
+          TEST_BASE: ${{ needs.review.outputs.deployment }}
+        run: |
+          test -n "$TEST_BASE"
+          echo "Review exact deployment $TEST_BASE"
+          python approved-shell/test-approved-master.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Owner-approved-shell-hosted-screenshots
+          path: |
+            approved-home-*.png
+            approved-specials-*.png
