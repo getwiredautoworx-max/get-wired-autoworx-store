@@ -8,10 +8,12 @@ const policy='GW-TERMS-RETURNS-2026-12-10-165770c3-4dbe5daf';
 try{
 await db.exec(`CREATE ROLE anon;CREATE ROLE authenticated;CREATE ROLE service_role;CREATE SCHEMA auth;CREATE TABLE auth.users(id uuid PRIMARY KEY);
 CREATE TABLE public.products(id uuid PRIMARY KEY,public_sku text,active boolean,name text);
-CREATE TABLE public.orders(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),order_number bigint GENERATED ALWAYS AS IDENTITY,customer_name text,customer_email text,customer_phone text,delivery_address text,subtotal numeric,packaging_fee numeric,delivery_fee numeric,total numeric,payment_method text,payment_reference text,payment_status text,order_status text,delivery_method text,delivery_quote jsonb,policy_acknowledged_at timestamptz,policy_version text,policy_acknowledged_by uuid,updated_at timestamptz);
+CREATE TABLE public.customers(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),auth_user_id uuid REFERENCES auth.users(id),name text NOT NULL,email text,phone text);
+CREATE UNIQUE INDEX customers_auth_user_id_uidx ON public.customers(auth_user_id) WHERE auth_user_id IS NOT NULL;
+CREATE TABLE public.orders(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),order_number bigint GENERATED ALWAYS AS IDENTITY,customer_id uuid REFERENCES public.customers(id),created_at timestamptz DEFAULT now(),customer_name text,customer_email text,customer_phone text,delivery_address text,subtotal numeric,packaging_fee numeric,delivery_fee numeric,total numeric,payment_method text,payment_reference text,payment_status text,order_status text,delivery_method text,delivery_quote jsonb,policy_acknowledged_at timestamptz,policy_version text,policy_acknowledged_by uuid,updated_at timestamptz);
 CREATE TABLE public.order_items(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),order_id uuid REFERENCES public.orders(id),product_id uuid,sku text,product_name text,quantity integer,unit_price numeric,line_total numeric);
 CREATE TABLE public.veyron_admin_users(user_id uuid PRIMARY KEY,role text,enabled boolean);
-GRANT SELECT,INSERT,UPDATE ON public.orders,public.order_items TO service_role;GRANT SELECT,UPDATE ON public.products,public.veyron_admin_users TO service_role;GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO service_role;`);
+GRANT SELECT,INSERT,UPDATE ON public.orders,public.order_items,public.customers TO service_role;GRANT SELECT,UPDATE ON public.products,public.veyron_admin_users TO service_role;GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO service_role;`);
 await db.query('INSERT INTO auth.users VALUES($1),($2)',[cust,other]);
 await db.query("INSERT INTO public.veyron_admin_users VALUES($1,'owner',true),($2,'admin',true)",[owner,staff]);
 await db.query("INSERT INTO public.products VALUES($1,'GW-12345678',true,'Fixture A'),($2,'GW-87654321',true,'Fixture B')",[p1,p2]);
