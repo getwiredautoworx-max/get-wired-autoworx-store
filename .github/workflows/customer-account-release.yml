@@ -1,0 +1,75 @@
+name: Activate read-only customer account on approved storefront
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/customer-account-release.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      deployment: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            build-customer-account-release.py
+            test-customer-account-release.mjs
+            package-expanded-store.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d190a5a5e2802a6e60b8cec8642aaed20fc2dc87
+          path: account-source
+          sparse-checkout: |
+            assets/customer-account-content.html
+            assets/customer-account.css
+            assets/customer-account.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48803743245
+          artifact-ids: 16534095378
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+          merge-multiple: true
+      - run: pip install beautifulsoup4==4.13.5
+      - run: python build-customer-account-release.py
+      - run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          node test-customer-account-release.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Approved-storefront-customer-account-release
+          path: release-output/
+      - uses: cloudflare/wrangler-action@v4
+        id: deploy
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+  hosted:
+    needs: review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: test-customer-account-release.mjs
+          sparse-checkout-cone-mode: false
+      - run: npm install --no-save playwright
+      - run: npx playwright install chromium
+      - env:
+          TEST_BASE: ${{ needs.review.outputs.deployment }}
+        run: |
+          test -n "$TEST_BASE"
+          echo "ACCOUNT_DEPLOYMENT $TEST_BASE"
+          node test-customer-account-release.mjs
