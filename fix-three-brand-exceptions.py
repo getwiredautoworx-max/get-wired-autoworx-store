@@ -20,7 +20,14 @@ def save_logo(brand,im,bg,source,page):
  path=patch/'assets/brand-logos'/(brand.lower()+'.png');path.write_bytes(raw)
  e['logos'][brand].update(status='VISUAL_REVIEW_REQUIRED',sourceImage=source,sourcePage=page,sha256=hashlib.sha256(raw).hexdigest())
 # The manufacturer's original white mark requires a dark background, not white.
-url='https://www.kenwood.com/common_global/img/common/menu_logo.png';im,final=img(url);save_logo('Kenwood',im,'#173650',final,'https://www.kenwood.com/')
+# Retry the exact source with the previously successful request identity; a failure cannot block DrArtex.
+(patch/'assets/brand-logos/kenwood.png').unlink()
+e['logos']['Kenwood']={'status':'UNRESOLVED','reason':'White-on-white candidate rejected'}
+for url in ['https://www.kenwood.com/common_global/img/common/menu_logo.png','https://origin.kenwood.com/common_global/img/common/menu_logo.png','https://www.kenwood.com/common_global/img/top/logo_kenwood.png']:
+ try:
+  s.headers['User-Agent']='GetWiredCatalog/1.0 (catalogue brand verification)'
+  im,final=img(url);save_logo('Kenwood',im,'#173650',final,'https://www.kenwood.com/');break
+ except Exception as exc: print('KENWOOD_SOURCE_UNAVAILABLE',url,type(exc).__name__)
 # ONE is the umbrella name in the approved supplier catalogue. A OneX-only mark is not accurate.
 (patch/'assets/brand-logos/one.png').unlink()
 e['logos']['ONE']={'status':'TEXT_FAMILY_LABEL','reason':'Planetworld ONE combines OneNav and OneX; source one_logo.png depicts only OneX. Retain accurate family name instead of substituting a sub-brand logo.','sourcePage':'https://www.planetworld.co.za/one'}
