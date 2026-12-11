@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';import {canonical,addItem,cleanBasket,requestBody,issueBody,quoteSelection,demoTransport,liveTransport} from './quotation-model.js';
+const u=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');let n=10;const now=Date.parse('2026-12-11T00:00:00Z'),a='GW-57F7E4A5',b='GW-019696A0',map={'GWAF-002':a,'Kicker:43C104':b},known=new Map([[a,{name:'Fuse'}],[b,{name:'Audio'}]]);
+assert.equal(canonical({nativePart:true,public_sku:'GWAF-002'},map),a);assert.equal(canonical({brand:'Kicker',specifications:{Model:'43C104'}},map),b);assert.equal(canonical({brand:'Kicker',specifications:{Model:'WRONG'}},map),null);
+let basket=addItem(addItem(addItem([],a,known),b,known),a,known);assert.equal(basket[0].quantity,2);assert.throws(()=>cleanBasket([{public_sku:a,quantity:1},{public_sku:a,quantity:2}],known));assert.throws(()=>addItem(basket,'GW-FFFFFFFF',known));
+const mem=new Map(),storage={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)},api=demoTransport(storage,known,()=>u(++n),()=>now);
+const body=requestBody(u(1),'Test customer','0000000000',basket,known);assert.deepEqual(body.items.map(x=>Object.keys(x).sort()),[['public_sku','quantity'],['public_sku','quantity']]);
+const first=await api(body);assert.equal((await api(body)).request_id,first.request_id);assert.equal((await api({action:'owner_quotes'})).items.length,1);
+let detail=await api({action:'owner_detail',request_id:first.request_id});assert.equal(detail.lines.length,2);
+const inputs=detail.lines.map(l=>({line_id:l.line_id,confirmed_quantity:l.sku===a?1:0,unit_price_cents:l.sku===a?10000:25000}));
+assert.throws(()=>issueBody(detail,inputs.map(x=>({...x,unit_price_cents:0})),7,now));
+const issue=issueBody(detail,inputs,7,now);assert.equal((await api(issue)).revision,1);await assert.rejects(api(issue),/changed/);
+let quote=await api({action:'read',request_id:first.request_id});assert.equal(quote.lines.find(l=>l.sku===b).unit_price,null);
+assert.equal(quoteSelection(quote.lines,{[quote.lines.find(l=>l.sku===a).line_id]:1},now).subtotal_cents,10000);
+assert.equal(quoteSelection(quote.lines,{},now).subtotal_cents,0);await assert.rejects(api({action:'accept'}),/Only quotation/);
+let calls=0;const live=liveTransport({base:'https://fixture.invalid',key:'public',getToken:()=> 'fixture',fetcher:async(url,init)=>{calls++;assert.equal(url,'https://fixture.invalid/functions/v1/basket-quote-only');assert.equal(init.headers.Authorization,'Bearer fixture');assert.equal(JSON.parse(init.body).action,'request');return Response.json({request_id:u(99)})}});
+assert.equal((await live(body)).request_id,u(99));await assert.rejects(live({action:'accept'}));assert.equal(calls,1);console.log('QUOTE_MODEL_CANONICAL_BASKET_REVISION_SELECTION_PASS');
