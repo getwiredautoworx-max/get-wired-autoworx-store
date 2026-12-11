@@ -1,0 +1,1 @@
+Run read-only independent trading and checkout tests against pinned main source. No live database, payment, DNS or deployment changes.
