@@ -1,4 +1,4 @@
-name: Premium category and specials homepage review
+name: Premium homepage contrast and category layout review
 on:
   push:
     branches: [approved-storefront-preview-trigger]
@@ -43,6 +43,8 @@ jobs:
             release-output/
             home-390.png
             home-1440.png
+            specials-390.png
+            specials-1440.png
       - uses: cloudflare/wrangler-action@v4
         id: deploy
         with:
@@ -71,4 +73,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Premium-home-hosted-screenshots
-          path: home-*.png
+          path: |
+            home-*.png
+            specials-*.png

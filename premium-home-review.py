@@ -57,7 +57,7 @@ script="""<script id="gw-home-specials">document.addEventListener('click',e=>{co
 once('</head>','<link rel="stylesheet" href="assets/gw-home-premium.css"></head>')
 once('</body>',script+'</body>')
 p.write_text(s)
-q=root/'owner-preview.html';s=q.read_text();s,n=re.subn(r'previewBuild=[^"&]+','previewBuild=3726-premium-home-v1',s,count=1);assert n==1;q.write_text(s)
+q=root/'owner-preview.html';s=q.read_text();s,n=re.subn(r'previewBuild=[^"&]+','previewBuild=3726-premium-home-v2',s,count=1);assert n==1;q.write_text(s)
 q=root/'qa-build-result.json';d=json.loads(q.read_text());d.update(commit=os.environ['GITHUB_SHA'],home_design={'roots':11,'specials':len(rows),'normal_home_products':0,'baseline':m['commit']});q.write_text(json.dumps(d))
 (root/'assets/gw-home-premium.css').write_text(Path('gw-home-premium.css').read_text())
 for n,d in m['files'].items():
