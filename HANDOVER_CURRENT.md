@@ -3408,3 +3408,20 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Open PR search returned zero. No ASC-specific QA workflow run was found on the reset commit. No PR, merge, deployment, live write, Axxess upload, supplier activation or Cloudflare expenditure was performed.
 - Next executable action: when the new six approved catalogue PDFs and their matching Excel/Images source packages are present, inventory those exact new files, record page/card counts, then begin fresh source-linked extraction and QA. Continue excluding ASC Buyers Guides. Preserve exact ASC customer price wording: `Price On Request due to Limited Stock and Availability`; invent no price or stock; hide supplier name/internal SKU from customer-facing output; keep every candidate review-only until separately approved.
 - Task result: reset instruction and current source availability reconciled; no new ASC product progress. Production remains HOLD.
+
+
+## STOREFRONT / AUDIO COORDINATION MONITOR — 2026-12-11 08:24 SAST
+
+### Authority and live repository state
+- Read order followed: `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from main (blob `7335e2c4ef60a7e4305fb42424b3342500b93700`), then `HANDOVER_CURRENT.md` (pre-update blob `1bd29c4a3921524acedd3a5a929f638474628a4a`), then mandatory `MASTER_EXECUTION_HANDOVER.md` (current checkpoint 10 December evening). The master execution handover governs current release/catalogue priorities; ASC reset and latest source-file requirements remain in force.
+- Latest main head from repository commit search and compare base: `883582b293b4691fb90f96cb5cfc104abe8c6221` (10 Dec 20:48:17 UTC; docs-only update). Open PR search: 0. No PR or branch mutation performed.
+- OneNav audio branch `work/audio-one-nav-current-main-2026-11-11`: 24 commits ahead / 781 behind main; merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`. Its changes remain isolated; do not merge, rebase or wholesale integrate. Audio enrichment ownership remains with the separately enabled audio worker; this monitor made no product edits.
+
+### Critical new live-site smoke failure
+- Current-main scheduled Browser Smoke QA [run 48670569509](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/48670569509), commit `883582b293b4691fb90f96cb5cfc104abe8c6221`, completed FAILURE. Job `browser-smoke` ID `149595196249`.
+- Read-only Playwright target was `https://www.getwiredauto.co.za/`: HTTP 404; canonical HTTPS check passed, but desktop navigation failed waiting for Auto Electrical content and mobile navigation failed on the same missing content. Summary: 1 PASS, 3 FAIL, 1 console 404, 0 page errors. This is direct evidence that the production-domain root currently returns 404; it is not evidence of a healthy storefront.
+- No retry was triggered. This is a production-domain read-only check only; no production deployment, DNS, database, payment, catalogue or live data changes are authorised or performed. Production remains HOLD. Do not conflate this with the separate non-production Cloudflare preview or claim that preview has passed its pending hosted-integrity verification.
+
+### Next action
+- Keep production HOLD. Investigate the production-domain 404 only through read-only routing/origin diagnostics and keep all corrective deployment work on the already authorised non-production preview path. Re-verify the exact immutable preview and its hosted asset/hash checks before any preview-ready claim. Continue the separate audio worker without duplicate edits; its branch remains too divergent for wholesale integration.
+- This monitor changed only this handover. No workflows were rerun, no PR/branch or product data changed, and no release credits were spent.
