@@ -21,7 +21,7 @@ for k,d in logos.items():
  (dest/f'{k}.png').write_bytes(b)
 b=(v/'visual-review/drartex-2.png').read_bytes();assert h(b)=='72ca61bd4cb62e942065ccc2b18b69e4bda34b07f114d2488a127c84c6672a19'
 im=Image.open(io.BytesIO(b));assert im.size==(980,712)
-im=im.crop((271,127,707,218));assert h(im.tobytes())=='8494a2cbb8fda5a1246ca8a13d7070b57a712f674de576160f8196b6c5f752cc'
+im=im.crop((271,127,707,218)).convert('RGB');assert h(im.tobytes())=='8494a2cbb8fda5a1246ca8a13d7070b57a712f674de576160f8196b6c5f752cc'
 im.save(dest/'drartex.png')
 names=[*logos,'drartex']
 mapping=json.dumps({k:f'/assets/brand-logos/{k}.png' for k in names})

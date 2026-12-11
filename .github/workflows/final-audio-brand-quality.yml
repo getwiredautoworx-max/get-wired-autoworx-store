@@ -34,7 +34,7 @@ jobs:
           artifact-ids: '16522116737'
           path: visual
           merge-multiple: true
-      - run: pip install pillow
+      - run: pip install pillow==11.3.0
       - run: python final-audio-quality.py
       - run: |
           npm install --no-save playwright
