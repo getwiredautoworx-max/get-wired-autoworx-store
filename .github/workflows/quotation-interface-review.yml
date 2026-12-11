@@ -1,4 +1,4 @@
-name: Quotation basket and owner dashboard review
+name: Quotation interface revision display verification
 on:
   push:
     branches: [approved-storefront-preview-trigger]

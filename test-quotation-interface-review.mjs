@@ -21,7 +21,7 @@ try{for(const width of [390,1440]){
  await f.locator('.gwQuoteEdit').first().waitFor();assert.equal(await f.locator('.gwQuoteEdit').count(),2);
  for(let i=0;i<2;i++){const line=f.locator('.gwQuoteEdit').nth(i);await line.locator('input').nth(0).fill(i===0?'1':'0');await line.locator('input').nth(1).fill(i===0?'150.00':'200.00')}
  await f.getByRole('button',{name:'SAVE DEMO QUOTATION',exact:true}).click();await f.getByText('Demo revision 1 saved.',{exact:true}).waitFor();
- await f.getByRole('link',{name:'CUSTOMER BASKET',exact:true}).click();await f.getByText('SENT · Revision 1',{exact:true}).waitFor();await f.getByRole('button',{name:'VIEW',exact:true}).first().click();
+ await f.getByRole('link',{name:'CUSTOMER BASKET',exact:true}).click();await f.locator('#gwQuoteList small').filter({hasText:/^SENT · Revision 1(?: · 2 lines)?$/}).waitFor();await f.getByRole('button',{name:'VIEW',exact:true}).first().click();
  await f.getByText('Unavailable',{exact:true}).waitFor();await f.locator('.gwQuoteTotal').waitFor();assert.ok((await f.locator('.gwQuoteTotal').innerText()).includes('150'));
  await f.locator('#gwQuoteDetail input[type=number]').first().fill('0');await f.locator('#gwQuoteDetail input[type=number]').first().press('Tab');assert.ok((await f.locator('.gwQuoteTotal').innerText()).includes('0,00')||(await f.locator('.gwQuoteTotal').innerText()).includes('0.00'));
  assert.deepEqual(writes,[],'preview attempted a live write');
