@@ -3425,3 +3425,29 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 ### Next action
 - Keep production HOLD. Investigate the production-domain 404 only through read-only routing/origin diagnostics and keep all corrective deployment work on the already authorised non-production preview path. Re-verify the exact immutable preview and its hosted asset/hash checks before any preview-ready claim. Continue the separate audio worker without duplicate edits; its branch remains too divergent for wholesale integration.
 - This monitor changed only this handover. No workflows were rerun, no PR/branch or product data changed, and no release credits were spent.
+
+
+## ASC DAILY MONITOR — 2026-12-11 09:41 SAST
+
+### Authority and precedence
+- Read AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md first, then this file, then MASTER_EXECUTION_HANDOVER.md, current ASC README, PR and workflow evidence. The 11 December master checkpoint is newer and controls the current work queue. It supersedes the stale 10 December reset-only interpretation below: owner subsequently authorised revision-2 ASC ZIP intake and expanded catalogue work. Do not treat the reset as a continuing ban on the newly approved packages.
+- Current master reports a verified working preview baseline of 2,758 products (2,139 ASC + 619 Planetworld), with read-only exact hosted verification run 48644066996, job 149501193278 SUCCESS on immutable preview https://7635b704.get-wired-autoworx-store.pages.dev/ and the existing preview alias. All 2,139 ASC image hashes and the named release/catalogue/policy files matched. This is preview verification, not production trading approval.
+- Production remains HOLD. No Axxess upload, DNS change, payment activation, live database write, supplier activation or public trading change was made by this monitor.
+
+### Requested six catalogue groups — latest approved intake counts
+- Current approved filtered working counts evidenced in the 10 December intake/reconciliation sections of the master: Aerials 77; Automotive Sensors 97; Automotive Switches 333; Automotive Globes 155; Car Mats 98; Fuel Pumps 122. These six sum to 882. They are newer filtered candidate/working counts, not the obsolete 978 historical register and not a claim that all 882 are individually fitment/specification verified.
+- Broader ASC working preview is 2,139 records across multiple additional catalogue groups; do not conflate this broader count with the six requested groups. Existing accepted preview baseline also retains 619 Planetworld records.
+- Current intake evidence: Aerials/Globes/Fuel Pumps are in the 354-record accepted subset (77/155/122); the later six-group work records 97 Sensors, 333 filtered Switches and 98 Car Mats. Switches retain 35 withheld from the 368-row source; sensors retain review/image exceptions; Car Mats reflects a filtered source package, not the old 139-card count.
+
+### Latest execution result and QA
+- Thermostat/housing incremental run 48733918861, head 9cab96f48e074906fde1a93fee3ed764c77a0b5a, completed FAILURE. Intake integration, native desktop/mobile category/search QA, packaging, artifact upload and non-production publish steps succeeded; final verify-expanded-hosted.py failed. Artifact 16495617591 (Axxess review package) and audit artifact 16495602654 were created. Do not count the 179 thermostat/housing records as accepted into the verified hosted baseline; current verified count remains 2,758 until a successful exact-host check is recorded.
+- Latest independent hosted baseline check: run 48644066996 job 149501193278 SUCCESS, all 2,139 ASC image hashes and catalogue/release/policy assets matched. The 11 December master identifies this as Priority 1 CLOSED.
+- No fresh product-title/description/fitment/specification editorial totals for the six groups are established by today's checks. Workbook Verified/Review Required figures are source-workbook QA states, not proof of OEM fitment or complete technical transcription. No original catalogue-PDF reconciliation is established for the expanded source batches.
+- Image status differs from the superseded 50-sample pilot: the new approved source packages include exact per-SKU image files; earlier 0/50 pilot acceptance is historical and must not be used to describe this new intake. The 2,139 image hashes are hosted-match verified, but this does not imply every image has independent visual/fitment acceptance. Missing-photo and discontinued exclusions remain hard gates.
+
+### Outstanding evidence and next actions
+- Diagnose the final hosted verification failure in run 48733918861 using its job logs/artifacts; preserve the 2,758 verified baseline and do not publish the failed 2,937 target as verified.
+- Reconcile the six filtered source workbooks against original catalogue PDFs where available; keep OCR/workbook candidates distinct from verified source facts; resolve the recorded SKU/image/specification exceptions and keep all withheld records out.
+- Do not reuse the superseded 978-row master/staging dataset or the 50-image pilot as current intake. Use only owner-approved revision-2 packages and exact pinned source manifests; never use ASC Buyers Guides.
+- Maintain exact ASC wording Price On Request due to Limited Stock and Availability, no invented price/stock, and no supplier names or internal source identifiers in customer-facing payloads.
+- This monitor changed only this handover. No PR/merge, production deployment, Axxess transfer, live write, payment/DNS change, supplier activation or Cloudflare credit expenditure occurred.
