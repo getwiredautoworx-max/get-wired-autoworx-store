@@ -20,7 +20,7 @@ await db.query("INSERT INTO public.products VALUES($1,'GW-12345678',true,'Fixtur
 await db.exec(await readFile('supabase/migrations/20261210180001_two_policy_acknowledgements.sql','utf8'));
 // Stand-in for the existing legacy mutation signature; only permission and guarded state
 // behavior are tested here, not actual production data.
-await db.exec("CREATE FUNCTION public.admin_update_order(uuid,text,text,text,text,text) RETURNS jsonb LANGUAGE sql AS $ SELECT '{}'::jsonb $; GRANT EXECUTE ON FUNCTION public.admin_update_order(uuid,text,text,text,text,text) TO authenticated;");
+await db.exec("CREATE FUNCTION public.admin_update_order(uuid,text,text,text,text,text) RETURNS jsonb LANGUAGE sql AS $$ SELECT '{}'::jsonb $$; GRANT EXECUTE ON FUNCTION public.admin_update_order(uuid,text,text,text,text,text) TO authenticated;");
 for(const file of ['basket-quote-order.sql','payment-collection-transaction.sql','basket-quote-lifecycle.sql','basket-quote-portal.sql','trading-state-guard.sql'])await db.exec(await readFile('supabase/candidates/'+file,'utf8'));
 for(const id of [q,q2]){
  await db.query("INSERT INTO gw_private.basket_quotes(id,customer_id,revision,status,issued_at,expires_at,customer_name,customer_email,customer_phone) VALUES($1,$2,1,'SENT',now(),now()+interval '6 days','Fixture','fixture@example.invalid','0000000000')",[id,cust]);
