@@ -1,4 +1,4 @@
-import hashlib,html,io,json,os,re,zipfile,shutil
+import hashlib,html,io,json,os,re,zipfile,shutil,urllib.request,time
 from pathlib import Path
 from bs4 import BeautifulSoup
 from PIL import Image,ImageChops,ImageOps,ImageDraw,ImageFilter
@@ -72,7 +72,7 @@ links={k:('preview-audio.html?department=Car%20Audio' if k==audioid else 'previe
 nav=''.join(f'<a href="{esc(links[k])}">{esc(labels[k])}</a>' for k in order)
 header='''<div class="gwUnifiedHeader"><div class="gwTopline"><span>ESTABLISHED SINCE 2012</span><span>29 Wattlebrook Crescent, Brookdale, Phoenix, Durban</span><a href="https://wa.me/27744884234">CALL / WHATSAPP · 074 4884 234</a></div><div class="gwMasthead"><a class="gwMasterLogo" href="index-new.html?ownerPreview=1" aria-label="Get Wired AutoWorx home"><img src="assets/gw-logo.png" alt="Get Wired AutoWorx"></a><div class="gwTrustHead"><span class="gwGold">★ 4.7</span><small>GOOGLE RATING</small></div><div class="gwTrustHead"><span>PRODUCT SPECIFIC</span><small>WARRANTY</small></div><div class="gwTrustHead"><span>NATIONWIDE</span><small>DELIVERY &amp; PICKUP</small></div><button class="gwUnifiedSearch" type="button" aria-label="Search for a part">⌕ FIND A PART</button><button class="gwUnifiedCart" type="button" aria-label="View shopping cart">CART <span data-gw-cart-count>0</span></button></div><nav class="gwUnifiedNav" aria-label="Main departments"><a class="gwHomeNav" href="index-new.html?ownerPreview=1">⌂ HOME</a>'''+nav+'''<a href="index-new.html?ownerPreview=1#featured">SPECIALS</a></nav></div>'''
 footer='''<div class="gwUnifiedFooter"><a href="https://wa.me/27744884234"><small>CALL / WHATSAPP</small><strong>074 4884 234</strong></a><div><small>WORKSHOP &amp; PICKUP</small><b>29 Wattlebrook Crescent<br>Brookdale, Phoenix, Durban</b></div><div><small>NATIONWIDE DELIVERY</small><b>The Courier Guy / PEP PAXI<br>Installation services available</b></div><div class="gwFooterPolicy"><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="returns-refunds.html">Returns &amp; Refunds</a><a href="privacy-policy.html">Privacy Policy</a></div><div class="gwFooterTag">GET WIRED...<br>KEEP YOU MOVING!</div></div>'''
-hero='''<section class="gwReferenceHero"><div class="gwHeroLeft"></div><div class="gwHeroRight"></div><div class="gwHeroCopy"><p>BEST PRICES <em>•</em> BEST PRODUCTS <em>•</em> <span>GUARANTEED!</span></p><h1>GET WIRED <strong>AUTOWORX</strong></h1><div>YOUR ONE-STOP AUTOMOTIVE SHOPPING EXPERIENCE</div></div></section><div class="gwSearchBand"><button type="button" class="gwUnifiedSearch">⌕ FIND THE RIGHT PART</button><form id="gwReferenceSearch"><input aria-label="Part number, SKU, product or vehicle" placeholder="Enter part number, SKU, product or vehicle…" required><button type="submit" aria-label="Search catalogue">SEARCH →</button></form></div>'''
+hero='''<section class="gwReferenceHero"><div class="gwHeroLeft"></div><div class="gwHeroCopy"><p>BEST PRICES <em>•</em> BEST PRODUCTS <em>•</em> <span>GUARANTEED!</span></p><h1>GET WIRED <strong>AUTOWORX</strong></h1><div>YOUR ONE-STOP AUTOMOTIVE SHOPPING EXPERIENCE</div></div><div class="gwHeroRight"></div></section><div class="gwSearchBand"><button type="button" class="gwUnifiedSearch">⌕ FIND THE RIGHT PART</button><form id="gwReferenceSearch"><input aria-label="Part number, SKU, product or vehicle" placeholder="Enter part number, SKU, product or vehicle…" required><button type="submit" aria-label="Search catalogue">SEARCH →</button></form></div>'''
 trust='''<div class="gwTrustBand"><span>✓ PRODUCT SPECIFIC WARRANTY</span><span>✓ NATIONWIDE DELIVERY</span><span>✓ PICKUP AVAILABLE</span><span>✓ INSTALLATION SERVICES AVAILABLE</span></div>'''
 def frag(x):return BeautifulSoup(x,'html.parser')
 def add_before_script(body,node):
@@ -118,6 +118,26 @@ for p in sorted(root.glob('*.html')):
   # checks below require every shown image to load. Cache original exact assets
   # locally in workflow, without touching source catalogue records.
   soup.select_one('#featuredGrid')['class']=['gwSpecialGrid']
+  cache=art/'specials';cache.mkdir(exist_ok=True)
+  for card in featured.select('.gwSpecial'):
+   img=card.find('img');src=img['src']
+   if not src.startswith('https://'):continue
+   item=next(x for x in audio if x['brand']==card['data-special-brand'] and x['modelNumber']==card['data-special-model'])
+   assert item['imageUrl']==src
+   data=None
+   for attempt in range(3):
+    try:
+     req=urllib.request.Request(src,headers={'User-Agent':'Mozilla/5.0','Accept':'image/webp,image/png,image/jpeg,*/*'})
+     with urllib.request.urlopen(req,timeout=18) as res:data=res.read()
+     im=Image.open(io.BytesIO(data));im.load();assert im.width>=100 and im.height>=100
+     break
+    except Exception as e:data=None;print('SPECIAL_IMAGE_RETRY',item['modelNumber'],str(e)[:150]);time.sleep(1)
+   if data is None:raise RuntimeError('Selected special has no verified image: '+item['modelNumber'])
+   fmt=im.format.lower();ext='jpg' if fmt=='jpeg' else fmt
+   assert ext in ['jpg','png','webp']
+   dest=cache/(sha(src.encode())[:12]+'.'+ext);dest.write_bytes(data);img['src']=dest.relative_to(root).as_posix()
+   print('SPECIAL_IMAGE_LOCAL',item['brand'],item['modelNumber'],sha(data),flush=True)
+
   # Fix direct return/search/cart paths (inner pages use shared actions).
   soup.select_one('#allProductsLink')['hidden']=''
   soup.select_one('#shopAllLink')['hidden']=''
@@ -128,7 +148,7 @@ for p in sorted(root.glob('*.html')):
  body.append(frag('<script src="assets/gw-shell/shell.js"></script>'))
  p.write_text(str(soup));files.append(p.name)
 assert 'index-new.html' in files and 'preview-category.html' in files and 'preview-audio-brand.html' in files and 'preview-audio-products.html' in files and 'checkout-v2.html' in files
-q=root/'owner-preview.html';s=q.read_text();s=re.sub(r'previewBuild=[^"&]+','previewBuild=3726-reference-shell-v1',s,count=1);q.write_text(s)
+q=root/'owner-preview.html';s=q.read_text();s=re.sub(r'previewBuild=[^"&]+','previewBuild=3726-reference-shell-v2',s,count=1);q.write_text(s)
 q=root/'qa-build-result.json';d=json.loads(q.read_text());d.update(commit=os.environ['GITHUB_SHA'],reference_shell={'root_categories':11,'products':3726,'themed_content_pages':files,'baseline':m['commit']});q.write_text(json.dumps(d))
 for n,d in m['files'].items():
  if n not in ['.htaccess','owner-preview.html','qa-build-result.json',*files]:assert sha((root/n).read_bytes())==d,n
