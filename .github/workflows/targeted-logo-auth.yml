@@ -1,0 +1,48 @@
+name: Resolve four remaining logo assets and authenticate basket quotation
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.targeted-logo-auth-trigger']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  remaining-logos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            recover-four-brand-marks.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Audio-brand-quality-patch-review
+          run-id: 48781167643
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: prior
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests beautifulsoup4
+      - run: python recover-four-brand-marks.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Complete-brand-quality-patch-review
+          path: prior/
+          if-no-files-found: error
+  authenticated-quote:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dd6e059aff9b62f1d78d2b9af3216c11cc8fc2ee
+          sparse-checkout: |
+            supabase/functions/_shared
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno test supabase/functions/_shared/basket-quote-acceptance_test.ts
