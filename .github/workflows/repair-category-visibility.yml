@@ -1,0 +1,53 @@
+name: Repair all 11 visible storefront categories
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: [".github/workflows/repair-category-visibility.yml"]
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+jobs:
+  category-visibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            repair-category-visibility.py
+            test-category-visibility.mjs
+            package-expanded-store.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: '48783472746'
+          artifact-ids: '16521753854'
+          path: baseline
+          merge-multiple: true
+      - run: python repair-category-visibility.py
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          node test-category-visibility.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Get-Wired-AutoWorx-3726-category-recovery
+          path: release-output/
+      - uses: cloudflare/wrangler-action@v4
+        id: deploy
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+      - name: Verify actual newly deployed preview
+        env:
+          TEST_BASE: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          test -n "$TEST_BASE"
+          echo "Testing exact deployed preview: $TEST_BASE"
+          node test-category-visibility.mjs
