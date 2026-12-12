@@ -1,0 +1,41 @@
+name: Verify hosted Festive Opening Deals without redeployment
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/verify-hosted-festive-opening-deals.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 05008ee49ec878240537ac6c6c19133e0d1780df
+          sparse-checkout: |
+            test-festive-opening-deals.mjs
+            festive-opening-deals.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48951279280
+          artifact-ids: 16606967167
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: review
+          merge-multiple: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact deployed marker and all promoted products and images
+        env:
+          TEST_BASE: https://d3260d9c.get-wired-autoworx-store.pages.dev
+        run: |
+          cp "$(find review -name festive-review.json -print -quit)" festive-review.json
+          curl -fsS "$TEST_BASE/qa-build-result.json" -o /tmp/festive-marker.json
+          python -c 'import json; d=json.load(open("/tmp/festive-marker.json")); assert d["commit"]=="05008ee49ec878240537ac6c6c19133e0d1780df" and d["festive_opening_deals"]["count"]==249'
+          npm install --no-save playwright
+          npx playwright install chromium
+          node test-festive-opening-deals.mjs
+          echo "EXACT_HOSTED_FESTIVE_OPENING_DEALS_PASS $TEST_BASE"
