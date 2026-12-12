@@ -63,7 +63,7 @@ def read_package(path,pin):
             check((price is None and key(d['Price Status'])=='price on request') or
                   (type(price) in (float,int) and price>0 and round(price,2)==price),sku)
             cat,sub=route(cat,sub)
-            ref='GWRIG-'+sku[5:] if name.startswith('ASC_Rigging_') and sku.startswith('GWRG-') else sku
+            ref='GWRIG26-'+sku[5:] if name.startswith('ASC_Rigging_') and sku.startswith('GWRG-') else sku
             yield dict(source=name,original=sku,reference=ref,code=code,title=title,description=desc,
                        category=cat,subcategory=sub,price_cents=None if price is None else round(price*100),
                        confirmation_required=True,warranty='Product specific warranty',
@@ -86,7 +86,8 @@ def build(main,dest,base):
             before=len(held)
             for row,raw in read_package(main/'suppliers'/'ASC'/pin[0],pin):
                 sku=row['original']
-                if HOLDS.get(sku)==row['code']:
+                if sku in HOLDS:
+                    check(HOLDS[sku]==row['code'],sku)
                     held.append(row)
                     continue
                 ref=key(row['reference'])
