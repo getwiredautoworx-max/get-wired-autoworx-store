@@ -55,8 +55,8 @@ export async function handleBasketPortal(req:Request,config:BasketConfig,fetcher
   if(!uuid(body.request_id)||!integer(body.expected_revision,0,1000000)||typeof body.valid_until!=="string"||!Number.isFinite(Date.parse(body.valid_until))||!Array.isArray(body.confirmations)||body.confirmations.length<1||body.confirmations.length>100)return invalid();
   const seen=new Set<string>(),items=[];
   for(const v of body.confirmations){
-   if(!object(v)||!uuid(v.line_id)||seen.has(v.line_id.toLowerCase())||!integer(v.confirmed_quantity,0,99)||!integer(v.unit_price_cents,1,100000000)||typeof v.valid_until!=="string"||!Number.isFinite(Date.parse(v.valid_until)))return invalid();
-   seen.add(v.line_id.toLowerCase());items.push({line_id:v.line_id,confirmed_quantity:v.confirmed_quantity,unit_price:v.unit_price_cents/100,valid_until:v.valid_until});
+   if(!object(v)||!uuid(v.line_id)||seen.has(v.line_id.toLowerCase())||!integer(v.confirmed_quantity,0,99)||(v.confirmed_quantity===0?(v.unit_price_cents!=null&&!integer(v.unit_price_cents,1,100000000)):!integer(v.unit_price_cents,1,100000000))||typeof v.valid_until!=="string"||!Number.isFinite(Date.parse(v.valid_until)))return invalid();
+   seen.add(v.line_id.toLowerCase());items.push({line_id:v.line_id,confirmed_quantity:v.confirmed_quantity,unit_price:v.confirmed_quantity===0?null:Number(v.unit_price_cents)/100,valid_until:v.valid_until});
   }
   rpc="gw_issue_basket_quote_candidate";args={p_staff:actor,p_request:body.request_id,p_expected_revision:body.expected_revision,p_confirmations:items,p_valid_until:body.valid_until};break;
  }

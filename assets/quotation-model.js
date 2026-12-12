@@ -29,10 +29,9 @@ export function issueBody(detail,inputs,days=7,now=Date.now()){
  const valid_until=new Date(now+days*86400000-60000).toISOString();
  const confirmations=detail.lines.map((l,i)=>{
   const v=inputs[i];if(v.line_id!==l.line_id||!UUID.test(l.line_id)||!Number.isInteger(v.confirmed_quantity)||v.confirmed_quantity<0||v.confirmed_quantity>l.requested_quantity)throw Error('Check confirmed quantities.');
-  // Deployed service requires a positive verified price even for an unavailable line.
-  // Never manufacture a token price: with no price, the owner cannot issue this revision.
-  if(!Number.isSafeInteger(v.unit_price_cents)||v.unit_price_cents<1||v.unit_price_cents>100000000)throw Error('Enter the actual supplier-confirmed selling price for every line. Do not invent an unavailable price.');
-  return {line_id:l.line_id,confirmed_quantity:v.confirmed_quantity,unit_price_cents:v.unit_price_cents,valid_until};
+  // Unavailable lines carry no price; confirmed lines require verified positive cents.
+  if(v.confirmed_quantity>0&&(!Number.isSafeInteger(v.unit_price_cents)||v.unit_price_cents<1||v.unit_price_cents>100000000))throw Error('Enter a supplier-confirmed selling price for every available line.');
+  return {line_id:l.line_id,confirmed_quantity:v.confirmed_quantity,unit_price_cents:v.confirmed_quantity===0?null:v.unit_price_cents,valid_until};
  });
  return {action:'owner_issue',request_id:detail.request_id,expected_revision:detail.revision,confirmations,valid_until};
 }
@@ -70,7 +69,7 @@ export function demoTransport(storage,products,uuid=()=>crypto.randomUUID(),now=
   if(b.action==='owner_issue'){
    if(q.revision!==b.expected_revision)throw Error('Quotation changed. Refresh.');
    if(b.confirmations.length!==q.lines.length)throw Error('All lines require confirmation.');
-   q.lines=q.lines.map(l=>{const c=b.confirmations.find(x=>x.line_id===l.line_id);if(!c)throw Error('Missing line.');return {...l,confirmed_quantity:c.confirmed_quantity,unit_price:c.unit_price_cents/100,valid_until:c.valid_until}});
+   q.lines=q.lines.map(l=>{const c=b.confirmations.find(x=>x.line_id===l.line_id);if(!c)throw Error('Missing line.');return {...l,confirmed_quantity:c.confirmed_quantity,unit_price:c.confirmed_quantity===0?null:c.unit_price_cents/100,valid_until:c.valid_until}});
    q.revision++;q.status='SENT';q.expires_at=b.valid_until;save(all);return {quote_id:q.request_id,revision:q.revision,expires_at:q.expires_at};
   }
  };

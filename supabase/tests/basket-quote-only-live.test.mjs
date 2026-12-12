@@ -8,6 +8,7 @@ await db.query("INSERT INTO public.products VALUES($1,'GW-12345678','Fixture A',
 await db.query("INSERT INTO gw_private.catalogue_transfer_parts_20261211 VALUES('products-00.json',$1)",[JSON.stringify(fixture)]);
 const sql=(await readFile('supabase/candidates/basket-quote-only-live.sql','utf8')).replace("(SELECT count(*) FROM gw_private.basket_quote_eligible_products)<>3726","(SELECT count(*) FROM gw_private.basket_quote_eligible_products)<>2");
 await db.exec(sql);
+await db.exec(await readFile('supabase/candidates/basket-quote-unavailable-line-extension.sql','utf8'));
 assert.equal((await db.query('SELECT count(*)::int n FROM gw_private.basket_quote_eligible_products')).rows[0].n,2);
 assert.equal((await db.query("SELECT count(*)::int n FROM pg_proc WHERE proname='gw_accept_basket_quote_candidate'")).rows[0].n,0);
 await db.exec('SET ROLE service_role');
@@ -23,14 +24,16 @@ await assert.rejects(rpc('gw_list_owner_baskets_candidate',[u(4),0]),/OWNER_REQU
 assert.equal((await rpc('gw_list_owner_baskets_candidate',[u(3),0])).length,1);
 const detail=await rpc('gw_owner_basket_detail_candidate',[u(3),rq.request_id]);assert.equal(detail.lines.length,2);
 const valid=new Date(Date.now()+86400000).toISOString(),expiry=new Date(Date.now()+2*86400000).toISOString();
-const lines=detail.lines.map((x,i)=>({line_id:x.line_id,confirmed_quantity:i===0?2:0,unit_price:100,valid_until:valid}));
+const lines=detail.lines.map((x,i)=>({line_id:x.line_id,confirmed_quantity:i===0?2:0,unit_price:i===0?100:null,valid_until:valid}));
 await assert.rejects(rpc('gw_issue_basket_quote_candidate',[rq.request_id,u(4),0,JSON.stringify(lines),expiry]),/OWNER_REQUIRED/);
+await assert.rejects(rpc('gw_issue_basket_quote_candidate',[rq.request_id,u(3),0,JSON.stringify(lines.map(x=>({...x,unit_price:null}))),expiry]),/INVALID_REVIEWED_PRICE_OR_VALIDITY/);
 assert.equal((await rpc('gw_issue_basket_quote_candidate',[rq.request_id,u(3),0,JSON.stringify(lines),expiry])).revision,1);
+assert.equal((await rpc('gw_owner_basket_detail_candidate',[u(3),rq.request_id])).lines.find(x=>x.confirmed_quantity===0).unit_price,null);
 const quote=await rpc('gw_read_basket_quote_candidate',[rq.request_id,u(1)]);assert.equal(quote.status,'SENT');assert.equal(quote.lines.find(x=>x.confirmed_quantity===0).unit_price,null);
 assert.equal((await rpc('gw_issue_basket_quote_candidate',[rq.request_id,u(3),1,JSON.stringify(lines),expiry])).revision,2);
 await db.exec('RESET ROLE');
 assert.equal((await db.query('SELECT count(*)::int n FROM public.orders')).rows[0].n,0);
 assert.equal((await db.query('SELECT count(*)::int n FROM public.products WHERE active=false')).rows[0].n,2);
 for(const role of ['anon','authenticated']){await db.exec('SET ROLE '+role);await assert.rejects(rpc('gw_list_customer_baskets_candidate',[u(1),0]),/permission denied/i);await db.exec('RESET ROLE')}
-console.log('QUOTE_ONLY_INACTIVE_ELIGIBILITY_AND_OWNER_REVIEW_PASS');
+console.log('QUOTE_ONLY_UNAVAILABLE_WITHOUT_PRICE_AND_OWNER_REVIEW_PASS');
 }finally{await db.close()}

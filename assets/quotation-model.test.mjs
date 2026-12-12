@@ -6,9 +6,9 @@ const mem=new Map(),storage={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)},
 const body=requestBody(u(1),'Test customer','0000000000',basket,known);assert.deepEqual(body.items.map(x=>Object.keys(x).sort()),[['public_sku','quantity'],['public_sku','quantity']]);
 const first=await api(body);assert.equal((await api(body)).request_id,first.request_id);assert.equal((await api({action:'owner_quotes'})).items.length,1);
 let detail=await api({action:'owner_detail',request_id:first.request_id});assert.equal(detail.lines.length,2);
-const inputs=detail.lines.map(l=>({line_id:l.line_id,confirmed_quantity:l.sku===a?1:0,unit_price_cents:l.sku===a?10000:25000}));
+const inputs=detail.lines.map(l=>({line_id:l.line_id,confirmed_quantity:l.sku===a?1:0,unit_price_cents:l.sku===a?10000:null}));
 assert.throws(()=>issueBody(detail,inputs.map(x=>({...x,unit_price_cents:0})),7,now));
-const issue=issueBody(detail,inputs,7,now);assert.equal((await api(issue)).revision,1);await assert.rejects(api(issue),/changed/);
+const issue=issueBody(detail,inputs,7,now);assert.equal(issue.confirmations.find(x=>x.confirmed_quantity===0).unit_price_cents,null);assert.equal((await api(issue)).revision,1);await assert.rejects(api(issue),/changed/);
 let quote=await api({action:'read',request_id:first.request_id});assert.equal(quote.lines.find(l=>l.sku===b).unit_price,null);
 assert.equal(quoteSelection(quote.lines,{[quote.lines.find(l=>l.sku===a).line_id]:1},now).subtotal_cents,10000);
 assert.equal(quoteSelection(quote.lines,{},now).subtotal_cents,0);await assert.rejects(api({action:'accept'}),/Only quotation/);
