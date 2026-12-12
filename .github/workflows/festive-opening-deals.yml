@@ -72,5 +72,5 @@ jobs:
           test -n "$TEST_BASE"
           echo "FESTIVE_PREVIEW_URL $TEST_BASE"
           curl --retry 5 --retry-all-errors -fsS "$TEST_BASE/qa-build-result.json" -o /tmp/festive-marker.json
-          python -c 'import json,os; d=json.load(open("/tmp/festive-marker.json")); assert d["commit"]==os.environ["GITHUB_SHA"] and d["festive_opening_deals"]["count"]==224'
+          python -c 'import json,os; d=json.load(open("/tmp/festive-marker.json")); assert d["commit"]==os.environ["GITHUB_SHA"] and d["festive_opening_deals"]["count"]==254'
           node test-festive-opening-deals.mjs
