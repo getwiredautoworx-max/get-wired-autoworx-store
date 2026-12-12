@@ -1,0 +1,76 @@
+name: Festive Opening Deals - exact review and preview
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/festive-opening-deals.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      deployment: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            build-festive-opening-deals.py
+            test-festive-opening-deals.mjs
+            festive-opening-deals.json
+            package-expanded-store.py
+            reviewed-catalogue-transfer/identity-map.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48934415933
+          artifact-ids: 16598803483
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python build-festive-opening-deals.py
+      - name: Verify complete catalogue and browser before preview deployment
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/store-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node test-festive-opening-deals.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Festive-Opening-Deals-review
+          path: |
+            release-output/
+            festive-review.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publish existing non-production review branch only
+        uses: cloudflare/wrangler-action@v4
+        id: deploy
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+      - name: Verify deployed exact build and every promoted record
+        env:
+          TEST_BASE: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          test -n "$TEST_BASE"
+          echo "FESTIVE_PREVIEW_URL $TEST_BASE"
+          curl --retry 5 --retry-all-errors -fsS "$TEST_BASE/qa-build-result.json" -o /tmp/festive-marker.json
+          python -c 'import json,os; d=json.load(open("/tmp/festive-marker.json")); assert d["commit"]==os.environ["GITHUB_SHA"] and d["festive_opening_deals"]["count"]==224'
+          node test-festive-opening-deals.mjs
