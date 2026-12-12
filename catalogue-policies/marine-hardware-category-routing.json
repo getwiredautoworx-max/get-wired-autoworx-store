@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "owner_directive": "Place marine rigging, hardware, stainless steel and galvanised marine fittings under Marine. Keep Trailer & Towing separate.",
+  "source_catalogue_sha256": "168bf9229175370ac33d601170058fba2a79fa98a84c079723b6d90aa722a340",
+  "marine_root_id": "a8f3f8f1-d931-5286-b3cb-de5e281cf7c6",
+  "previous_root_id": "cbc0a7c9-8343-5182-8fa5-87e29623a60f",
+  "subcategories": [
+    {
+      "id": "ef89dbae-8506-5908-bde2-ee7f0d4c1f11",
+      "name": "Hinges",
+      "count": 51
+    },
+    {
+      "id": "91882742-1608-5ab1-95a2-26abd9d9d069",
+      "name": "Eye Fittings & U-Bolts",
+      "count": 36
+    },
+    {
+      "id": "a688d91d-e9d7-5222-9a0b-54e2e4e0782a",
+      "name": "Snap Hooks & Clips",
+      "count": 1
+    },
+    {
+      "id": "9db0a432-8e96-59a6-af9d-d87df8ece8a9",
+      "name": "Hose Clamps",
+      "count": 16
+    }
+  ],
+  "expected_total": 104,
+  "apply_status": "pending_database_and_preview_verification",
+  "rules": [
+    "Preserve all existing product IDs, category IDs, SKUs and product data.",
+    "Reparent the four verified GWSG subcategories beneath Marine.",
+    "Hide the former Hardware & Fasteners tile only if empty; retain category ID.",
+    "Do not move unrelated automotive or trailer hardware. Verify application and applicable ratings; material alone is not proof of marine suitability."
+  ]
+}
