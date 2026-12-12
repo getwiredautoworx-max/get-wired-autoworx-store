@@ -1,0 +1,77 @@
+name: Merge and verify cached audio assets
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/merge-approved-audio-cache.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      deployment: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            merge-approved-audio-cache.py
+            package-expanded-store.py
+            reviewed-catalogue-transfer/identity-map.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48824825475
+          artifact-ids: 16541889363
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: quote-release
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48825844385
+          artifact-ids: 16544693091
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: cache
+          merge-multiple: true
+      - run: pip install pillow==11.3.0
+      - run: python merge-approved-audio-cache.py
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cached-audio-store-review
+          path: |
+            release-output/
+            image-reference-reconciliation.json
+          retention-days: 14
+      - uses: cloudflare/wrangler-action@v4
+        id: deploy
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+  verify:
+    needs: merge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: test-cached-audio-store.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: Cached-audio-store-review
+          path: review
+      - run: |
+          cp "$(find review -name image-reference-reconciliation.json -print -quit)" image-reference-reconciliation.json
+          npm install --no-save playwright
+          npx playwright install chromium
+      - env:
+          TEST_BASE: ${{ needs.merge.outputs.deployment }}
+        run: |
+          test -n "$TEST_BASE"
+          echo "CACHED_AUDIO_PREVIEW $TEST_BASE"
+          node test-cached-audio-store.mjs
