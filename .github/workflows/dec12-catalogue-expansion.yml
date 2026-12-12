@@ -1,4 +1,4 @@
-name: December 12 audited catalogue expansion preview (identity-safe)
+name: December 12 catalogue expansion - quotation identity guard synchronized
 on:
   push:
     branches: [approved-storefront-preview-trigger]

@@ -19,7 +19,7 @@ try{
  for(let i=0;i<r.records.length;i+=16){await Promise.all(r.records.slice(i,i+16).map(async x=>{const y=await ctx.request.get(base+'/'+x.image,{timeout:45000});assert.equal(y.status(),200,x.reference);assert.equal(createHash('sha256').update(await y.body()).digest('hex'),x.image_sha256,x.reference)}));}
  await ctx.close();
  for(const width of [390,1440]){
-  const p=await browser.newPage({viewport:{width,height:900}});const writes=[];
+  const p=await browser.newPage({viewport:{width,height:900}});const writes=[];const errors=[];p.on('pageerror',e=>{errors.push(String(e));console.log('PAGE_ERROR',String(e))});
   p.on('request',q=>{if(/supabase\.co/.test(q.url())&&!['GET','HEAD','OPTIONS'].includes(q.method()))writes.push(q.url())});
   await p.route('https://ojytykqpvonxvepprgbh.supabase.co/**',q=>q.fulfill({status:200,contentType:'application/json',body:'[]'}));
   await p.goto(base+'/owner-preview.html',{waitUntil:'domcontentloaded'});
@@ -41,7 +41,7 @@ try{
   await p.locator('#productModal.open').waitFor({timeout:30000});assert.ok((await p.locator('#detailContent').innerText()).includes(sample.reference));
   await p.goto(base+'/quotation-basket.html?add='+encodeURIComponent(sample.canonical_sku));
   await p.locator('#gwBasketRows .gwQuoteRow').first().waitFor({timeout:30000});
-  assert.equal(await p.locator('#gwBasketCount').innerText(),'1');assert.deepEqual(writes,[]);
+  assert.equal(await p.locator('#gwBasketCount').innerText(),'1');assert.ok((await p.locator('#gwBasketRows').innerText()).includes(sample.canonical_sku));assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
   console.log('DEC12_BROWSER_PASS',width,sample.reference);await p.close();
  }
  console.log('DEC12_ALL_IMAGES_AND_BROWSER_PASS',r.count,r.total);

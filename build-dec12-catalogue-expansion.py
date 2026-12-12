@@ -156,6 +156,12 @@ for c in cats:
   if old.get('imageUrl'):assert c['imageUrl']==old['imageUrl']
 pp.write_text(dump(data));qp.write_text(dump(quotes));tree.write_text(dump(tax))
 entry.write_text(oldentry[:match.start(1)]+dump(mapping)+oldentry[match.end(1):])
+# Bind quotation UI's exact catalogue completeness guard to the new release.
+ui=assets/'quotation-ui.js'; u=ui.read_text()
+assert u.count('known.size!==3726')==1
+u=u.replace('known.size!==3726','known.size!==5128 || catalogue.length!==5128')
+ui.write_text(u)
+
 # Replace only the embedded snapshot and the exact completeness count. Keep the hero and all existing art.
 home=root/'index-new.html';h=home.read_text()
 a=h.index('let products=[],categories=')+len('let products=[],categories=');b=h.index(',cart=',a)
