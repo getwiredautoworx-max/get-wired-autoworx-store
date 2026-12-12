@@ -1,0 +1,122 @@
+name: December 12 audited catalogue expansion preview
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/dec12-catalogue-expansion.yml']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            build-dec12-catalogue-expansion.py
+            test-dec12-catalogue-expansion.mjs
+            dec12-intake-pins.json
+            package-expanded-store.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5e055c8bf814b4bcfc24210248f515f86863cd4f
+          path: intake-source
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/supplier_intake_gate.py
+            suppliers/ASC/ASC_4x4_Outdoor_Final_Import_Part1.zip
+            suppliers/ASC/ASC_4x4_Outdoor_Final_Import_Part2.zip
+            suppliers/ASC/ASC_4x4_Outdoor_Final_Import_Part3.zip
+            suppliers/ASC/ASC_4x4_Outdoor_Final_Import_Part4.zip
+            suppliers/ASC/ASC_Camping_Final_Import_Part1.zip
+            suppliers/ASC/ASC_Covers_Final_Import_Part1.zip
+            suppliers/ASC/ASC_Covers_Final_Import_Part2.zip
+            suppliers/ASC/ASC_Marine_Vol6_Boat_Fittings_Electrical_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Boat_Fittings_Part2.zip
+            suppliers/ASC/ASC_Marine_Vol6_Cabin_Lighting_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Consumables_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Electrical_Accessories_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Fishing_Accessories_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Fuel_System_Accessories_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Gaskets_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Gaskets_Part2.zip
+            suppliers/ASC/ASC_Marine_Vol6_Gaskets_Part3.zip
+            suppliers/ASC/ASC_Marine_Vol6_Gaskets_Part4.zip
+            suppliers/ASC/ASC_Marine_Vol6_Gearbox_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Gearbox_Part2.zip
+            suppliers/ASC/ASC_Marine_Vol6_Gearbox_Part3.zip
+            suppliers/ASC/ASC_Marine_Vol6_Gearbox_Part4.zip
+            suppliers/ASC/ASC_Marine_Vol6_Gearbox_Propellers_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Hoses_Clamps_Fittings_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Impellers_Steering_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Marine_Audio_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Marine_Instruments_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Midsection_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Offroad_Lighting_4x4_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Outdoor_Lighting_Camping_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Powerhead_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Powerhead_Part2.zip
+            suppliers/ASC/ASC_Marine_Vol6_Ropes_Boat_Accessories_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Steering_Part1.zip
+            suppliers/ASC/ASC_Marine_Vol6_Steering_Part2.zip
+            suppliers/ASC/ASC_Marine_Vol6_Trailer_Accessories_Part1.zip
+            suppliers/ASC/ASC_October_1003_Final_Import.zip
+            suppliers/ASC/ASC_Rigging_Final_Import_Part1.zip
+            suppliers/ASC/ASC_Seaflo_Final_Import_Part1.zip
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48951279280
+          artifact-ids: 16606967167
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install pillow beautifulsoup4
+      - run: python build-dec12-catalogue-expansion.py
+      - name: Verify all new images, catalogue, navigation and quotation basket
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview >/tmp/dec12-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node test-dec12-catalogue-expansion.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dec12-Catalogue-Expansion-review
+          path: |
+            release-output/
+            dec12-build-review.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Publish existing non-production review branch only
+        uses: cloudflare/wrangler-action@v4
+        id: deploy
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+      - name: Verify hosted exact catalogue and browser
+        env:
+          TEST_BASE: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          test -n "$TEST_BASE"
+          echo "DEC12_PREVIEW_URL $TEST_BASE"
+          curl --retry 5 --retry-all-errors -fsS "$TEST_BASE/qa-build-result.json" -o /tmp/dec12-marker.json
+          python -c 'import json,os; d=json.load(open("/tmp/dec12-marker.json"));assert d["commit"]==os.environ["GITHUB_SHA"] and d["dec12_expansion"]["total"]==5128'
+          npm install --no-save playwright
+          node test-dec12-catalogue-expansion.mjs

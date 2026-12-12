@@ -1,0 +1,218 @@
+{
+  "source_commit": "5e055c8bf814b4bcfc24210248f515f86863cd4f",
+  "baseline_commit": "05008ee49ec878240537ac6c6c19133e0d1780df",
+  "baseline_run": 48951279280,
+  "baseline_artifact": 16606967167,
+  "expected_source_rows": 1411,
+  "expected_additions": 1402,
+  "expected_total": 5128,
+  "holds": {
+    "GW4X-131": "Cross-catalogue material conflict; same code in Volume 6",
+    "GWV6-341-L077": "Cross-catalogue material conflict; same code in 2024 4x4",
+    "GW4X-510": "Cross-catalogue ATV cover dimension/description conflict",
+    "GWV6-357-O071": "Cross-catalogue ATV cover dimension/description conflict",
+    "GW4X-445": "Same cargo-net code in Volume 6; hold pending single identity selection",
+    "GWV6-396-T237": "Same cargo-net code in 4x4; hold pending single identity selection",
+    "GWV6-196-E072": "Prior-source circuit-breaker cover overlap",
+    "GWV6-341-L078": "Prior December-January source overlap; no automatic revival",
+    "GWV6-383-T139": "Prior trailer catalogue gooseneck cover overlap"
+  },
+  "pins": [
+    {
+      "path": "suppliers/ASC/ASC_4x4_Outdoor_Final_Import_Part1.zip",
+      "sha": "ddc9ff08da3bf167981551f2fb2bd9d92c7bd673",
+      "bytes": 22352215
+    },
+    {
+      "path": "suppliers/ASC/ASC_4x4_Outdoor_Final_Import_Part2.zip",
+      "sha": "77702e58a426adade0c9747030ec412839c8c971",
+      "bytes": 22296685
+    },
+    {
+      "path": "suppliers/ASC/ASC_4x4_Outdoor_Final_Import_Part3.zip",
+      "sha": "3a183674efafd48da8f0ac73d17070c56425899c",
+      "bytes": 22252558
+    },
+    {
+      "path": "suppliers/ASC/ASC_4x4_Outdoor_Final_Import_Part4.zip",
+      "sha": "7112566d448cc6c9e67661291da423503d382052",
+      "bytes": 7877177
+    },
+    {
+      "path": "suppliers/ASC/ASC_Camping_Final_Import_Part1.zip",
+      "sha": "bf041857f9f63c9a0d8a4f9e90d8479125c79677",
+      "bytes": 7555706
+    },
+    {
+      "path": "suppliers/ASC/ASC_Covers_Final_Import_Part1.zip",
+      "sha": "48027cc8f60419a8659b252dc80ef527cdee1ef2",
+      "bytes": 22209946
+    },
+    {
+      "path": "suppliers/ASC/ASC_Covers_Final_Import_Part2.zip",
+      "sha": "4f8caa3ee740a51ac9fb0d2c039fe194e84ff89e",
+      "bytes": 16444238
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Boat_Fittings_Electrical_Part1.zip",
+      "sha": "60ddacba5cd77b62243bd4d60dbc8c0fb90e8f31",
+      "bytes": 8035770
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Boat_Fittings_Part2.zip",
+      "sha": "8e9485728912deeb306b5ec2b6e0064d0f7f451a",
+      "bytes": 4960846
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Cabin_Lighting_Part1.zip",
+      "sha": "41a7140a3f12993c45feba00fec99f99cfa5cfd6",
+      "bytes": 1131522
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Consumables_Part1.zip",
+      "sha": "e9178c67d256f3609dbeb14119419b35d2aa4403",
+      "bytes": 9700024
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Electrical_Accessories_Part1.zip",
+      "sha": "4e07354e47f543dedf36b194b24505c5e35786be",
+      "bytes": 691890
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Fishing_Accessories_Part1.zip",
+      "sha": "06f5a6225ab9e9acafd88938e74835c3a0be993a",
+      "bytes": 1268498
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Fuel_System_Accessories_Part1.zip",
+      "sha": "c8a251b75c998e9e1469c3dfc833f06dff399a21",
+      "bytes": 10678960
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Gaskets_Part1.zip",
+      "sha": "c2c1b3967be7494809bfa55fcb228aeaff2e1a94",
+      "bytes": 20736034
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Gaskets_Part2.zip",
+      "sha": "03cb18866c05e9d611aabdccb564e19d8e592d05",
+      "bytes": 16809286
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Gaskets_Part3.zip",
+      "sha": "76303732cf0c8b9518665608b0783e3940e7cb85",
+      "bytes": 17424457
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Gaskets_Part4.zip",
+      "sha": "7299226254cdb74c9da38733435d25a229094885",
+      "bytes": 8574079
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Gearbox_Part1.zip",
+      "sha": "d1802efdc5384d8a4af46ab0c71a868512e6594c",
+      "bytes": 1853615
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Gearbox_Part2.zip",
+      "sha": "d8868d22d59e0543ddc37f072d86bd116c29189f",
+      "bytes": 7205709
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Gearbox_Part3.zip",
+      "sha": "fb740fdea679c9c7af46d7b299cc09b663f8a9ea",
+      "bytes": 5542473
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Gearbox_Part4.zip",
+      "sha": "52d0662e332bd9428f37cdc1ff3e703f6f24e6fe",
+      "bytes": 4658232
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Gearbox_Propellers_Part1.zip",
+      "sha": "0221bafad405807018a2c21e0906a5e9abedca15",
+      "bytes": 15207358
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Hoses_Clamps_Fittings_Part1.zip",
+      "sha": "fcf315b807e28aaec1367b6939a53f9f1f947f8e",
+      "bytes": 14144684
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Impellers_Steering_Part1.zip",
+      "sha": "2e3c706df02c334fca80e4f475f97897d3b39d3a",
+      "bytes": 5223166
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Marine_Audio_Part1.zip",
+      "sha": "b927c50336924c8325bec0a999edb079ad2aaef2",
+      "bytes": 3024798
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Marine_Instruments_Part1.zip",
+      "sha": "3f96e4a900716178d5a9c557839ae068ed74b907",
+      "bytes": 17050132
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Midsection_Part1.zip",
+      "sha": "37e4c96272bead4d0b5d232d37ffe5494b71d91d",
+      "bytes": 6187609
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Offroad_Lighting_4x4_Part1.zip",
+      "sha": "b51390f03d9eace25c2ca50752fcf9975d58f1dc",
+      "bytes": 11427141
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Outdoor_Lighting_Camping_Part1.zip",
+      "sha": "cec970278363972e356d54e17d6bd6c6f5aced20",
+      "bytes": 10920956
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Powerhead_Part1.zip",
+      "sha": "a41bd60af594130a5bbeb5d59d24c92706028075",
+      "bytes": 21310248
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Powerhead_Part2.zip",
+      "sha": "7ae3c45527b7b92879e5a0c8b1dcbad0dffa7b46",
+      "bytes": 9427592
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Ropes_Boat_Accessories_Part1.zip",
+      "sha": "f9a40b79256856f41574d45e9fb1d0a0f2b9229d",
+      "bytes": 11379369
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Steering_Part1.zip",
+      "sha": "75b43299d3f8f4c83eb8a7b9a6a234cef07c830b",
+      "bytes": 2013084
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Steering_Part2.zip",
+      "sha": "f9d78db3426f45a741002c86f680bb33b5b461c4",
+      "bytes": 3555231
+    },
+    {
+      "path": "suppliers/ASC/ASC_Marine_Vol6_Trailer_Accessories_Part1.zip",
+      "sha": "5816313da4a28fff3f46dc35cd2cff3e0ccc6606",
+      "bytes": 22135991
+    },
+    {
+      "path": "suppliers/ASC/ASC_October_1003_Final_Import.zip",
+      "sha": "8401571ebeac0f5b412584a65d1eb287694488bb",
+      "bytes": 2257335
+    },
+    {
+      "path": "suppliers/ASC/ASC_Rigging_Final_Import_Part1.zip",
+      "sha": "53ed548feec052a2d029fd1f8eeddb93aedc13f0",
+      "bytes": 9781388
+    },
+    {
+      "path": "suppliers/ASC/ASC_Seaflo_Final_Import_Part1.zip",
+      "sha": "e0d979afc1c592299e546cc22d1ed35e14ad85d9",
+      "bytes": 16576145
+    }
+  ],
+  "local_audit": "39 exact ZIP hashes checked against source-reviewed packages; 39 gate attestations rerun successfully. Additional combined review caught alphabetic-only supplier codes omitted by older digit filter. All nine conflicting rows withheld in the preview; source ZIP bytes unchanged."
+}
