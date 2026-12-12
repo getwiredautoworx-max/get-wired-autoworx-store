@@ -5,7 +5,7 @@
   "price_includes_vat": true,
   "price_subject_to_confirmation": true,
   "source_verified_single_matches": 254,
-  "eligible_existing_identities": 254,
+  "eligible_existing_identities": 249,
   "prices": {
     "GW-BC581E2F": 15,
     "GW-195A16C8": 12,
@@ -113,10 +113,7 @@
     "GW-4B91426A": 77,
     "GW-8FDDDFC7": 52,
     "GW-55422887": 180,
-    "GW-E0CD4923": 58,
-    "GW-E8C98159": 66,
     "GW-9E797931": 66,
-    "GW-1C5C181D": 57,
     "GW-E09A06E1": 7,
     "GW-A7577BF7": 6,
     "GW-1FC3CAAD": 6,
@@ -179,7 +176,6 @@
     "GW-F20997E7": 590,
     "GW-A2AB8EB4": 350,
     "GW-DCDD639D": 430,
-    "GW-D41A6202": 320,
     "GW-E68A2796": 1250,
     "GW-3AFAE9F8": 330,
     "GW-9AB0CABB": 150,
@@ -203,7 +199,6 @@
     "GW-F143748B": 140,
     "GW-BD352968": 31,
     "GW-D5ADE275": 13,
-    "GW-FD04D32A": 1,
     "GW-8E1D8275": 13,
     "GW-189B3FCE": 13,
     "GW-3A6F765E": 13,
@@ -263,11 +258,11 @@
     "GW-6FB7DEE9": 320
   },
   "source_verified_overlapping_rows": 310,
-  "excluded_or_unresolved": 56,
+  "excluded_or_unresolved": 61,
   "price_policy": "Existing guide policy: 15% VAT, 35% markup, upward tiered rounding to R1 below R100, R10 from R100, R50 from R1000.",
   "original_overlap_count": 278,
-  "original_eligible_count": 224,
+  "original_eligible_count": 219,
   "additional_overlaps_from_exact_four_archive_reconciliation": 32,
   "additional_eligible_count": 30,
-  "exclusion_note": "Only reviewed existing identities. Additional GWBG-385 withheld for selling-unit ambiguity (pack versus single); no revival of held products."
+  "exclusion_note": "Only reviewed existing identities. Additional GWBG-385 withheld for selling-unit ambiguity (pack versus single); no revival of held products. Five more original matches withheld for unresolved selling-unit or conditional-sale differences; no unsupported pack or standalone pricing."
 }

@@ -23,7 +23,7 @@ assert len(mapping)==len(set(mapping.values()))==3726
 policy=json.loads(Path('festive-opening-deals.json').read_text())
 prices=policy['prices']
 assert policy['preview_only'] is True and policy['price_subject_to_confirmation'] is True
-assert len(prices)==policy['eligible_existing_identities']==254
+assert len(prices)==policy['eligible_existing_identities']==249
 assert all(re.fullmatch(r'GW-[0-9A-F]{8}',k) and type(v) is int and v>0 for k,v in prices.items())
 parts_path=root/'assets/new-parts-review.json'
 parts=json.loads(parts_path.read_text())
