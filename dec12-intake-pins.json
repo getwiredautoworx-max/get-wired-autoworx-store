@@ -214,5 +214,12 @@
       "bytes": 16576145
     }
   ],
-  "local_audit": "39 exact ZIP hashes checked against source-reviewed packages; 39 gate attestations rerun successfully. Additional combined review caught alphabetic-only supplier codes omitted by older digit filter. All nine conflicting rows withheld in the preview; source ZIP bytes unchanged."
+  "local_audit": "39 exact ZIP hashes checked against source-reviewed packages; 39 gate attestations rerun successfully. Additional combined review caught alphabetic-only supplier codes omitted by older digit filter. All nine conflicting rows withheld in the preview; source ZIP bytes unchanged.",
+  "rigging_namespace_migration": {
+    "old_source_prefix": "GWRG-",
+    "new_preview_prefix": "GWRIG26-",
+    "rows": 49,
+    "existing_reference_collisions": 10,
+    "reason": "The GWRG namespace already belongs to regulators; preserve all existing public identities. Source ZIP bytes unchanged. Retain source-to-preview references in build review."
+  }
 }

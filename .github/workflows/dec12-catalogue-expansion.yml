@@ -1,4 +1,4 @@
-name: December 12 audited catalogue expansion preview
+name: December 12 audited catalogue expansion preview (identity-safe)
 on:
   push:
     branches: [approved-storefront-preview-trigger]

@@ -97,6 +97,11 @@ for pin in S['pins']:
    ref=r['get wired sku'].strip()
    if ref in S['holds']:
     held.append(ref);continue
+   source_ref=ref
+   # Rigging source prefix was already used by earlier regulator products.
+   # Preserve prior identities; assign one new namespace to all 49 rigging rows.
+   if pin['path'].endswith('ASC_Rigging_Final_Import_Part1.zip'):
+    assert ref.startswith('GWRG-');ref='GWRIG26-'+ref.split('-',1)[1]
    code=norm(r['supplier sku']);assert code and code not in seen_codes,(ref,code)
    assert ref not in seen_refs,ref
    seen_codes.add(code);seen_refs.add(ref)
@@ -123,8 +128,9 @@ for pin in S['pins']:
    p={'publicSku':ref,'category':main,'subcategory':c['name'],'categoryId':c['id'],'title':title,'description':desc,'brand':brand,'specifications':{'Application':r['product application']},'fitment':{},'imageUrl':rel,'priceDisplay':display,'availabilityDisplay':'Price and stock availability to confirm','warranty':'Product specific warranty'}
    if r.get('catalogue fitment'):p['fitment']={'Catalogue application':r['catalogue fitment']}
    parts.append(p);new.append(p);quotes.append({'public_sku':sku,'reference':ref,'name':title,'display_price':price})
-   review.append({'reference':ref,'canonical_sku':sku,'category_id':c['id'],'main':main,'image':rel,'image_sha256':H(im),'display_price':price})
+   review.append({'reference':ref,'source_reference':source_ref,'canonical_sku':sku,'category_id':c['id'],'main':main,'image':rel,'image_sha256':H(im),'display_price':price})
 assert count==S['expected_source_rows']==1411 and len(held)==len(set(held))==9 and set(held)==set(S['holds'])
+assert sum(x['reference']!=x['source_reference'] for x in review)==49
 assert len(new)==S['expected_additions']==1402 and len(parts)==4509 and len(quotes)==len(mapping)==5128
 assert parts[:3107]==oldparts and quotes[:3726]==oldquotes
 assert len({p['publicSku'] for p in parts})==4509 and len({q['public_sku'] for q in quotes})==5128
