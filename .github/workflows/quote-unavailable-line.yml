@@ -1,0 +1,34 @@
+name: Unavailable quote line compatibility
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.github/workflows/quote-unavailable-line.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9ad4b0bfba6e1038f2cc78da4d85ca9c21263ffd
+          sparse-checkout: |
+            supabase/candidates/basket-quote-only-live.sql
+            supabase/candidates/basket-quote-unavailable-line-extension.sql
+            supabase/tests/basket-quote-only-live.test.mjs
+            supabase/functions/_shared
+            supabase/functions/basket-quote-only
+            assets/quotation-model.js
+            assets/quotation-model.test.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @electric-sql/pglite@0.3.14
+      - run: node supabase/tests/basket-quote-only-live.test.mjs
+      - run: node assets/quotation-model.test.mjs
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno test supabase/functions/_shared/basket-quote-only_test.ts
