@@ -1,0 +1,75 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const base=(process.env.TEST_BASE||'http://127.0.0.1:8766').replace(/\/$/,'');
+const report=JSON.parse(readFileSync('festive-review.json','utf8'));
+const policy=JSON.parse(readFileSync('festive-opening-deals.json','utf8'));
+assert.equal(report.count,224);
+const browser=await chromium.launch({headless:true});
+try{
+ const req=await browser.newContext();
+ const json=async path=>{const r=await req.request.get(base+'/'+path);assert.equal(r.status(),200,path);return r.json()};
+ const marker=await json('qa-build-result.json');
+ assert.equal(marker.festive_opening_deals.count,224);assert.equal(marker.festive_opening_deals.preview_only,true);
+ const parts=(await json('assets/new-parts-review.json')).records;
+ const audio=(await json('assets/audio-catalogue-primary-preview.json')).records;
+ const basket=await json('assets/gw-quotation-catalogue.json');
+ assert.equal(parts.length,3107);assert.equal(audio.length,619);assert.equal(basket.length,3726);
+ assert.equal(new Set(basket.map(p=>p.public_sku)).size,3726);
+ assert.equal(parts.filter(p=>p.promotion==='Festive Opening Deals').length,224);
+ assert.equal(basket.filter(p=>p.promotion==='Festive Opening Deals').length,224);
+ const byRef=new Map(parts.map(p=>[p.publicSku,p])), bySku=new Map(basket.map(p=>[p.public_sku,p]));
+ for(const r of report.records){
+   const p=byRef.get(r.reference), q=bySku.get(r.public_sku);
+   assert.equal(p.categoryId,r.category_id);assert.equal(p.imageUrl,r.image);
+   assert.equal(p.promotionPrice,r.price);assert.equal(p.promotionPrice,policy.prices[r.public_sku]);
+   assert.match(p.priceDisplay,/^FESTIVE OPENING DEALS \| R.+ incl\. VAT$/);
+   assert.equal(q.display_price,r.price*100);assert.equal(q.reference,r.reference);
+ }
+ // Verify every promoted product image remains byte-identical to the approved baseline.
+ for(let i=0;i<report.records.length;i+=12){
+   await Promise.all(report.records.slice(i,i+12).map(async r=>{
+      const x=await req.request.get(base+'/'+r.image,{timeout:30000});
+      assert.equal(x.status(),200,r.reference);
+      assert.equal(createHash('sha256').update(await x.body()).digest('hex'),r.image_sha256,r.reference);
+   }));
+ }
+ await req.close();
+ for(const width of [390,1440]){
+   const page=await browser.newPage({viewport:{width,height:900}});
+   const writes=[];
+   page.on('request',r=>{if(/supabase\.co/.test(r.url())&&!['GET','HEAD','OPTIONS'].includes(r.method()))writes.push(r.url())});
+   await page.route('https://ojytykqpvonxvepprgbh.supabase.co/**',r=>r.fulfill({status:200,contentType:'application/json',body:'[]'}));
+   await page.goto(base+'/owner-preview.html',{waitUntil:'domcontentloaded'});
+   const f=page.frameLocator('iframe').first();
+   await f.locator('#categoryGrid .rootCategoryLink').first().waitFor({timeout:30000});
+   assert.equal(await f.locator('#categoryGrid .rootCategoryLink').count(),11);
+   assert.equal(await f.locator('body').evaluate(()=>window.gwProducts.length),3726);
+   const sample=report.records[0];
+   await f.locator('body').evaluate((id)=>{location.href='index-new.html?ownerPreview=1&category='+encodeURIComponent(id)+'#shop'},sample.category_id);
+   await f.locator('article.product[data-id^="owner-parts-"]').first().waitFor({timeout:30000});
+   await f.locator('#searchInput').fill(sample.reference.replaceAll('-',''));
+   const card=f.locator('article.product[data-id="owner-parts-'+sample.reference+'"]');
+   await card.waitFor({timeout:30000});
+   await card.locator('.gwFestiveBadge').waitFor({timeout:10000});
+   assert.equal(await card.locator('.gwFestiveBadge').textContent(),'FESTIVE OPENING DEALS');
+   const price=await card.locator('[data-product-price],.productPrice').first().innerText();
+   assert.ok(price.includes('R'+sample.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})));
+   await card.locator('img').first().evaluate(img=>img.decode());
+   await f.locator('button.headerPartSearch').click();
+   await f.locator('#partSearchQuery').fill(sample.reference.replaceAll('-',''));
+   await f.locator('#partSearchResults [data-view-part]').first().click();
+   await f.locator('#productModal.open').waitFor();
+   await f.locator('#detailContent .gwFestiveBadge').waitFor({timeout:10000});
+   assert.ok((await f.locator('#detailContent').innerText()).includes(sample.reference));
+   await f.locator('body').evaluate(sku=>{location.href='quotation-basket.html?add='+encodeURIComponent(sku)},sample.public_sku);
+   await f.locator('#gwBasketRows .gwQuoteRow').first().waitFor({timeout:30000});
+   assert.ok((await f.locator('#gwBasketRows').innerText()).includes('FESTIVE OPENING DEALS'));
+   assert.equal(await f.locator('#gwBasketCount').innerText(),'1');
+   assert.deepEqual(writes,[]);
+   console.log('FESTIVE_CATEGORY_DETAIL_QUOTE_PASS',width,sample.reference);
+   await page.close();
+ }
+ console.log('ALL_FESTIVE_RECORDS_AND_IMAGE_HASHES_PASS',report.count);
+}finally{await browser.close()}
