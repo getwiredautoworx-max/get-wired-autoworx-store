@@ -1,0 +1,52 @@
+name: Check ordered ASC catalogue references in the existing preview
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.ordered-asc-preview-check']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read the verified preview catalogue
+        run: |
+          python3 - <<'PY'
+          import collections
+          import hashlib
+          import json
+          import re
+          from urllib.request import Request, urlopen
+
+          base = "https://02834900.get-wired-autoworx-store.pages.dev"
+          commit = "fc52106a74ff9cffe8ef4ac3c14d9d508a800822"
+          headers = {"Accept-Encoding": "identity", "Cache-Control": "no-cache",
+                     "User-Agent": "Get-Wired-release-verifier/1.0"}
+          def fetch(name):
+              with urlopen(Request(f"{base}/{name}?verify={commit}", headers=headers), timeout=35) as response:
+                  if not response.url.startswith(base + "/"):
+                      raise ValueError("Unexpected preview origin")
+                  return response.read()
+
+          marker = json.loads(fetch("qa-build-result.json"))
+          assert marker["commit"] == commit and marker["dec12_expansion"]["total"] == 5128
+          payload = fetch("assets/new-parts-review.json")
+          assert hashlib.sha256(payload).hexdigest() == marker["new_parts"]["catalogue_sha256"]
+          rows = json.loads(payload)["records"]
+          assert len(rows) == len({row["publicSku"] for row in rows}) == 4509
+          families = ["GWST", "GWCA", "GWAG", "GWAS", "GWSW", "GWAF", "GWCM", "GWFP", "GWWC", "GWLC"]
+          counts = collections.Counter(re.sub(r"-\d{3}$", "", row["publicSku"]) for row in rows)
+          a10 = sorted(row["publicSku"] for row in rows if re.fullmatch(r"GWST-\d{3}", row["publicSku"]))
+          result = {"commit": commit, "ordered_preview_counts": {name: counts[name] for name in families},
+                    "a10_present": a10}
+          with open("asc-preview-references.json", "w") as f:
+              json.dump(result, f, indent=2)
+          print("::notice::ASC_REFERENCE_CHECK " + json.dumps(result, separators=(",", ":")))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ordered-ASC-preview-references
+          path: asc-preview-references.json
+          if-no-files-found: error
+          retention-days: 14
