@@ -174,6 +174,16 @@ for c in created_roots:
  tile=BeautifulSoup('<div class="catWrap rootCategoryLink"><a class="catBtn catalogueLink"><span class="catArt"><img loading="lazy"></span><span class="catContent"><b></b><i>›</i></span></a></div>','html.parser').div
  tile.a['href']='preview-category.html?id='+c['id'];tile.img['src']=c['imageUrl'];tile.img['alt']=c['name']+' department illustration';tile.b.string=c['name'].upper();grid.append(tile)
 assert len(grid.select('.rootCategoryLink'))==13
+style=soup.new_tag('style',id='gw-readable-product-cards')
+style.string="""html body article.product[data-id]{background:#fff!important;color:#162f46!important}
+html body article.product[data-id] :is(p,small,.productBrand,.productFitment,.productSku){color:#354c60!important;opacity:1!important;font:500 14px/1.45 Arial,sans-serif!important;overflow-wrap:anywhere}
+html body article.product[data-id] :is(p.productDescription,[data-product-description]){color:#1b344a!important;font:400 15px/1.48 Arial,sans-serif!important;white-space:normal!important;max-height:none!important;height:auto!important;display:block!important;overflow:visible!important;margin:6px 0 9px!important}
+html body article.product[data-id] h3{color:#102b41!important;font-size:16px!important;line-height:1.3!important}
+html body article.product[data-id] .stockBadge.confirm{color:#874400!important;background:#fff3d6!important;font-size:13px!important}
+html body article.product[data-id] .prodImg{background:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;padding:6px!important}
+html body article.product[data-id] .prodImg img{width:100%!important;height:100%!important;min-height:0!important;min-width:0!important;object-fit:contain!important;object-position:center!important;transform:none!important}
+@media(max-width:600px){html body article.product[data-id] :is(p.productDescription,[data-product-description]){font-size:14px!important}html body article.product[data-id] .prodImg{height:145px!important}}"""
+soup.head.append(style)
 home.write_text(str(soup))
 # Existing unified nav is reused on every content page. No separate shop or route.
 for f in root.glob('*.html'):
