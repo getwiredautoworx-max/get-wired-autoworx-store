@@ -1,4 +1,4 @@
-name: December 12 catalogue expansion - quotation identity guard synchronized
+name: Catalogue preview - readable product cards and white photo frames
 on:
   push:
     branches: [approved-storefront-preview-trigger]
