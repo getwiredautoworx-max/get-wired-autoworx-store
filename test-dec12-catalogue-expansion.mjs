@@ -35,6 +35,18 @@ try{
   await p.waitForFunction(()=>window.gwProducts?.length===5128,{},{timeout:60000});
   const model=await p.evaluate(ref=>window.gwProducts.find(x=>x.public_sku===ref),sample.reference);assert.equal(model.category_id,sample.category_id);assert.equal(model.price,null);
   await p.locator('article.product[data-id^="owner-parts-"]').first().waitFor({timeout:30000});
+  const card=p.locator('article.product[data-id^="owner-parts-"]').first();
+  const desc=card.locator('.productDescription,[data-product-description]').first();
+  await desc.waitFor({timeout:10000});
+  const stats=await desc.evaluate(el=>{
+    const s=getComputedStyle(el), card=el.closest('article'), frame=card.querySelector('.prodImg'), img=frame.querySelector('img');
+    const a=frame.getBoundingClientRect(), b=img.getBoundingClientRect();
+    return {ink:s.color,opacity:s.opacity,size:parseFloat(s.fontSize),paper:getComputedStyle(card).backgroundColor,
+      fit:getComputedStyle(img).objectFit,inside:b.width>0&&b.height>0&&b.left>=a.left-1&&b.right<=a.right+1&&b.top>=a.top-1&&b.bottom<=a.bottom+1};
+  });
+  console.log('CARD_CHECK',width,stats);
+  assert.equal(stats.ink,'rgb(27, 52, 74)');assert.equal(stats.paper,'rgb(255, 255, 255)');
+  assert.equal(stats.opacity,'1');assert.ok(stats.size>=14);assert.equal(stats.fit,'contain');assert.ok(stats.inside);
   await p.locator('.gwUnifiedSearch:visible').first().click();
   await p.locator('#partSearchQuery').fill(sample.reference.replaceAll('-',''));
   await p.locator('#partSearchResults [data-view-part]').first().click();
