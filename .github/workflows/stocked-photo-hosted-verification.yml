@@ -1,0 +1,47 @@
+name: Verify the existing recovered-photo preview
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.stocked-photo-hosted-verification']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .stocked-photo-hosted-verification
+            tests/stocked-photo-corrections.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49085179560
+          artifact-ids: 16663773934
+          github-token: ${{ github.token }}
+          path: verified-release
+          merge-multiple: true
+      - name: Verify the immutable site and working alias without republishing
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          npx playwright install chromium
+          cp verified-release/stocked-photo-corrections.json .
+          expected=$(jq -r .commit stocked-photo-corrections.json)
+          for endpoint in "$(cat .stocked-photo-hosted-verification)" https://approved-storefront-preview.get-wired-autoworx-store.pages.dev; do
+            curl --retry 5 --retry-all-errors -fsS -H 'Cache-Control: no-cache' "$endpoint/qa-build-result.json?verify=$expected" >/tmp/hosted-photo-marker.json
+            actual=$(jq -r .commit /tmp/hosted-photo-marker.json)
+            if test "$actual" != "$expected"; then
+              printf '::error::Hosted marker %s at %s differs from expected %s\n' "$actual" "$endpoint" "$expected"
+              exit 1
+            fi
+            if ! TEST_BASE="$endpoint" node tests/stocked-photo-corrections.mjs >/tmp/gw-photo-hosted.log 2>&1; then
+              cat /tmp/gw-photo-hosted.log
+              sed -n '1,15{s/^/::error::/;p;}' /tmp/gw-photo-hosted.log
+              exit 1
+            fi
+            cat /tmp/gw-photo-hosted.log
+          done
