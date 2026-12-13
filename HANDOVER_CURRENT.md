@@ -3612,3 +3612,34 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Scheduled cadence is not reliable: latest relevant schedule events are 49034900593 (22:32Z failure), 49031820006 (22:01Z failure), 49007176036 (18:00Z success), then 48938310334 (05:50Z failure). Large gaps and mixed results; do not claim controller reliability.
 - Latest successful catalogue expansion push run [49000359380](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/49000359380) is not a scheduled run and is not release evidence. No preview readiness, source parity, payment readiness, production release, or audio completion inferred.
 - Next action: investigate the exact source mismatch and browser 404/navigation failures on current main, then run a permitted non-production exact-SHA preview deployment and desktop/mobile hosted verification. Keep production HOLD; no live writes, payment changes, DNS/Axxess changes, release-credit spend, branch creation or product enrichment by this monitor.
+
+
+## ASC DAILY MONITOR — 2026-12-13 09:14 SAST
+
+### Authority and comparison
+- Read order followed: `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` first, then `HANDOVER_CURRENT.md`, then `MASTER_EXECUTION_HANDOVER.md`, current task queue, current-main recursive tree, ASC policy/manifest evidence, PR search and exact-head Actions evidence. No ASC Buyers Guides were used.
+- Repository remains public; canonical branch is `main`, inspected at `9dd524fa4869cb790b315c041e0757fd4abf988c` (13 Dec 06:21:54 UTC). Compared with the prior 12 Dec checkpoint `5e055c8bf814b4bcfc24210248f515f86863cd4f`, current main contains several owner-upload commits for ASC ZIP packages plus a documentation-only storefront recovery checkpoint. No current-head push or schedule Actions runs; open PR search returned 0.
+- Important scope: the 10 Dec ASC reset superseded the historical 978-row dataset. Do not reuse it as the new intake baseline. The later 10 Dec owner-approved ASC Revision 2 manifest and the newly uploaded source packages are distinct, newer evidence. Exclude all Buyer’s Guide/December-January work in MASTER sections 51–54 from this six-catalogue report.
+
+### Six requested catalogue groups — current evidence
+- Latest recorded filtered candidate counts remain Aerials 77; Sensors 97; Switches 333; Globes 155; Car Mats 98; Fuel Pumps 122 (882 total). These are working candidate counts from the 12 Dec master checkpoint, not a fresh independently re-counted six-catalogue extraction today.
+- Current main contains corresponding source ZIP packages for Aerials, Automotive Sensors, Automotive Switches Revision 2 (four parts), Automotive Globes, filtered Car Mats (two parts) and Fuel Pumps Revision 2 (two parts). The original six approved PDFs are not present in the current tree; ZIP presence alone does not establish source-PDF completeness or exact workbook/image verification.
+- A distinct owner-approved Revision 2 public manifest at `releases/asc-revision2/public-manifest.json` was fetched and parsed: 354 records / 354 unique public IDs, comprising Car Aerials 77, Automotive Globes 155 and Fuel Pumps 122; 11 additional records are withheld. All 354 have non-empty title, description, a specifications object, image path and image SHA256, and exact ASC quote wording. 149 have non-empty compatible-vehicle arrays; the other 205 have none recorded. This is manifest-field completeness only, not proof that all technical values or fitments were independently source-validated, nor human visual acceptance. No supplier/SKU strings were detected in the public manifest rows.
+- The 354-row manifest covers only three of the six requested groups. Sensors (97), Switches (333) and Car Mats (98) remain working candidate counts without equivalent current-manifest counts established in this check. Do not sum 354 and 882; the manifest is a subset/representation of the same newer intake, not an additive population.
+
+### Editorial, fitment and image status
+- New Revision 2 manifest: 354/354 titles and descriptions populated; 354/354 specifications objects populated (technical-value correctness still requires source review); 149/354 have compatible-vehicle entries, 205/354 have none recorded. No evidence here supports claiming full fitment coverage or approval.
+- Image metadata: 354/354 image paths and hashes present. The manifest does not itself prove original ASC watermark removal, external caption removal, exact visual model match, or owner acceptance of the required 50-sample pilot. Fresh 50-sample acceptance remains NOT EVIDENCED.
+- The historical 978-row register, 50-title pilot, 42 fitment transcriptions and 0 technical-spec transcription belong to the superseded pre-reset intake and are not carried forward as new-intake completion figures.
+
+### QA, publication and release controls
+- Exact-head Actions lookup for current main `9dd524fa...`: no push or schedule runs returned. No fresh six-catalogue exact-head QA is evidenced. Open PRs: 0.
+- Existing Revision 2 manifest is a review/release artifact, not evidence of published/live customer listings. The 23 Nov owner instruction to remove all customer-facing product stock remains controlling; customer-facing product arrays stay empty until explicitly reauthorised. No products are declared published by this monitor.
+- All manifest rows use exact wording `Price On Request due to Limited Stock and Availability`; no numeric price or stock was inferred. Supplier identity/internal source SKUs are not exposed in the manifest records inspected.
+
+### Exceptions and next actions
+- Reconcile the six package revisions and exact source pins against their owner-approved intake records; obtain/verify the original approved PDFs where required. Independently recount workbook rows and physical catalogue cards for all six groups.
+- Complete source-linked title/description and technical-spec verification, then verify fitments only where explicitly supported. Separate verified records, OCR candidates and unresolved exceptions.
+- Run the complete 50-image treatment/visual acceptance workflow: remove original ASC watermark, apply Get Wired watermark, remove external catalogue-description text, and verify exact product/model image. Image hashes alone are insufficient.
+- Run deterministic six-group QA on a single exact candidate SHA. Keep all outputs review-only/DO NOT IMPORT and customer-facing arrays empty.
+- This monitor changed only `HANDOVER_CURRENT.md`. No product/source ZIP, PR, branch, workflow, customer-facing payload, live data, deployment, Axxess upload, supplier activation or Cloudflare-credit state was changed. Production remains **HOLD**.
