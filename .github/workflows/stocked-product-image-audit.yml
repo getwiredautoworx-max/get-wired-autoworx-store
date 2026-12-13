@@ -1,0 +1,53 @@
+name: Audit exact stocked product photos
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.stocked-product-image-audit']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: stocked-product-image-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .stocked-product-image-audit
+            scripts/audit-stocked-product-images.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49081640085
+          artifact-ids: 16662587648
+          github-token: ${{ github.token }}
+          path: exact-release
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect product identities and image files
+        run: |
+          set -euo pipefail
+          pip install pillow
+          manifest=$(find exact-release -name release-manifest.json -type f)
+          test -f "$manifest"
+          expected=$(cat .stocked-product-image-audit)
+          if ! python scripts/audit-stocked-product-images.py "$(dirname "$manifest")" image-audit --commit "$expected" >/tmp/image-audit-result.log 2>&1; then
+            cat /tmp/image-audit-result.log
+            printf '::error::%s\n' "$(tail -n 1 /tmp/image-audit-result.log)"
+            exit 1
+          fi
+          cat /tmp/image-audit-result.log
+          printf '::notice::%s\n' "$(cat /tmp/image-audit-result.log)"
+          cat image-audit/image-audit-summary.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stocked-product-image-register
+          path: image-audit/
+          if-no-files-found: error
+          retention-days: 14
