@@ -154,6 +154,15 @@ for c in cats:
   for key in ('name','parent_id','slug'):
    assert c.get(key)==old.get(key)
   if old.get('imageUrl'):assert c['imageUrl']==old['imageUrl']
+# Remove the supplier suffix from the two verified water bags in both customer views.
+for ref,colour in [('GWMT-079','Blue'),('GWMT-080','Orange')]:
+ i,= [i for i,row in enumerate(parts) if row['publicSku']==ref]
+ j,= [j for j,row in enumerate(quotes) if row['public_sku']==mapping[ref]]
+ label=f'Waterproof Bag 10L {colour}'
+ for value in (parts[i]['title'],parts[i]['description'],quotes[j]['name']):
+  assert ' '.join(value.casefold().split()) in (label.casefold(),label.casefold()+' asc marine'),ref
+ parts[i]=dict(parts[i],title=label,description=f'{colour} waterproof bag with a 10L capacity.')
+ quotes[j]=dict(quotes[j],name=label)
 pp.write_text(dump(data));qp.write_text(dump(quotes));tree.write_text(dump(tax))
 entry.write_text(oldentry[:match.start(1)]+dump(mapping)+oldentry[match.end(1):])
 # Bind quotation UI's exact catalogue completeness guard to the new release.
