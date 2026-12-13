@@ -20,8 +20,10 @@ class IntakeTest(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory();self.p=Path(self.tmp.name)/'catalogue.zip';self.review=Path(self.tmp.name)/'review.json'
         self.row=['GWX-001','S-1','Fixture','Part','Accurate fixture','Electrical connection','Auto Electrical Spares','Terminals','1','GWX-001.png','Passed','To be confirmed','To be confirmed','Approved']
     def tearDown(self):self.tmp.cleanup()
-    def write(self,rows=None,opaque=False,wrong_size=False,unsafe=False):
-        image=Image.new('RGB' if opaque else 'RGBA',(400,400) if wrong_size else (800,800),'white' if opaque else (0,0,0,0));ImageDraw.Draw(image).rectangle((50,50,300,300),fill='red');out=io.BytesIO();image.save(out,format='PNG');raw=out.getvalue();self.digest=hashlib.sha256(raw).hexdigest()
+    def write(self,rows=None,opaque=False,wrong_size=False,unsafe=False,blank=False):
+        image=Image.new('RGB' if opaque else 'RGBA',(400,400) if wrong_size else (800,800),'white' if opaque else (0,0,0,0))
+        if not blank:ImageDraw.Draw(image).rectangle((50,50,300,300),fill='red')
+        out=io.BytesIO();image.save(out,format='PNG');raw=out.getvalue();self.digest=hashlib.sha256(raw).hexdigest()
         with zipfile.ZipFile(self.p,'w') as z:
             z.writestr('Catalogue.xlsx',xlsx(rows if rows is not None else [self.row]))
             z.writestr('images/GWX-001.png',raw)
@@ -41,8 +43,13 @@ class IntakeTest(unittest.TestCase):
         self.write();review={'package_sha256':hashlib.sha256(self.p.read_bytes()).hexdigest(),'reviewer':'Test fixture','products':{'GWX-001':{'image_sha256':self.digest,**{x:True for x in VISUAL_FIELDS},'accessories_not_included':True}}}
         self.review.write_text(json.dumps(review));self.assertEqual(audit(self.p,self.review)['status'],'REJECTED')
         self.row[4]+='. Accessories pictured are not included.';self.write();review['package_sha256']=hashlib.sha256(self.p.read_bytes()).hexdigest();self.review.write_text(json.dumps(review));self.assertEqual(audit(self.p,self.review)['status'],'INDEPENDENT_REVIEW_ATTESTED')
-    def test_no_transparency(self):
-        self.write(opaque=True);self.assertEqual(audit(self.p)['status'],'REJECTED')
+    def test_opaque_white_background_requires_visual_review(self):
+        self.write(opaque=True);r=audit(self.p);self.assertEqual(r['status'],'STRUCTURAL_PASS_VISUAL_REVIEW_REQUIRED',r)
+    def test_blank_photo(self):
+        for opaque in (True,False):
+            with self.subTest(opaque=opaque):
+                self.write(opaque=opaque,blank=True)
+                self.assertEqual(audit(self.p)['status'],'REJECTED')
     def test_wrong_size(self):
         self.write(wrong_size=True);self.assertEqual(audit(self.p)['status'],'REJECTED')
     def test_unsafe_path(self):

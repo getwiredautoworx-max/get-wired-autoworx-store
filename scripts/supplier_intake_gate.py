@@ -3,7 +3,39 @@
 import argparse, collections, csv, hashlib, io, json, posixpath, re, sys, zipfile
 from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree as ET
-from PIL import Image
+from asc_photo_validation import load_product_photo
+
+def check_photo(im,sku,errors,warnings):
+    """Check the file only. Human review of this exact digest is still required."""
+    rgba=im.convert('RGBA')
+    alpha=rgba.getchannel('A')
+    lo,hi=alpha.getextrema()
+    if hi!=255:
+        errors.append(sku+': no opaque product')
+        return
+    if lo==255:
+        # Permit white paper, including light JPEG noise around the edges.
+        rgb=im.convert('RGB')
+        w,h=rgb.size
+        border=[rgb.getpixel((x,y)) for x in range(w) for y in (0,h-1)]
+        border.extend(rgb.getpixel((x,y)) for y in range(h) for x in (0,w-1))
+        if sum(min(px)>=240 for px in border)<.97*len(border):
+            errors.append(sku+': opaque background needs a clean white margin')
+            return
+        mask=rgb.convert('L').point(lambda v: 255 if v<235 else 0)
+        box=mask.getbbox()
+        if not box or mask.histogram()[255]<100:
+            errors.append(sku+': empty or indistinct white image')
+            return
+    elif lo==0:
+        box=alpha.getbbox()
+    else:
+        errors.append(sku+': partial background opacity')
+        return
+    if 0 in box[:2] or box[2]==im.width or box[3]==im.height:
+        warnings.append(sku+': inspect edge contact and complete product')
+
+
 
 MAX_ZIP=24_000_000
 MAX_EXPANDED=200_000_000
@@ -112,15 +144,9 @@ def audit(path,review_path=None):
                     shared.update((sku,image_sha[digest]));warnings.append(sku+': shared image requires original-source variant verification')
                 image_sha[digest]=sku
                 try:
-                    with Image.open(io.BytesIO(b)) as im:
-                        im.load()
-                        if im.format!='PNG' or im.size!=(800,800):errors.append(sku+': expected actual 800x800 PNG')
-                        if 'A' not in im.getbands() and 'transparency' not in im.info:errors.append(sku+': no alpha transparency')
-                        else:
-                            alpha=im.convert('RGBA').getchannel('A');lo,hi=alpha.getextrema();box=alpha.getbbox()
-                            if lo!=0 or hi!=255 or not box:errors.append(sku+': image lacks usable transparent background and opaque product')
-                            elif any(x==0 for x in box[:2]) or box[2]==800 or box[3]==800:warnings.append(sku+': touches canvas edge; assess commercial suitability and completeness')
-                except Exception:errors.append(sku+': image cannot be decoded')
+                    with load_product_photo(b,'PNG',sku) as im:
+                        check_photo(im,sku,errors,warnings)
+                except ValueError as exc:errors.append(str(exc))
             if set(images)-used:errors.append(f'{len(set(images)-used)} unreferenced product images')
             for n in ('QA_Report.txt','manifest.csv'):
                 if join(n) not in names:errors.append('Missing '+n)

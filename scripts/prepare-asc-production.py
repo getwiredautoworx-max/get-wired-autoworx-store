@@ -5,8 +5,7 @@ from decimal import Decimal
 from pathlib import Path
 from urllib.request import Request,urlopen
 import hashlib,json,re,sys,uuid,zipfile
-from PIL import Image
-import io
+from asc_photo_validation import load_product_photo
 
 BASE='https://238897a5.get-wired-autoworx-store.pages.dev'
 EXPECTED_SHA='1b74717c443686ae41caf32fd112f291f4e2ce412f86160d8cabd646a0ef9fa4'
@@ -39,10 +38,7 @@ def item(p):
     assert p['title'] and p['description']
     public_sku='GW-'+hashlib.sha256(('GWA-ASC-REV2:'+ref).encode()).hexdigest()[:8].upper()
     image=get(BASE+'/'+p['imageUrl'])
-    with Image.open(io.BytesIO(image)) as im:
-        assert im.size==(800,800) and im.format=='WEBP'
-        assert im.convert('RGBA').getchannel('A').getextrema()==(0,255)
-        im.verify()
+    load_product_photo(image, 'WEBP', ref).close()
     path=dest/(public_sku+'.webp')
     if path.exists():assert path.read_bytes()==image, 'Existing image collision'
     path.write_bytes(image)

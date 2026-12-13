@@ -5,6 +5,8 @@ on:
     paths:
       - scripts/supplier_intake_gate.py
       - scripts/test_supplier_intake_gate.py
+      - scripts/asc_photo_validation.py
+      - scripts/test_asc_photo_validation.py
       - .github/workflows/supplier-intake-gate.yml
 permissions:
   contents: read
@@ -18,6 +20,9 @@ jobs:
           sparse-checkout: |
             scripts/supplier_intake_gate.py
             scripts/test_supplier_intake_gate.py
+            scripts/asc_photo_validation.py
+            scripts/test_asc_photo_validation.py
           sparse-checkout-cone-mode: false
       - run: pip install pillow==11.3.0
       - run: python -m unittest discover -s scripts -p test_supplier_intake_gate.py -v
+      - run: python -m unittest discover -s scripts -p test_asc_photo_validation.py -v
