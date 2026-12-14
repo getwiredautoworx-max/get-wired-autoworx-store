@@ -1,0 +1,86 @@
+name: Verify and publish ordered Aerials photo corrections
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.ordered-aerials-photo-corrections']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    env:
+      BASELINE_COMMIT: 152713ccfd6a9552e631a4d8703a0d3b6e62f177
+      PHOTO_REVIEW: stocked-photo-corrections.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            assets/catalogue-photo-corrections/aerials/
+            scripts/apply-reviewed-catalogue-photos.py
+            tests/reviewed-aerials-photos.mjs
+            package-expanded-store.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49225854932
+          artifact-ids: 16723165878
+          github-token: ${{ github.token }}
+          path: exact-release
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify prior release and replace the two reviewed Aerials photos
+        run: |
+          set -euo pipefail
+          pip install pillow
+          manifest=$(find exact-release -name release-manifest.json -type f)
+          test -f "$manifest"
+          if ! python scripts/apply-reviewed-catalogue-photos.py "$(dirname "$manifest")" stocked-preview "$GITHUB_SHA" "$BASELINE_COMMIT" assets/catalogue-photo-corrections/aerials > /tmp/gw-aerials-build.log 2>&1; then
+            cat /tmp/gw-aerials-build.log
+            tail -1 /tmp/gw-aerials-build.log | sed 's/^/::error::/'
+            exit 1
+          fi
+          cat /tmp/gw-aerials-build.log
+      - name: Verify photos, catalogue search, details and quotation on desktop and mobile
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview > /tmp/gw-aerials-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node tests/reviewed-aerials-photos.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Axxess-ordered-Aerials-photo-review
+          path: |
+            release-output/
+            stocked-photo-corrections.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Deploy to the existing working preview
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ github.token }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+      - name: Verify both deployed preview endpoints
+        env:
+          TEST_BASE: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          set -euo pipefail
+          test -n "$TEST_BASE"
+          npm install --no-save playwright
+          node tests/reviewed-aerials-photos.mjs
+          TEST_BASE=https://approved-storefront-preview.get-wired-autoworx-store.pages.dev node tests/reviewed-aerials-photos.mjs
