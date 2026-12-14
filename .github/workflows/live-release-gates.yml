@@ -39,40 +39,70 @@ jobs:
           set -euo pipefail
           base="https://www.getwiredauto.co.za"
           failed=0
-          for path in / /index.html /store.html /category.html /checkout-v2.html /terms-and-conditions.html /returns-refunds.html /assets/category-tree.json; do
-            if [ "$path" = "/" ]; then safe="home"; else safe="${path#/}"; safe="${safe//\//_}"; safe="${safe//./_}"; fi
-            code="$(curl --retry 2 --retry-all-errors --retry-delay 2 -sS -L --connect-timeout 10 --max-time 45 -o "/tmp/live-$safe" -w '%{http_code}' "$base$path")"
-            printf 'LIVE_HTTP %s %s\n' "$path" "$code"
-            if [ "$code" != "200" ]; then echo "FAIL: $path returned $code"; failed=1; fi
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          {
+            echo '## Public storefront route checks'
+            echo '| Route | HTTP | Transport result |'
+            echo '| --- | --- | --- |'
+          } >> "$GITHUB_STEP_SUMMARY"
+          declare -A status
+          for path in / /index.html /store.html /category.html /checkout-v2.html /terms-and-conditions.html /returns-refunds.html /assets/category-tree.json /VERSION.txt; do
+            file="$work/${path//\//_}"
+            rc=0
+            code="$(curl --retry 2 --retry-all-errors --retry-delay 2 -sS -L --connect-timeout 10 --max-time 45 -o "$file" -w '%{http_code}' "$base$path" 2>/dev/null)" || rc=$?
+            case "$rc" in
+              0) transport="HTTP response" ;;
+              35|51|58|59|60|66|77|80|82|83|90|91) transport="TLS failure (curl $rc)" ;;
+              *) transport="Request failure (curl $rc)" ;;
+            esac
+            status["$path"]="$code:$rc"
+            printf '| `%s` | %s | %s |\n' "$path" "${code:-unavailable}" "$transport" >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$path" != "/VERSION.txt" && "${status[$path]}" != "200:0" ]]; then failed=1; fi
           done
-          grep -Eiq "Get Wired AutoWorx" /tmp/live-home
-          jq -e 'type == "array" or type == "object"' /tmp/live-assets_category-tree_json >/dev/null || { echo "FAIL: category tree is not valid JSON"; failed=1; }
-          if [ -s VERSION.txt ]; then
-            remote_code="$(curl --retry 1 --retry-all-errors --retry-delay 1 -sS -L --connect-timeout 10 --max-time 30 -o /tmp/live-version -w '%{http_code}' "$base/VERSION.txt" || true)"
-            if [ "$remote_code" = "200" ] && cmp -s VERSION.txt /tmp/live-version; then
-              echo "LEGACY_VERSION_MARKER_MATCH=true (marker equality is not a commit identity)"
-              echo "legacy_version_marker_match=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "LEGACY_VERSION_MARKER_MATCH=false (live marker missing or differs from repository VERSION.txt)"
-              echo "legacy_version_marker_match=false" >> "$GITHUB_OUTPUT"
-            fi
-          else
-            echo "LEGACY_VERSION_MARKER_MATCH=unknown (repository VERSION.txt missing)"
-            echo "legacy_version_marker_match=unknown" >> "$GITHUB_OUTPUT"
+          if ! grep -Eiq 'Get Wired AutoWorx' "$work/_"; then
+            echo '- Homepage content check failed.' >> "$GITHUB_STEP_SUMMARY"
+            failed=1
           fi
+          if ! jq -e 'type == "array" or type == "object"' "$work/_assets_category-tree.json" >/dev/null 2>&1; then
+            echo '- Category snapshot JSON check failed.' >> "$GITHUB_STEP_SUMMARY"
+            failed=1
+          fi
+          {
+            echo
+            echo '| Repository path | Repository SHA-256 | Public SHA-256 | Comparison |'
+            echo '| --- | --- | --- | --- |'
+          } >> "$GITHUB_STEP_SUMMARY"
           source_match=true
-          for spec in "index.html:/tmp/live-index_html" "store.html:/tmp/live-store_html" "category.html:/tmp/live-category_html" "checkout-v2.html:/tmp/live-checkout-v2_html" "assets/category-tree.json:/tmp/live-assets_category-tree_json"; do
-            local_file="${spec%%:*}"
-            remote_file="${spec#*:}"
-            if [ -s "$remote_file" ] && cmp -s "$local_file" "$remote_file"; then
-              echo "LIVE_SOURCE_HASH_MATCH=true $local_file"
-            else
-              echo "LIVE_SOURCE_HASH_MATCH=false $local_file"
+          version=unknown
+          for local_file in index.html store.html category.html checkout-v2.html assets/category-tree.json VERSION.txt; do
+            path="/$local_file"
+            remote_file="$work/${path//\//_}"
+            local_hash=unavailable
+            remote_hash=unavailable
+            result=unavailable
+            if [[ -f "$local_file" ]]; then local_hash="$(sha256sum < "$local_file" | cut -d ' ' -f 1)"; fi
+            if [[ "${status[$path]}" == "200:0" && -f "$remote_file" ]]; then
+              remote_hash="$(sha256sum < "$remote_file" | cut -d ' ' -f 1)"
+              if [[ "$local_hash" == "$remote_hash" ]]; then
+                result=match
+              elif [[ "$local_hash" != unavailable ]]; then
+                result="byte mismatch"
+              fi
+            fi
+            printf '| `%s` | `%s` | `%s` | %s |\n' "$local_file" "$local_hash" "$remote_hash" "$result" >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$local_file" == VERSION.txt ]]; then
+              if [[ -s "$local_file" ]]; then
+                version=false
+                if [[ "$result" == match ]]; then version=true; fi
+              fi
+            elif [[ "$result" != match ]]; then
               source_match=false
             fi
           done
+          echo "legacy_version_marker_match=$version" >> "$GITHUB_OUTPUT"
           echo "source_match=$source_match" >> "$GITHUB_OUTPUT"
-          echo "LIVE_HTTP_CHECK_FAILED=$failed"
+          echo "- HTTP and content gate failed: $failed. Exact source match: $source_match. Legacy marker equality: $version." >> "$GITHUB_STEP_SUMMARY"
           test "$failed" -eq 0
 
       - name: Install Playwright and Chromium
