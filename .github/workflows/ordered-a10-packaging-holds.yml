@@ -1,0 +1,81 @@
+name: Verify and publish ordered A10 packaging holds
+on:
+  push:
+    branches: [approved-storefront-preview-trigger]
+    paths: ['.ordered-a10-packaging-holds']
+permissions:
+  contents: read
+  actions: read
+  deployments: write
+concurrency:
+  group: approved-storefront-preview
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/apply-ordered-a10-packaging-holds.py
+            tests/ordered-a10-packaging-preview.mjs
+            package-expanded-store.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49088797439
+          artifact-ids: 16665596229
+          github-token: ${{ github.token }}
+          path: exact-release
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the release and apply the six packaging holds
+        run: |
+          set -euo pipefail
+          manifest=$(find exact-release -name release-manifest.json -type f)
+          test -f "$manifest"
+          if ! python scripts/apply-ordered-a10-packaging-holds.py "$(dirname "$manifest")" stocked-preview "$GITHUB_SHA" > /tmp/gw-a10-build.log 2>&1; then
+            cat /tmp/gw-a10-build.log
+            tail -1 /tmp/gw-a10-build.log | sed 's/^/::error::/'
+            exit 1
+          fi
+          cat /tmp/gw-a10-build.log
+      - name: Verify desktop and mobile listings and quotation baskets
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright
+          npx playwright install chromium
+          python -m http.server 8766 --bind 127.0.0.1 --directory stocked-preview > /tmp/gw-a10-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8766/ >/dev/null
+          node tests/ordered-a10-packaging-preview.mjs
+      - run: python package-expanded-store.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Axxess-ordered-A10-packaging-review
+          path: |
+            release-output/
+            stocked-a10-packaging-review.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Deploy to the existing working preview
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ github.token }}
+          command: pages deploy stocked-preview --project-name=get-wired-autoworx-store --branch=approved-storefront-preview
+      - name: Verify both deployed preview endpoints
+        env:
+          TEST_BASE: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          set -euo pipefail
+          test -n "$TEST_BASE"
+          npm install --no-save playwright
+          node tests/ordered-a10-packaging-preview.mjs
+          TEST_BASE=https://approved-storefront-preview.get-wired-autoworx-store.pages.dev node tests/ordered-a10-packaging-preview.mjs
