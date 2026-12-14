@@ -3656,3 +3656,31 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Audio OneNav branch `work/audio-one-nav-current-main-2026-11-11` currently compares 24 commits ahead / 909 behind main (diverged; merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`). It remains untouched; the separate enabled audio worker is sole editor. Do not merge/rebase wholesale. Its divergence has increased substantially since the prior recorded 24/78 comparison.
 - No schedule-triggered workflow runs were returned for current main SHA. Push-triggered success is not evidence of scheduled-controller reliability. No workflow was rerun.
 - Next action: use the latest Live Release Gates step summary to identify the individual static files whose served SHA-256 differs, then reconcile only through the existing authorised deployment path and repeat exact-head non-production/browser checks. Preserve the working-preview pass separately. Production remains **HOLD**; no production deploy, Axxess, DNS, payment, database/catalogue/price/stock/active-flag writes, branch creation or release-credit spend was performed.
+
+
+## ASC daily monitor — 14 December 2026, 09:19 SAST
+
+### Authority and comparison
+- Read order: `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` first, then `HANDOVER_CURRENT.md`, then the ASC README, Revision 2 manifest, current-main recursive tree, PR state and relevant Actions runs. No ASC Buyers Guides were used.
+- Current main commit remains `891c2b49ca4180d4c8bd579a8f5a7c21e3d545c2` per the prior 08:41 checkpoint; recursive tree SHA is `976ae6e8fd8236bb612fa660be904b5ae01fdaa7`. No push/schedule workflow runs were associated with the current tree SHA. Open PR count remains 0. The 10 Dec reset in `suppliers/ASC/README.md` still says previous ASC catalogues, product records, images and pilots must not be reused; only newly supplied files are admissible.
+
+### Six requested catalogues
+- Latest recorded candidate counts remain Aerials 77, Sensors 97, Switches 333, Globes 155, Car Mats 98, Fuel Pumps 122 (882 provisional). No new six-catalogue recount or six-group editorial QA was evidenced today. These are not verified/approved product counts.
+- The current `releases/asc-revision2/public-manifest.json` was fetched and parsed again: 354 records / 354 unique public IDs, 11 withheld; Aerials 77, Automotive Globes 155, Fuel Pumps 122. All 354 have title, description, specifications object, image path/hash and exact ASC quote wording. 149 contain fitment entries; 205 have no fitment entries. This is populated-field evidence, not source correctness or editorial approval. It is a subset of the 882 candidates, not an additional population. Sensors, Switches and Car Mats still have no equivalent verified manifest counts established in this check.
+
+### New Aerials image-correction evidence — separate from six-catalogue verification
+- A new commit `d599e9c7e962bff54401226b15ffb405be76e4de` ("Restore two complete Aerials product photographs from the verified original") was pushed to `approved-storefront-preview-trigger`, not main. It adds two reviewed photo assets and a dedicated workflow/test.
+- Run [49226243083](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/49226243083) completed SUCCESS. All workflow steps passed: prior release validation, replacement of two Aerials photos, desktop/mobile browser checks, package build, artifact upload, deployment to the existing working preview, and both deployed endpoint checks. Artifact [16723386526](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/49226243083/artifacts/16723386526) contains the review package (715,536,973 bytes; expires 28 Dec 2026).
+- The test checks the two exact product references, changed image hashes, image dimensions/display containment, exact listing/quote identity, desktop 1440px and mobile 390px, no browser errors and no HTTP writes. This is a successful two-photo correction on a non-main working-preview branch, not a six-catalogue verification run, not a 50-sample pilot, and not production publication.
+- The test does not establish the full requested image treatment (original ASC watermark removal, Get Wired watermark application, external catalogue-caption removal and human visual approval). Do not count these two as accepted 50-sample workflow images without that evidence.
+
+### Current-main release QA and controls
+- Main's 14 Dec push runs: Cloudflare Pages Public Package QA [49225940621](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/49225940621) SUCCESS; Public SKU Exposure Audit [49225940736](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/49225940736) SUCCESS; Store Production QA [49225940637](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/49225940637) FAILED on missing canonical homepage marker `data-storefront-mode="buttons-only"`; Live Release Gates [49225940757](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/49225940757) FAILED because live static source parity is false. These are storefront/release checks, not ASC catalogue QA. Production remains HOLD.
+- No PRs merged/created, no production deployment, Axxess upload, live catalogue/price/stock/active-flag write, customer-facing payload change, supplier activation or Cloudflare credit expenditure was performed by this monitor. The Aerials run deployed only to the existing non-production working preview.
+
+### Next actions
+- Continue from the 10 Dec clean-intake authority; do not revive the historical 978-card baseline or Buyers Guide work.
+- Reconcile all six newly supplied source package revisions/pins and establish independent counts for all six. Produce equivalent source-backed manifests for Sensors, Switches and Car Mats.
+- Verify title/description, fitment and technical specifications against the approved catalogue source, separating verified rows, OCR candidates and unresolved exceptions.
+- Complete the 50-image treatment and visual acceptance gate; the two Aerials photo corrections are a narrow successful repair only.
+- Run deterministic six-group QA on one exact candidate SHA. Preserve all candidates as DO NOT IMPORT/review-only and retain exact price wording: "Price On Request due to Limited Stock and Availability".
