@@ -3697,3 +3697,35 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - The previously recorded OneNav branch `work/audio-one-nav-current-main-2026-11-11` was not present in the returned first-page branch inventory (100 branches). No exact new audio-worker head or comparison could be established in this check. The separate enabled audio worker remains sole editor; this monitor did not modify audio data or attempt integration. Reconcile branch existence/worker status before any future integration recommendation.
 - No workflow was rerun. No deployment, Axxess upload, DNS/payment change, live database/catalogue/price/stock/active-flag write, supplier activation or release-credit spend occurred. Production remains **HOLD**.
 - Next action: diagnose why the public root now returns 404 and why the expected “Auto Electrical” content is absent on both viewports; identify the 404 asset/resource from browser evidence, then verify only through the existing authorised non-production preview path on the exact repaired SHA. Run current-head route/source-parity and desktop/mobile tests after repair. Do not publish/deploy production or alter live data without explicit owner approval.
+
+
+## ASC daily monitor — 15 December 2026, 09:15 SAST
+
+### Authority and comparison
+- Read order followed: `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` first, then `HANDOVER_CURRENT.md`, then current ASC README/manifest and PR/Actions evidence. No ASC Buyers Guides used.
+- Task-start checkpoint: preserve current source state; monitor only; no product/source changes authorised or made.
+- Current handover's latest ASC checkpoint is 14 Dec. Current canonical main remains `891c2b49ca4180d4c8bd579a8f5a7c21e3d545c2` per the handover. Current Revision 2 manifest blob SHA `e075e329529cc509dd9e21254ce768d19d04393b`.
+- Open PR search returned no open PRs. PR #199 (the 978-row historical package integration) is closed/merged and is superseded by the 10 Dec clean-intake reset; do not use it as current intake authority. No fresh six-catalogue PR evidence found.
+
+### Six-catalogue status — no change from 14 Dec checkpoint
+- Filtered candidate counts remain Aerials 77, Sensors 97, Switches 333, Globes 155, Car Mats 98, Fuel Pumps 122 (882 provisional). No new independent six-group recount.
+- Revision 2 manifest remains 354 records / 354 unique public IDs: Aerials 77, Globes 155, Fuel Pumps 122. It is a subset of the 882 candidate population, not additive. 11 records withheld.
+- Manifest field presence remains 354/354 titles, descriptions, specifications objects, image paths, image hashes and exact ASC quote wording. 149 records have compatible-vehicle entries; 205 have none. This is not source correctness/fitment approval.
+- Sensors, Switches and Car Mats still lack equivalent current-manifest reconciliation. No new title/description editorial totals or technical-specification source-verification totals.
+- Image treatment: no fresh 50-sample acceptance evidence. The two Aerials photo corrections from 14 Dec remain a separate non-main working-preview result; they do not satisfy the full watermark/caption-removal/visual-acceptance pilot.
+
+### QA and release evidence
+- Exact-main push runs: Cloudflare Pages Public Package QA PASS; Public SKU Exposure Audit PASS; Store Production QA FAIL (canonical homepage missing `data-storefront-mode="buttons-only"`); Live Release Gates FAIL (`source_match=false`). These are storefront gates, not ASC catalogue QA.
+- Exact-main scheduled workflow runs: none returned. No fresh six-catalogue QA run.
+- No customer-facing ASC listings are established as published by this monitor. All candidates remain review-only / DO NOT IMPORT. Exact ASC wording remains `Price On Request due to Limited Stock and Availability`; no numeric price or stock inferred.
+
+### Exceptions and next actions
+- Resolve source archive pin/byte discrepancies and obtain/verify the six approved catalogue PDFs; ZIP presence alone is not source verification.
+- Independently recount physical cards and workbook rows for all six; create equivalent source-linked manifests for Sensors, Switches and Car Mats.
+- Complete title/description editorial review, fitment and technical-spec transcription; separate verified records, OCR candidates and exceptions.
+- Complete the 50-image treatment (remove ASC watermark, apply Get Wired watermark, remove external catalogue text, exact product-image visual match) and record human acceptance.
+- Run deterministic six-group QA against one exact candidate SHA.
+- Monitor action only: no PR/branch/product edit, merge, deployment, Axxess upload, live write, customer-facing payload change, supplier activation or Cloudflare spend. Production remains HOLD.
+
+### Task completion checkpoint
+- Repository inspection and comparison completed; this handover entry records the evidence and next actions. No catalogue progress was inferred from unrelated storefront workflows.
