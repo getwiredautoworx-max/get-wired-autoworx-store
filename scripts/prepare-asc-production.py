@@ -23,7 +23,8 @@ assert marker['commit']=='439be156bc9b27d61a231a0bea09699a550d6717'
 assert marker['new_parts']['catalogue_sha256']==EXPECTED_SHA
 data=get(BASE+'/assets/new-parts-review.json')
 assert digest(data)==EXPECTED_SHA
-rows=json.loads(data)['records']
+from reviewed_globes import review_catalogue
+rows=review_catalogue(json.loads(data))['records']
 assert len(rows)==354 and Counter(p['category'] for p in rows)==EXPECTED
 assert len({p['publicSku'] for p in rows})==354
 dest=Path('assets/products_webp')
