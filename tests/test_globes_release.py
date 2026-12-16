@@ -48,10 +48,14 @@ class Review(unittest.TestCase):
                 digest=lambda b: hashlib.sha256(b).hexdigest()
                 return verify(path,dict(zip_sha256=digest(path.read_bytes()),files={k:digest(v) for k,v in files.items()},asc=354,audio=0,products=354,preview_only=True))
         self.assertEqual(run(),(354,0,354))
-        for name in ['backup/index.html','store (2).html','old.zip','INDEX.HTML','../escape']:
+        for name in ['backup/index.html','store (2).html','old.zip','catalogue.PDF','source.xlsm','assets/.env','INDEX.HTML','../escape']:
             files[name]=b'copy'
             with self.assertRaises(ValueError): run()
             del files[name]
+        for header in [b'%PDF-1.4',b'PK\x03\x04']:
+            files['assets/renamed.webp']=header
+            with self.assertRaisesRegex(ValueError, 'Disguised source'): run()
+        del files['assets/renamed.webp']
         quotes[0]['public_sku']=quotes[1]['public_sku']
         with self.assertRaises(ValueError): run()
 

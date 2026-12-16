@@ -27,10 +27,11 @@ def verify(archive, manifest):
         require(set(names) == set(manifest['files']), 'Manifest inventory')
         for n in names:
             p = PurePosixPath(n)
+            require(not any(x.startswith('.') for x in p.parts) or n=='.htaccess', 'Hidden source '+n)
             require(str(p)==n and not p.is_absolute() and '..' not in p.parts and
                     not any(c in n for c in (':', chr(92))) and
                     (z.getinfo(n).external_attr >> 16) & 0o170000 != 0o120000, 'Unsafe path '+n)
-            require(p.suffix.lower() not in {'.zip','.rar','.tar','.gz','.7z','.bak','.sql','.xlsx','.csv'}
+            require(p.suffix.lower() not in {'.zip','.rar','.tar','.gz','.7z','.bak','.sql','.xlsx','.csv','.pdf','.xls','.xlsm','.docx','.psd','.py','.env'}
                     and not any(x.lower() in {'suppliers','backups','staging','releases','.git'} for x in p.parts),
                     'Unexpected source or backup '+n)
             require(not re.fullmatch(r'(?:index(?:-new)?|store|owner-preview)(?:[ _-]*(?:copy|backup|old|\(\d+\)))?\.html',p.name,re.I)
@@ -51,6 +52,11 @@ def verify(archive, manifest):
         for row in rows:
             ref = row['publicSku']
             require(refs[ref]==1 and row['imageUrl'] in manifest['files'], 'Missing quote or image '+ref)
+        # Never ship source material renamed as an image or a second nested store.
+        for name in names:
+            with z.open(name) as asset:
+                header = asset.read(8)
+            require(not header.startswith((b'%PDF-', b'PK\x03\x04', b'Rar!')), 'Disguised source '+name)
         return len(rows),len(audio),len(quotes)
 
 

@@ -1,0 +1,82 @@
+[
+  {
+    "family": "Specialised Tools",
+    "pages": 9,
+    "bytes": 3607647,
+    "sha256": "d8eca9575843878467ec8e95632c35e85dd8f1c710925b46892d7943d251885a",
+    "cards": 114,
+    "no_source_photo": 0
+  },
+  {
+    "family": "Aerials",
+    "pages": 7,
+    "bytes": 2048897,
+    "sha256": "c7349ff1273a52c7de40bc0aaccc1ea79e7ad13fb53eed8a5918ecedd9b5de7b",
+    "cards": 78,
+    "no_source_photo": 0
+  },
+  {
+    "family": "Automotive Globes",
+    "pages": 11,
+    "bytes": 3586971,
+    "sha256": "cb15dad045a08199d869c37b70c65e19680a4d43489c5fb40efe06138201e299",
+    "cards": 158,
+    "no_source_photo": 0
+  },
+  {
+    "family": "Automotive Sensors",
+    "pages": 9,
+    "bytes": 2910657,
+    "sha256": "18f9aac7aa5f66c7d7a2a3bad5c7f7a630d2ccb311e281766cf51bd14328a4ba",
+    "cards": 106,
+    "no_source_photo": 0
+  },
+  {
+    "family": "Automotive Switches",
+    "pages": 22,
+    "bytes": 7671710,
+    "sha256": "86f2c828d3e097804fe63ec2017747a00cc24c47a6aee80401cc1b78cf513c3a",
+    "cards": 368,
+    "no_source_photo": 2
+  },
+  {
+    "family": "Fuses",
+    "pages": 13,
+    "bytes": 4302124,
+    "sha256": "a85b43c7c34069077c7da4c212d33436eab390cdaebbeee4842cead2148f0898",
+    "cards": 187,
+    "no_source_photo": 1
+  },
+  {
+    "family": "Car Mats",
+    "pages": 11,
+    "bytes": 3477784,
+    "sha256": "8d11d55c1fac72c51c54a20407f1d3063c7ef92c2c16716913d3ce21a1119d55",
+    "cards": 144,
+    "no_source_photo": 27
+  },
+  {
+    "family": "Fuel Pumps",
+    "pages": 12,
+    "bytes": 3714548,
+    "sha256": "2436d8c13837ca277daa4ee00f0725f320bbb2ddbddc9e442a3e8183f5427437",
+    "cards": 129,
+    "no_source_photo": 0
+  },
+  {
+    "family": "KT Wheel Covers",
+    "pages": 9,
+    "bytes": 3697711,
+    "sha256": "d42f33d53f313409b8a96178772ef6c6b0350cc91cd5194b1fa5be4fbb5442ec",
+    "cards": 112,
+    "no_source_photo": 0
+  },
+  {
+    "family": "Lubricants Chemicals and Cleaning",
+    "pages": 17,
+    "bytes": 5988730,
+    "sha256": "6e08ca2adbd65c09d084608fdc4ee03989c111b39c6d161f0816d488414dba4d",
+    "cards": 253,
+    "no_source_photo": 6
+  }
+]
