@@ -54,26 +54,52 @@ jobs:
             consoleErrors: [],
             pageErrors: [],
             failedRequests: [],
+            httpErrors: [],
+            documents: [],
           };
           const add = (id, status, details) => report.checks.push({ id, status, details });
           (async () => {
             const browser = await chromium.launch({ headless: true });
             try {
               const desktop = await browser.newPage({ viewport: { width: 1365, height: 900 } });
-              desktop.on('console', m => { if (m.type() === 'error') report.consoleErrors.push(m.text()); });
-              desktop.on('pageerror', e => report.pageErrors.push(String(e)));
-              desktop.on('requestfailed', r => report.failedRequests.push({ url: r.url(), error: r.failure()?.errorText || 'request failed' }));
+              function safeUrl(raw) {
+                try {
+                  const u = new URL(raw);
+                  return u.origin === new URL(base).origin ? u.origin + u.pathname : u.origin;
+                } catch { return 'unknown'; }
+              }
+              function observe(page, device) {
+                page.on('response', r => {
+                  const type = r.request().resourceType();
+                  const row = { device, type, status: r.status(), url: safeUrl(r.url()) };
+                  if (type === 'document') report.documents.push(row);
+                  if (row.status >= 400) report.httpErrors.push(row);
+                });
+                page.on('console', m => {
+                  if (m.type() === 'error') report.consoleErrors.push({ device, source: safeUrl(m.location().url) });
+                });
+                page.on('pageerror', e => report.pageErrors.push({ device, name: e.name }));
+                page.on('requestfailed', r => report.failedRequests.push({
+                  device, url: safeUrl(r.url()), error: r.failure()?.errorText || 'request failed'
+                }));
+              }
+              async function findStore(page) {
+                const selector = '#categories .catBtn[data-filter="ba263c9f-d038-48bd-bca0-944f3ebdc5e9"]';
+                // The root redirects to store.html. Resolve the frame after navigation.
+                await page.locator('iframe#store, #categories').first().waitFor({ state: 'attached', timeout: 30000 });
+                const scope = await page.locator('iframe#store').count() ? page.frameLocator('iframe#store') : page;
+                await scope.locator(selector).filter({hasText:/Auto Electrical/i}).waitFor({state:'visible',timeout:30000});
+                return scope;
+              }
+              observe(desktop, 'desktop');
               let response;
               try {
                 response = await desktop.goto(base, { waitUntil: 'domcontentloaded', timeout: 45000 });
                 add('DESKTOP_HTTP', response && response.status() < 400 ? 'PASS' : 'FAIL',
                   { status: response?.status() ?? null, finalUrl: desktop.url() });
                 add('HTTPS_CANONICAL', desktop.url().startsWith('https://') ? 'PASS' : 'FAIL', { finalUrl: desktop.url() });
+                const content = await findStore(desktop);
                 const title = await desktop.title().catch(() => '');
-                const shell = desktop.locator('iframe#store');
-                const content = await shell.count() ? desktop.frameLocator('iframe#store') : desktop;
-                await content.locator('body').waitFor({state:'visible',timeout:30000});
-                await content.locator('body').filter({hasText:/Auto Electrical/i}).waitFor({state:'visible',timeout:30000});
                 const bodyText = await content.locator('body').innerText({ timeout: 10000 });
                 add('PAGE_CONTENT', title.trim() && bodyText.trim().length > 30 ? 'PASS' : 'FAIL',
                   { title, bodyTextLength: bodyText.trim().length });
@@ -88,11 +114,9 @@ jobs:
 
               try {
                 const mobile = await browser.newPage({ ...devices['iPhone 13'] });
-                mobile.on('pageerror', e => report.pageErrors.push('mobile: ' + String(e)));
+                observe(mobile, 'mobile');
                 const mr = await mobile.goto(base, { waitUntil: 'domcontentloaded', timeout: 45000 });
-                const mobileShell = mobile.locator('iframe#store');
-                const mobileContent = await mobileShell.count() ? mobile.frameLocator('iframe#store') : mobile;
-                await mobileContent.locator('body').filter({hasText:/Auto Electrical/i}).waitFor({state:'visible',timeout:30000});
+                const mobileContent = await findStore(mobile);
                 const dimensions = await mobileContent.locator('body').evaluate(() => ({
                   viewportWidth: document.documentElement.clientWidth,
                   documentWidth: document.documentElement.scrollWidth,
@@ -110,6 +134,9 @@ jobs:
             } finally {
               await browser.close();
             }
+            if (report.httpErrors.some(r => ['document','stylesheet','script'].includes(r.type) || r.url.endsWith('/assets/category-tree.json'))) {
+              add('STORE_DEPENDENCIES', 'FAIL', { reason: 'Required storefront resource unavailable' });
+            }
             report.finishedAt = new Date().toISOString();
             report.summary = {
               pass: report.checks.filter(x => x.status === 'PASS').length,
@@ -117,6 +144,7 @@ jobs:
               blocked: report.checks.filter(x => x.status === 'BLOCKED').length,
               consoleErrorCount: report.consoleErrors.length,
               pageErrorCount: report.pageErrors.length,
+              httpErrorCount: report.httpErrors.length,
               failedRequestCount: report.failedRequests.length
             };
             fs.writeFileSync(path.join(out, 'smoke-report.json'), JSON.stringify(report, null, 2));
