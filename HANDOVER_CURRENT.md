@@ -3800,3 +3800,12 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 
 ### Task completion
 - Repository state, current manifest, PR inventory and workflow evidence inspected. This is a no-change ASC report. No PR, branch, catalogue file, live data, storefront payload, production deployment, Axxess upload or paid-credit action was performed. Production remains **HOLD**.
+
+## 16 December 2026 • ASC source and store coordination
+
+- Main 770394a5a67d0e8453e9d9e90b690d5ab738bdf8 incorporated in the existing review branch work/storefront-recovery-2026-12-16. Review code and data commit c087eadd3245d4e8c404406f3dd9f76060d8b881. Earlier store recovery changes d808d0dbfc1cfbc508cc5fd62ae6ddaf581014b5. Use reviews/asc-2026-12-16/README.md for the exact scope. No original PDFs are in this commit. No Gemini review is claimed.
+- Owner clarification supersedes the public-domain recovery queue. Axxess was deliberately cleared to remove duplicate stores. Leave it empty until approved. Do not treat its expected 404 as an ASC failure. The single-package checker also rejects source documents and disguised archives.
+- Source review counted 1,649 cards on 120 pages in ten PDFs. 36 image-on-request cards. 15/15 local intake ZIPs match pinned and current main Git blobs. Audited 1,257 workbook rows and 1,254 distinct 800×800 PNGs. 1,153 provisional candidates with 104 held across eight groups. Of those candidates, 880 belong to the six daily-monitor groups after excluding GWAG-072 and GWAG-120 from the review candidate count. The historical manifest was not pruned. Apply exclusions before any release.
+- Compared 354 WebPs with recorded hashes and original card photos, reviewed 50 pairs side by side. Human acceptance, exact technical/fitment review and photo corrections remain open. Page 6 card 15 and page 9 card 4 confirm the two globe discrepancies. Never guess specifications.
+- Local scripts/check_asc_source_register.py passed. All three tests in tests/test_globes_release.py passed on local data and fixtures. All nine added or updated audit and gate files read back byte-for-byte. No hosted acceptance inferred.
+- GitHub artifact 16970318225 exists but local download failed. Open work includes real archive validation, pricing, Marine routing, hosted quotation checks and payment approval. No live writes, deployment or merge into main.
