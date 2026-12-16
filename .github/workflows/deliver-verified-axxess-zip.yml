@@ -1,0 +1,61 @@
+name: Deliver verified Axxess ZIP directly
+on:
+  push:
+    branches: [delivery/axxess-preview-d599e9c7]
+    paths: ['.github/workflows/deliver-verified-axxess-zip.yml']
+permissions:
+  actions: read
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 49226243083
+          artifact-ids: 16723386526
+          github-token: ${{ github.token }}
+          path: verified-release
+          merge-multiple: true
+      - name: Verify the original Axxess ZIP and release identity
+        id: verify
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          manifest_path, = Path('verified-release').rglob('release-manifest.json')
+          manifest = json.loads(manifest_path.read_text())
+          if (manifest['commit'], manifest['products'], manifest['preview_only']) != (
+              'd599e9c7e962bff54401226b15ffb405be76e4de', 5122, True
+          ):
+              raise SystemExit('Unexpected preview release identity')
+          package = manifest_path.with_name('Get-Wired-AutoWorx-Axxess-full-store.zip')
+          with package.open('rb') as stream:
+              digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+          if digest != manifest['zip_sha256']:
+              raise SystemExit('Axxess ZIP does not match the verified manifest')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print(f'zip_path={package}', file=output)
+              print(f'sha256={digest}', file=output)
+          PY
+      - name: Deliver the unchanged ZIP as a single file
+        id: deliver
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          path: ${{ steps.verify.outputs.zip_path }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Record the exact download
+        env:
+          ARTIFACT_URL: ${{ steps.deliver.outputs.artifact-url }}
+          ZIP_SHA256: ${{ steps.verify.outputs.sha256 }}
+          UPLOADED_SHA256: ${{ steps.deliver.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          test "$ZIP_SHA256" = "$UPLOADED_SHA256"
+          printf '[Download Get-Wired-AutoWorx-Axxess-full-store.zip](%s)\n\nSHA-256 `%s`\n' "$ARTIFACT_URL" "$ZIP_SHA256" >> "$GITHUB_STEP_SUMMARY"
