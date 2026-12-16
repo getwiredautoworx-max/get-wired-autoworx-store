@@ -4,7 +4,7 @@ from copy import deepcopy
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 from reviewed_globes import review_catalogue, EDITS
-from verify_single_store import verify
+from verify_single_store import verify, check_globe_conflicts
 
 class Review(unittest.TestCase):
     def setUp(self):
@@ -27,6 +27,11 @@ class Review(unittest.TestCase):
         for r in self.rows:
             self.assertEqual(r['specifications']['price_status'],'QUOTE_REQUIRED')
             self.assertEqual(r['specifications']['price_display'],'Price On Request due to Limited Stock and Availability')
+
+    def test_conflicting_sources(self):
+        issues=check_globe_conflicts(self.parts['records'], {r['image_path']:r['image_sha256'] for r in self.rows})
+        self.assertEqual([x.split()[0] for x in issues],['GWAG-072','GWAG-120'])
+        self.assertEqual(check_globe_conflicts([],{}),[])
 
     def test_zip(self):
         quotes=[dict(reference=r['catalogue_ref'],public_sku=r['public_sku']) for r in self.rows]

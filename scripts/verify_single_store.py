@@ -54,5 +54,22 @@ def verify(archive, manifest):
         return len(rows),len(audio),len(quotes)
 
 
+def check_globe_conflicts(rows, hashes):
+    issues = []
+    for row in rows:
+        ref = row['publicSku']
+        if ref == 'GWAG-072' and '12V' in row['description'].upper() and '12-24V' in row['description'].upper():
+            issues.append('GWAG-072 caption gives 12V and 12–24V. Verify voltage range.')
+        if (ref == 'GWAG-120' and hashes.get(row['imageUrl']) == '7b632ec7a0eb64208e776d4280320e18794a7331bf43c16bd65ea7805371114a'
+                and '1.2W' in row['description'].upper()):
+            issues.append('GWAG-120 photo reads 12V 2W. Listing says 12V 1.2W. Verify the exact part.')
+    return issues
+
+
 if __name__ == '__main__':
     print('Verified ASC, audio and quotation counts', verify(sys.argv[1],json.loads(Path(sys.argv[2]).read_text(encoding='utf8'))))
+    with ZipFile(sys.argv[1]) as archive:
+        rows = json.loads(archive.read('assets/new-parts-review.json'))['records']
+    issues = check_globe_conflicts(rows, json.loads(Path(sys.argv[2]).read_text(encoding='utf8'))['files'])
+    if issues:
+        raise SystemExit('Catalogue review required before release:\n' + '\n'.join(issues))
