@@ -3755,3 +3755,48 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Investigate the public-source mismatch by comparing current repository source with the actually served files using read-only evidence; identify the 404 resource URLs behind the 12 console errors and the absent navigation content. Do not change DNS, deploy, upload to Axxess, write live data, activate suppliers, expose catalogue rows, alter checkout/payment, or spend release credits.
 - Preserve the single audio editing worker. Reconcile its exact branch head through worker evidence before any future integration assessment; 24/914 divergence is a hard stop against wholesale integration.
 - Production remains **HOLD**. No workflow was rerun and no production or live data mutation occurred in this monitor run.
+
+
+
+## ASC daily monitor — 16 December 2026, 09:16 SAST
+
+### Task start and authority
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` first (main blob `7335e2c4ef60a7e4305fb42424b3342500b93700`), then `HANDOVER_CURRENT.md` (pre-update blob `4c856d08ec1357a9e07b381c9fbbfd1110d73f9a`). Inspected current ASC README, Revision 2 manifest, recursive main tree, open PR search and Actions evidence. No ASC Buyers Guides used.
+- Monitoring only. No PR/branch creation, merges, production deployment, Axxess upload, live data/catalogue writes, customer-facing payload edits, supplier activation or Cloudflare spend.
+- Repository remains public. Current main head: `9293027fee1607b5693a2767e5512252173928eb`, a handover-only commit. Open PR search: 0.
+
+### Six-catalogue status — no change from 15 Dec ASC checkpoint
+- Latest filtered candidate counts remain Aerials 77, Automotive Sensors 97, Automotive Switches 333, Automotive Globes 155, Car Mats 98, Fuel Pumps 122 = 882 provisional candidates. These are not six independently verified product totals or customer-facing listings.
+- Historical 978 visible-card / PR #183 dataset is superseded for current intake by the 10 Dec clean-intake rule in `suppliers/ASC/README.md`: use newly supplied files only; do not reuse previous catalogue products, images or pilots. Do not report 983.
+- Revision 2 manifest blob `e075e329529cc509dd9e21254ce768d19d04393b`: 354 records, 354 unique public SKUs, 11 withheld. Counts: Aerials 77, Automotive Globes 155, Fuel Pumps 122. All 354 have populated titles, descriptions, specifications objects, image paths, image SHA-256 and exact ASC quote wording. 149 records have compatible-vehicle entries; 205 have none. Structural field presence is not source accuracy, editorial approval or fitment correctness. This manifest is a subset of the 882 candidates.
+- Sensors (97), Switches (333) and Car Mats (98) remain provisional candidate counts without equivalent current manifest-level verified totals. No new physical-card recount or source-to-row reconciliation for any group was evidenced.
+
+### Titles, descriptions, fitment and technical specifications
+- Manifest field presence remains 354/354 for title, description and specifications object. No new source-by-source editorial verification counts. Fitment remains 149 populated / 205 empty; empty fitment is unresolved, not universal compatibility.
+- No new OCR resolution, OEM/model identity audit, fitment approval or technical-spec transcription QA.
+
+### Image treatment
+- 354 manifest image paths and hashes are populated, but no new evidence of the required 50-sample visual acceptance workflow. ASC watermark removal, Get Wired watermark application, external catalogue-caption removal, exact model/image visual match and human acceptance remain unproven.
+- Two Aerials image corrections on the separate working-preview branch (run `49226243083`) remain a narrow prior success, not a new main-head change and not completion of the 50-sample gate.
+
+### QA, PR and workflow evidence
+- Current exact main SHA `9293027fee1607b5693a2767e5512252173928eb`: no push- or schedule-triggered workflow runs returned for that SHA. No fresh six-catalogue QA.
+- Open PRs: 0. No new ASC PR evidence.
+- Latest scheduled main runs remain on prior SHA `e05ec11d3f5672e4d759d75a9e64e6cf10ce1451`: Browser Smoke [49702014986](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/49702014986) FAILED; Live Release Gates [49730215131](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/49730215131) FAILED. Browser navigation did not find expected Auto Electrical content and reported 12 console 404s; live release gate failed source-hash parity and skipped browser/checkout steps. These are storefront/release checks, not ASC catalogue QA.
+- Separate push workflow [49737947196](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/49737947196), branch `delivery/axxess-preview-d599e9c7`, delivered an unchanged verified ZIP as a single downloadable file after identity checks. This is not six-catalogue QA and does not establish an Axxess upload or production import; this monitor performed no Axxess upload.
+- `suppliers/ASC/README.md` requires clean intake from newly supplied files. Archive presence alone does not prove PDF authority, revision pin, byte identity or product verification.
+
+### Pricing, publication and unresolved discrepancies
+- Exact ASC wording: `Price On Request due to Limited Stock and Availability`. No price or physical stock quantity inferred.
+- Candidate rows remain review-only / DO NOT IMPORT; no customer-facing ASC publication established. Owner instruction keeps customer-facing product/records arrays empty until explicit reauthorisation.
+- Outstanding: source PDF/package revision and byte-pin reconciliation; independent product-card/workbook counts; current manifests for Sensors, Switches and Car Mats; source-backed title/description checks; fitment and technical-spec accuracy; OCR exceptions; complete 50-image treatment and human acceptance; deterministic six-group QA on one exact candidate SHA.
+
+### Next actions
+1. Reconcile exact approved source packages for all six catalogues.
+2. Establish independently evidenced counts and source-linked manifests for the three groups still missing them.
+3. Complete editorial, fitment and technical-spec transcription with exception tracking.
+4. Complete the 50-image treatment and human visual acceptance.
+5. Run deterministic six-catalogue QA against one exact candidate SHA; retain all output as review-only / DO NOT IMPORT.
+
+### Task completion
+- Repository state, current manifest, PR inventory and workflow evidence inspected. This is a no-change ASC report. No PR, branch, catalogue file, live data, storefront payload, production deployment, Axxess upload or paid-credit action was performed. Production remains **HOLD**.
