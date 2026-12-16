@@ -3729,3 +3729,29 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 
 ### Task completion checkpoint
 - Repository inspection and comparison completed; this handover entry records the evidence and next actions. No catalogue progress was inferred from unrelated storefront workflows.
+
+
+## Recovery monitor — 16 December 2026, 08:43 SAST
+
+### Authority and current refs
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from `main` first (blob `7335e2c4ef60a7e4305fb42424b3342500b93700`), then `HANDOVER_CURRENT.md` from `main` (pre-update blob `16733e6906a494d2c13f12c26257892b54435e87`). Repository default branch is `main`; latest main head at inspection was `e05ec11d3f5672e4d759d75a9e64e6cf10ce1451` (15 Dec ASC checkpoint).
+- Open PR search returned **0** open PRs. No branch or PR was created. Main remains the sole canonical branch.
+- The prior note that OneNav was absent from the first 100 branches is superseded: exact branch name `work/audio-one-nav-current-main-2026-11-11` is present in the branch search. Compare against current main: **24 ahead / 914 behind**, merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`. Changed-file inventory includes audio overrides, OneNav review evidence, task queue, handover and tests. The branch is highly divergent; no integration is recommended. Its exact head SHA was not exposed by the compare response, so do not infer it. Sole audio editing worker remains responsible for edits; monitor made none.
+- The main task queue's current owner policy requires customer-facing preview product/records arrays to remain empty and all candidate products/stock to remain unexposed until new explicit owner reauthorisation. No catalogue publication or live data change is authorised.
+
+### Fresh scheduled workflow evidence on current main
+- Scheduled Browser Smoke QA run **49702014986**, exact head `e05ec11d3f5672e4d759d75a9e64e6cf10ce1451`, completed **FAILURE**. Job `browser-smoke` ID `153101418898`: desktop HTTP 200 and HTTPS canonical passed; desktop and iPhone 13 navigation both failed because expected “Auto Electrical” content was absent; 12 console 404 resource errors; 0 page errors; 0 failed network requests recorded. No browser evidence artifact was uploaded because the run failed.
+- Scheduled Live Release Gates run **49730215131**, same exact head, completed **FAILURE**. Job `Public HTTPS, live navigation and safe checkout` ID `153194289718`: source-hash comparison failed (`source_match=false`), so the gate stopped before Playwright navigation/checkout steps. Payment readiness explicitly remains unconfirmed; workflow notes checkout source has no PayFast/PayJustNow integration and direct EFT is the only configured method.
+- Earlier same-head scheduled Live Release Gates run **49513947347** also failed. Category snapshot refresh run **49668526461** succeeded; this is a data-refresh workflow only, not storefront readiness or catalogue QA.
+- These runs are actual scheduled events, not workflow_run events. They do not establish preview readiness or production release readiness.
+
+### Catalogue / audio status and exceptions
+- No fresh six-catalogue QA run was returned for this main SHA. Latest verified ASC checkpoint remains 15 Dec: 882 provisional filtered candidates; Revision 2 manifest 354 records / 354 unique public IDs (Aerials 77, Globes 155, Fuel Pumps 122), 11 withheld; 149 compatible-vehicle entries and 205 without. Sensors, Switches and Car Mats still lack equivalent current-manifest reconciliation. These are field-presence/source-review counts, not owner-approved publication.
+- No new 50-image acceptance evidence. Two Aerials photo corrections remain a separate non-main working-preview result; full watermark/caption removal and human acceptance are still unproven.
+- Audio OneNav branch remains 24/914 divergent and has no active PR. Do not cherry-pick, merge, rebase or create a replacement branch in monitor task. No audio product edits made.
+- All supplier candidates remain review-only / DO NOT IMPORT; exact ASC wording remains `Price On Request due to Limited Stock and Availability`; other supplier products remain `Price On Request`; no numeric prices or stock inferred.
+
+### Next action / restrictions
+- Investigate the public-source mismatch by comparing current repository source with the actually served files using read-only evidence; identify the 404 resource URLs behind the 12 console errors and the absent navigation content. Do not change DNS, deploy, upload to Axxess, write live data, activate suppliers, expose catalogue rows, alter checkout/payment, or spend release credits.
+- Preserve the single audio editing worker. Reconcile its exact branch head through worker evidence before any future integration assessment; 24/914 divergence is a hard stop against wholesale integration.
+- Production remains **HOLD**. No workflow was rerun and no production or live data mutation occurred in this monitor run.
