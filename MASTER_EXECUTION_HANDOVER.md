@@ -657,3 +657,11 @@ Chrome displayed Not Found at https://www.getwiredauto.co.za/ and at /store.html
 Review branch only. Added a retry, WhatsApp and call panel when the inner store fails, with late-load recovery. Updated browser QA to wait for the wrapper or direct catalogue and require the actual Auto Electrical button. HTTP failures and document routes are recorded separately from transport failures. Local YAML parsing, JavaScript syntax and simulated frame and network events passed. Hosted desktop and mobile validation remains open.
 
 Next verify the public host document root and served release against the intended package before any approved hosting work. Do not treat this change as restoring missing hosted files. Preserve c4e2fe5a and the associated Axxess package. Production remains on hold.
+
+## 77. Owner clarification and catalogue work, 16 December 2026
+
+The owner removed Axxess files intentionally after multiple store copies accumulated. Supersedes section 76 hosting triage. Keep Axxess empty pending approval. Public 404s are expected during the build. No deployment, live database changes, or payment activation.
+
+On this review branch, 155/155 GWAG images from the revision 2 manifest decoded at 800×800, matched SHA-256 and were unique by exact hash. Contact sheet inspected. Physical source comparison and watermark review remain open because the original PDF transfer failed. Keep 114, 137 and 138 withheld. Check GWAG-072 voltage conflict and GWAG-120 housing marking before sign-off. Six dual wattage corrections and 13 copy changes use existing captions. No prices, images, fitment, stock, IDs or category assignments changed. Approved main and the hosted preview remain unchanged.
+
+For the next private build apply scripts/reviewed_globes.py review_catalogue to the new-parts-review payload before calculating release hashes. It rejects source drift. After packaging run python scripts/verify_single_store.py <inner-zip> <release-manifest.json>. Local tests/test_globes_release.py passed using the 354 revision 2 records and synthetic ZIP fixtures. This is an additional check, not full release certification. Download of artifact 16723386526 failed. The 5122-product archive, hosted phone/desktop basket and prices still need verification. Check Planetworld overlay and Marine routing on the actual build. No new provider approval verified.
