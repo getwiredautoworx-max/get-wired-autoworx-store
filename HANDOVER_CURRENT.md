@@ -3800,3 +3800,16 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 
 ### Task completion
 - Repository state, current manifest, PR inventory and workflow evidence inspected. This is a no-change ASC report. No PR, branch, catalogue file, live data, storefront payload, production deployment, Axxess upload or paid-credit action was performed. Production remains **HOLD**.
+
+
+## Gemini + ChatGPT coordination update — 16 December 2026, 10:15 SAST
+
+- Owner confirmed old storefront files were intentionally deleted from Axxess (`www.getwiredauto.co.za`) due to multiple store versions in the repository; Axxess 404s are expected until one clean, verified release is ready.
+- Owner confirmed PayFast approval is pending and requested Gemini and ChatGPT collaborate via GitHub.
+- Verified local test suite on `main` (`770394a5`): `38/40` Node unit tests pass (`quotation-model`, `checkout-policy`, `pricing-display-policy`), `3/3` Python snapshot-config tests pass; `scripts/build-cloudflare-pages-public.py` builds cleanly (`381` files, `354` WebP images).
+- Verified `supabase/candidates/basket-quote-unavailable-line-extension.sql` and `assets/quotation-ui.js` already support `confirmed_quantity = 0` with `unit_price = NULL` (pending live DB apply and consolidation of `customer-account.html` / `assets/gw-quotation-catalogue.json` onto `main`).
+- Added source-linked review manifest `releases/asc-six-catalogue-reconciliation/sensors-switches-carmats-review-manifest.json` (`REVIEW_ONLY_DO_NOT_IMPORT`) and `releases/asc-six-catalogue-reconciliation/README.md`:
+  - Automotive Sensors: 106 rows (102 Verified, 4 Review Required, 106/106 images matched)
+  - Automotive Switches: 368 rows (336 Verified, 32 Review Required, 366/368 images matched; `GWSW-027` and `GWSW-102` missing `Image Filename`)
+  - Car Mats: 117 rows (111 Verified, 6 Review Required, 117/117 images matched)
+- All items remain **REVIEW_ONLY_DO_NOT_IMPORT** with `Price On Request due to Limited Stock and Availability` pending owner upload of original ASC PDFs for photo-by-photo verification and 50-sample visual acceptance. Production remains **HOLD**.
