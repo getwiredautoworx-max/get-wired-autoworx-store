@@ -3800,3 +3800,38 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 
 ### Task completion
 - Repository state, current manifest, PR inventory and workflow evidence inspected. This is a no-change ASC report. No PR, branch, catalogue file, live data, storefront payload, production deployment, Axxess upload or paid-credit action was performed. Production remains **HOLD**.
+
+
+
+## Coordination and recovery monitor — 17 December 2026, 08:40 SAST
+
+### Authority, live refs and PR inventory
+- Read order followed: `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from `main` first, then `HANDOVER_CURRENT.md` from `main`. Owner rules remain controlling: retail catalogue source use, all supplier products quote-only, ASC exact wording, no Buyers Guides, no publication/live writes without approval.
+- Repository remains public; default branch is `main`. Latest main commit verified by GitHub commit search and exact-head workflow checkout: `770394a5a67d0e8453e9d9e90b690d5ab738bdf8` (16 Dec 2026 07:17:31 UTC). This supersedes the 16 Dec handover's older main-head references `e05ec11d...` and `9293027f...`.
+- Live open PR inventory is no longer zero: PR **#215** is OPEN, DRAFT, base `main`, base SHA `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`, head branch `work/storefront-recovery-2026-12-16`, head SHA `a05e3106a34ce5684287ffb51dc59f1bc69030c4`. Exact compare: **5 ahead / 0 behind**, merge base equals current main. PR is explicitly review-only; no hosted package, checkout, pricing or publication verification claimed. Do not merge or treat it as owner-approved release.
+- PR #215 adds the 16 Dec ASC inventory/review package, source-register and packaging checks, reviewed globe rules/tests, and a `store.html` iframe/recovery-shell change. Its source README reports 10 PDF catalogues / 120 pages / 1,649 card frames; 1,257 workbook rows, 1,153 provisional candidates and 104 holds; 354 current-manifest image hashes matched. It explicitly says these are not unique approved products/listings and no original PDFs are attached. 50 visual checks are triage, not human acceptance; 22 cases need recheck. GWAG-072 voltage and GWAG-120 wattage conflicts must be resolved or excluded. Sensors/Switches/Car Mats coverage is part of this newer intake evidence, but does not constitute source-correctness, fitment or release approval.
+- No PR-specific workflow runs were returned for head `a05e3106...` with event `pull_request`; local/source-register claims in the PR body have not been independently reproduced in this monitor run. No PR, branch, merge or product edit was performed.
+
+### Current-main scheduled release evidence
+- Live Release Gates run **49986218874**, scheduled event, exact checkout SHA `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`, FAILED. Job **154078808884**, step “Verify live HTTPS, routes and deployed version marker” failed; Playwright navigation and checkout steps were skipped. The job log ends with `source_match=false` and `RELEASE_GATE_BLOCKED: live storefront files do not exactly match the repository source`. Payment readiness separately failed/unconfirmed: no PayFast/PayJustNow integration detected; direct EFT is the only configured checkout method. This is a live-source parity failure, not proof of a specific missing resource or of a production deployment.
+- Latest scheduled browser smoke result returned for this exact main SHA is run **49859162011**, job **153638936797**, FAILED (16 Dec 17:27 UTC). Evidence: desktop root HTTP **404**; HTTPS canonical check passed; desktop and iPhone 13 both timed out waiting for “Auto Electrical”; one console 404, zero page errors and zero failed requests. The browser log does not identify the missing resource URL. Do not claim the 404 source has been isolated.
+- Other scheduled Live Release Gates run **49936948329** also failed on the same main SHA; it did not supersede the later run 49986218874. No workflows were rerun.
+
+### Audio branch reconciliation
+- Branch `work/audio-one-nav-current-main-2026-11-11` is present. Compare against current main `770394a5...`: **24 ahead / 916 behind**, merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`. It remains highly divergent and unsuitable for wholesale integration. Compare response did not expose the exact branch head SHA; do not infer it.
+- Second branch `work/audio-one-nav-enrichment-2026-11-09` is also present and **22 ahead / 1,128 behind**, merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`. It is likewise not an integration candidate.
+- The enabled “Advance Get Wired audio and video catalogue” task remains the sole audio editing worker. This monitor made no audio edits, branch changes or integration attempts.
+
+### Catalogue, price and publication controls
+- PR #215's 1,153 figure is a provisional eight-family intake count with 104 holds, not a count of verified/approved retail listings. The review README states 354 Revision 2 images decode at 800×800 and match manifest SHA-256, while the 50-photo review does not establish human acceptance or full-resolution signoff. No new hosted visual acceptance or six-family release QA was evidenced.
+- GWAG-072 (12V vs 12–24V) and GWAG-120 (photo 12V 2W vs caption 12V 1.2W) remain source conflicts. Do not publish either without source clarification or exclusion.
+- Customer-facing supplier products remain Price On Request; ASC wording remains exactly `Price On Request due to Limited Stock and Availability`. No numeric price/stock inference, import, customer-facing catalogue publication or Axxess upload was made.
+
+### Next actions and restrictions
+1. Review PR #215's complete source/photo evidence and rerun its stated deterministic checks only in a safe review context; first resolve/exclude GWAG-072 and GWAG-120. Keep the PR draft/review-only pending independent verification and owner approval.
+2. Diagnose live source parity for run 49986218874 by identifying each route's actual served bytes versus the exact main source; separately instrument the browser smoke to capture the failing resource URL. Do not change DNS, deploy production or spend release credits.
+3. Keep both audio branches isolated; obtain the sole audio worker's exact branch head and evidence before any integration assessment.
+4. Preserve all candidates as DO NOT IMPORT/review-only. No live data, price, stock, active-flag, checkout, payment, supplier activation or publication changes without explicit owner approval.
+
+### Task completion
+- Read order, live PR inventory, exact main SHA, PR #215 base/head divergence, both OneNav branch comparisons, and latest relevant scheduled workflow/job logs were inspected. No workflow was rerun. No branch/PR created, no product enrichment duplicated, no merge, production deployment, Axxess upload, DNS/payment change, live write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
