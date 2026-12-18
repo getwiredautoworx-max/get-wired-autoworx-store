@@ -3835,3 +3835,29 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 
 ### Task completion
 - Read order, live PR inventory, exact main SHA, PR #215 base/head divergence, both OneNav branch comparisons, and latest relevant scheduled workflow/job logs were inspected. No workflow was rerun. No branch/PR created, no product enrichment duplicated, no merge, production deployment, Axxess upload, DNS/payment change, live write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
+
+
+## Coordination and recovery monitor — 18 December 2026, 08:10 SAST
+
+### Authority and exact current refs
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from `main` first, then `HANDOVER_CURRENT.md` from `main`. The owner-authoritative business, pricing, review-only and release restrictions remain unchanged.
+- Latest main commit is `e99c3e2c2a323ab7e65f94225d4040f4c443fad7` (17 Dec 06:41:07 UTC; commit message “Record 17 Dec recovery monitor evidence”). This supersedes `770394a5...`.
+- Live open PR inventory: exactly one open PR found, #215, OPEN/DRAFT, base `main`, branch `work/storefront-recovery-2026-12-16`. Compare against live main: **5 ahead / 1 behind**, merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`. The one-behind state is new since main advanced with the 17 Dec handover commit; PR head has not been independently resolved to a new SHA in this monitor. PR #215 remains review-only, not merge-ready or owner-approved.
+- PR #215 diff includes read-only browser workflow changes, ASC source-register and review files, public manifest, storefront shell, globe review logic/tests. Do not integrate wholesale.
+
+### Fresh scheduled workflow evidence on exact main
+- Scheduled Live Release Gates run **50230585856** FAILED on exact checkout SHA `e99c3e2c2a323ab7e65f94225d4040f4c443fad7`, job **154919397838**. HTTPS route/source gate failed with `source_match=false`; Playwright desktop/mobile navigation and checkout steps were skipped. Payment readiness separately failed/unconfirmed; workflow states no PayFast/PayJustNow integration and direct EFT is the only configured method. This confirms a current release blocker, not merely stale 16/17 Dec evidence.
+- Earlier scheduled Live Release Gates run **50167778779** also FAILED on the same main SHA; source parity failed and browser/checkout steps were skipped.
+- Scheduled Browser Smoke run **50065254819** FAILED on the same exact SHA, job **154346190674**. Desktop root returned **HTTP 404**; desktop and iPhone 13 navigation both timed out waiting for “Auto Electrical”; one console 404; zero JavaScript page errors; zero failed network requests. The workflow captures no failing resource URL, so the exact missing resource remains unidentified.
+- Scheduled Category Snapshot Refresh **50023074815** succeeded, but is not storefront or catalogue QA. No push-triggered workflow runs were returned for this SHA. No workflow was rerun.
+
+### Audio branch status
+- `work/audio-one-nav-current-main-2026-11-11`: **24 ahead / 917 behind** live main; merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`.
+- `work/audio-one-nav-enrichment-2026-11-09`: **22 ahead / 1,129 behind** live main; merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`.
+- Both remain highly divergent and unsuitable for wholesale integration. Sole audio editor remains the enabled “Advance Get Wired audio and video catalogue” task; this monitor made no audio/product edits.
+
+### Catalogue / release state and next action
+- PR #215 source-register counts and globe exceptions remain review claims, not independently accepted catalogue output. GWAG-072 (12V vs 12–24V) and GWAG-120 (2W photo vs 1.2W caption) remain unresolved/exclude-before-release. No catalogue publication or live write occurred.
+- All supplier products remain quote-only under current owner rule; ASC exact text remains `Price On Request due to Limited Stock and Availability`; other suppliers `Price On Request`. No numeric prices or stock inferred.
+- Next action: diagnose live route/source parity against the exact served files and instrument browser QA to report failed resource URLs; separately complete independent PR #215 evidence review. Keep PR #215 draft, both audio branches isolated, all catalogue candidates DO NOT IMPORT. No production deployment, Axxess upload, DNS/payment change, live data write, supplier activation or release-credit expenditure. Production remains **HOLD**.
+- Monitor outcome: material current-main failures confirmed; no branch/PR edits, merges, product enrichment, workflow reruns or deployment performed.
