@@ -3890,3 +3890,28 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 
 ### Task completion
 - Read order, current main head, live open PR inventory, PR #215 divergence, both audio branch comparisons, exact-head scheduled workflow inventory and latest release/browser job logs inspected. No workflow rerun, branch/PR edit, merge, product enrichment or deployment performed. Material release and browser failures recorded above.
+
+
+## Coordination and recovery monitor — 20 December 2026, 08:26 SAST
+
+### Authority and current refs
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from `main` first, then `HANDOVER_CURRENT.md` from `main`. Owner rules remain controlling: public retail catalogue use, no ASC Buyers Guides, all supplier products Price On Request (ASC exact wording), review-only candidates, and no production/live writes without approval.
+- Exact current main SHA independently confirmed by compare responses and scheduled workflow checkout: `dc97e81b3c9738bc6d3eb790262fa1927e184437`. This supersedes the prior handover's 19 Dec main `e1a46e733efcc405e124218377e57af57620dcf3`.
+- Live open-PR search returned exactly one open PR, #215, OPEN/DRAFT, base `main`, title “Review ASC photo inventory, globe specifications and single-store packaging checks”. Compare `main...work/storefront-recovery-2026-12-16`: **5 ahead / 3 behind**, merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`. This is one further commit behind than the 19 Dec check. The compare/search response did not expose a reliable exact PR head SHA; do not reuse the old recorded SHA as current. PR remains review-only and not merge-ready. No PR-specific workflow evidence was established in this check.
+
+### Fresh scheduled release and browser evidence on exact main
+- Scheduled Live Release Gates run **50583051258** FAILED on exact checkout SHA `dc97e81b3c9738bc6d3eb790262fa1927e184437`, job **156080236457**. Its source gate compared public HTTPS files against repository files and ended `source_match=false`, `RELEASE_GATE_BLOCKED: live storefront files do not exactly match the repository source`. Browser and safe-checkout steps were skipped. Payment readiness independently failed/unconfirmed: no PayFast/PayJustNow integration detected; direct EFT is the only configured checkout method.
+- Earlier scheduled Live Release Gates runs **50540387873**, **50514207191**, and **50484378263** also failed on the same main SHA. Scheduled Category Snapshot Refresh **50468600967** succeeded, but is not storefront or catalogue QA. No workflow was rerun.
+- Scheduled Storefront Read-Only Browser Smoke QA run **50488180357** FAILED on the same SHA, job **155784758390**. Exact results: desktop root HTTP **404**; HTTPS canonical check passed; desktop and iPhone 13 navigation both timed out waiting for “Auto Electrical”; one console 404; zero page errors; zero failed network requests. The current workflow still does not capture the failed resource URL, so the exact missing asset/resource remains unidentified. QA evidence upload was skipped.
+- The release job's route/hash loop confirms a failure but the downloaded log does not include the final route/hash summary values. Do not infer individual missing paths or claim the failing resource has been isolated.
+
+### Audio branch divergence
+- `work/audio-one-nav-current-main-2026-11-11`: **24 ahead / 919 behind** live main; merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`.
+- `work/audio-one-nav-enrichment-2026-11-09`: **22 ahead / 1,131 behind** live main; merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`.
+- Both remain unsuitable for wholesale integration. Branch compare responses did not supply exact head SHAs; do not infer them. The enabled “Advance Get Wired audio and video catalogue” task remains the sole audio editing worker. This monitor made no product edits, branch edits, cherry-picks or integration attempts.
+
+### Catalogue, release controls and next actions
+- PR #215 remains review-only; hosted package, checkout and pricing are unverified, and its stated GWAG-072 / GWAG-120 source conflicts remain unresolved or require exclusion before release. Its current behind-count increased to 3.
+- Keep candidates DO NOT IMPORT. Supplier products remain Price On Request; ASC exact wording remains `Price On Request due to Limited Stock and Availability`. No numeric price or stock inferred.
+- Next actions: (1) identify public route/source byte mismatches from the exact run's per-route evidence; (2) modify future read-only browser diagnostics only through an authorised worker to capture failed resource URLs; (3) independently verify PR #215 at a known exact head before any integration assessment; (4) preserve both audio branches and the sole audio editing worker.
+- No workflow rerun, branch/PR edit, merge, product enrichment, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
