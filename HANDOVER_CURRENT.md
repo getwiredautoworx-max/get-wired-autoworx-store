@@ -3915,3 +3915,33 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Keep candidates DO NOT IMPORT. Supplier products remain Price On Request; ASC exact wording remains `Price On Request due to Limited Stock and Availability`. No numeric price or stock inferred.
 - Next actions: (1) identify public route/source byte mismatches from the exact run's per-route evidence; (2) modify future read-only browser diagnostics only through an authorised worker to capture failed resource URLs; (3) independently verify PR #215 at a known exact head before any integration assessment; (4) preserve both audio branches and the sole audio editing worker.
 - No workflow rerun, branch/PR edit, merge, product enrichment, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
+
+
+## Coordination and recovery monitor — 21 December 2026, 08:15 SAST
+
+### Authority and current-main confirmation
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from `main` first, then `HANDOVER_CURRENT.md` from `main`. Owner rules remain controlling: retail catalogue use, no ASC Buyers Guides, all supplier products Price On Request (ASC exact wording), DO NOT IMPORT/review-only candidates, and no production/live changes without explicit approval.
+- Current main SHA confirmed by exact checkout in scheduled workflow run **50735585202**: `170dfe4f3b14c8892912e6e31604da6b7c070432`. This is newer than the prior 20 Dec monitor checkpoint `dc97e81b3c9738bc6d3eb790262fa1927e184437`.
+- Latest open-PR search returned exactly one open PR: **#215**, OPEN/DRAFT, base `main`, title “Review ASC photo inventory, globe specifications and single-store packaging checks”. Compare `main...work/storefront-recovery-2026-12-16`: **5 ahead / 4 behind**, merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`. Behind count increased from 3 to 4. Search/compare response did not provide a trustworthy exact live PR head SHA; do not reuse an older SHA. PR remains review-only, not merge-ready; no merge/rebase/edit.
+  
+### New scheduled release and browser evidence
+- Scheduled Live Release Gates run **50735585202** FAILED on exact main `170dfe4f3b14c8892912e6e31604da6b7c070432`; job **156559027872**. Job log confirms the public route checks and source-hash comparison failed with `source_match=false` and `RELEASE_GATE_BLOCKED: live storefront files do not exactly match the repository source`. The downloadable job log did not include the generated per-route/hash table, so exact failing routes and hash pairs remain unavailable. Browser navigation and safe-checkout steps were skipped. Payment readiness separately remains unconfirmed: no PayFast/PayJustNow integration; direct EFT is the only configured checkout method.
+- Earlier scheduled release runs **50682636297**, **50655488382**, and **50622727219** also failed on the same main SHA. Scheduled Category Snapshot Refresh **50606377876** succeeded; it is not storefront/browser/catalogue QA. No workflows were rerun.
+- Scheduled Storefront Read-Only Browser Smoke QA run **50626623775** FAILED on the same main SHA; job **156215891542**. This is a material change from the previous 20 Dec browser result: desktop root now returned **HTTP 200** (previously HTTP 404), and HTTPS canonical check passed, but desktop and iPhone 13 navigation both timed out waiting for “Auto Electrical”. The console recorded **11 HTTP 404 resource errors**, zero JavaScript page errors and zero failed requests. The workflow still did not record resource URLs, so the missing resources are not isolated. Result summary: 2 pass / 2 fail / 0 blocked. QA evidence upload was skipped.
+- The 404 console errors are not evidence of a specific broken route or file. Do not infer their URLs. The source-parity failure remains independently confirmed.
+
+### Audio branch divergence
+- `work/audio-one-nav-current-main-2026-11-11`: **24 ahead / 920 behind** current main; merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`.
+- `work/audio-one-nav-enrichment-2026-11-09`: **22 ahead / 1,132 behind** current main; merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`.
+- Both remain unsuitable for wholesale integration. The enabled “Advance Get Wired audio and video catalogue” task remains the sole audio editing worker. No audio/product edits or branch operations were performed.
+
+### Next actions and release controls
+1. Diagnose source parity by obtaining the generated per-route/hash summary from the run artifact or by an authorised read-only diagnostic that emits it; do not guess which public files differ.
+2. Update future browser diagnostics only through an authorised worker so each console 404 records its request URL and response status; current evidence is insufficient to identify the 11 resources.
+3. Independently verify PR #215 at a known exact head before any integration assessment; keep draft/review-only and do not wholesale integrate.
+4. Keep both audio branches isolated and preserve the sole audio catalogue editing worker.
+- Keep all catalogue candidates DO NOT IMPORT. Supplier products remain Price On Request; ASC wording remains exactly `Price On Request due to Limited Stock and Availability`. No numeric price/stock inferred.
+- No workflow rerun, branch/PR edit, merge, product enrichment, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
+
+### Task completion
+- Read order, exact current-main checkout SHA, live open PR inventory and divergence, both audio branch comparisons, latest scheduled workflow inventory, and release/browser job logs inspected. Material browser root recovery to HTTP 200 alongside 11 console 404s, continuing navigation failures, and source-parity/payment blockers recorded above.
