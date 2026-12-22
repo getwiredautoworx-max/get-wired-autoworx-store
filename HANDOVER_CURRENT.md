@@ -3945,3 +3945,29 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 
 ### Task completion
 - Read order, exact current-main checkout SHA, live open PR inventory and divergence, both audio branch comparisons, latest scheduled workflow inventory, and release/browser job logs inspected. Material browser root recovery to HTTP 200 alongside 11 console 404s, continuing navigation failures, and source-parity/payment blockers recorded above.
+
+
+## Coordination and recovery monitor — 22 December 2026, 08:42 SAST
+
+### Authority and live repository state
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from `main` first, then `HANDOVER_CURRENT.md` from `main`. The later owner clarification in section 11 of the directives remains controlling: all supplier products are customer-facing Price On Request; ASC exact wording is `Price On Request due to Limited Stock and Availability`; no ASC Buyers Guides; no publication/live writes without explicit approval.
+- Repository remains public; default branch `main`. Exact live main SHA is `afcbacf4e36a8fb3787dfa5bfcd1907f9d6150cb` (commit date 2026-12-21 06:15:48 UTC; message “Record 21 Dec storefront and audio recovery monitor evidence”). The latest 22 Dec workflow checked out this exact SHA.
+- Live PR inventory: #215 is the only open PR, OPEN/DRAFT, base `main`, head branch `work/storefront-recovery-2026-12-16`, exact head SHA `a05e3106a34ce5684287ffb51dc59f1bc69030c4`; mergeable=false. Exact compare against live main: **5 ahead / 5 behind**, merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`. Its review-only source-register, globe checks and wrapper recovery changes are not independently hosted-verified; GWAG-072 and GWAG-120 remain unresolved/exclude-before-release. Do not merge, rebase or wholesale integrate.
+- PRs #178, #183, #185 and #189 are now CLOSED (supersedes earlier open-state snapshots). PRs #190, #193, #199 and #201 are closed/merged per GitHub state/history. PR #194 remains closed without merge. No other open PR found.
+
+### Latest scheduled release and browser evidence
+- Latest scheduled Live Release Gates run **50935270690** FAILED on exact main SHA `afcbacf4e36a8fb3787dfa5bfcd1907f9d6150cb`, job **157237516157**. The “Verify live HTTPS, routes and deployed version marker” step failed; its shell set `source_match=false` and ended `RELEASE_GATE_BLOCKED: live storefront files do not exactly match the repository source`. Browser navigation and safe-checkout steps were skipped. Payment readiness separately failed/unconfirmed: no PayFast/PayJustNow integration detected; direct EFT is the only configured checkout method. The downloaded job log does not contain the generated per-route/hash table, so exact mismatching paths and hash pairs remain unknown.
+- Latest scheduled Storefront Read-Only Browser Smoke QA run **50839330373** FAILED on the same exact main SHA, job **156907006368**. Desktop root returned HTTP **404**; HTTPS canonical check passed; desktop and iPhone 13 both timed out waiting for “Auto Electrical”; one console 404, zero page errors and zero failed requests. The workflow records console text but not the corresponding resource URL; exact missing resource remains unidentified. Evidence upload was skipped.
+- No workflow was rerun. Successful Category Snapshot Refresh **50779992034** is not storefront/browser/catalogue QA and does not clear the release gate.
+
+### Audio workstream
+- `work/audio-one-nav-current-main-2026-11-11`: **24 ahead / 921 behind** live main; merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`; exact branch head `7427f1bd4d1b2723e6cf5762b5dc01757f9c8052`.
+- `work/audio-one-nav-enrichment-2026-11-09`: **22 ahead / 1,133 behind** live main; merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`; exact branch head `8a3a7f7357886c96520a8a4ebd73ff0789849e0b`.
+- Both branches remain highly divergent and unsuitable for wholesale integration. The enabled “Advance Get Wired audio and video catalogue” task remains the sole audio editing worker. No audio/product edits or branch operations were performed by this monitor.
+
+### Next actions and controls
+1. Obtain the per-route/hash summary from the 22 Dec release run's step summary/artifact if available; do not infer which public files mismatch.
+2. Capture failed resource URLs in future read-only browser diagnostics through the authorised storefront worker; current run 50839330373 cannot identify the console 404 URL.
+3. Keep PR #215 draft/review-only until exact-head source checks, independent visual/source review and the two globe conflicts are resolved or excluded.
+4. Preserve both audio branches and the sole audio editing worker.
+- No branch/PR edit, merge, product enrichment, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
