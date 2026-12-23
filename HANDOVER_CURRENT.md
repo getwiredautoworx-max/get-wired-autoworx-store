@@ -4002,3 +4002,9 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 4. Owner/automation administrator action: confirm whether to re-enable the paused “Advance Get Wired audio and video catalogue” task. Its last recorded execution remains blocked by the `getWiredSku` schema mismatch.
 5. Preserve the existing audio branches; no wholesale integration.
 - No workflow rerun, branch/PR edit, merge, product enrichment, automation state change, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
+
+
+### 23 December comparison refinement — after monitor handover commit
+- The 23 Dec handover update itself advanced main to `41f392f22165da970632eaccf315fbca0e8cf3b1`. Comparing against that exact post-update main gives PR #215 **5 ahead / 7 behind** (diverged; merge base unchanged `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`). This is the latest comparison baseline before this refinement entry.
+- Exact audio branch tips were resolved: OneNav current-main `7427f1bd4d1b2723e6cf5762b5dc01757f9c8052` (**24 ahead / 923 behind**); OneNav enrichment `8a3a7f7357886c96520a8a4ebd73ff0789849e0b` (**22 ahead / 1,135 behind**), both compared with main `41f392f22165da970632eaccf315fbca0e8cf3b1`.
+- The GitHub connector does not permit the Actions job-log download endpoint; only job-step summaries were available. Exact browser resource URLs and per-route hash rows remain unavailable from this run's accessible evidence.
