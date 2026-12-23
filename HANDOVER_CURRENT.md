@@ -4008,3 +4008,9 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - The 23 Dec handover update itself advanced main to `41f392f22165da970632eaccf315fbca0e8cf3b1`. Comparing against that exact post-update main gives PR #215 **5 ahead / 7 behind** (diverged; merge base unchanged `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`). This is the latest comparison baseline before this refinement entry.
 - Exact audio branch tips were resolved: OneNav current-main `7427f1bd4d1b2723e6cf5762b5dc01757f9c8052` (**24 ahead / 923 behind**); OneNav enrichment `8a3a7f7357886c96520a8a4ebd73ff0789849e0b` (**22 ahead / 1,135 behind**), both compared with main `41f392f22165da970632eaccf315fbca0e8cf3b1`.
 - The GitHub connector does not permit the Actions job-log download endpoint; only job-step summaries were available. Exact browser resource URLs and per-route hash rows remain unavailable from this run's accessible evidence.
+
+
+### Final 23 Dec divergence snapshot — baseline main 204f42c8c306b5394f294e28645ac0ad7e1c5dd6
+- PR #215 exact head `a05e3106a34ce5684287ffb51dc59f1bc69030c4`: **5 ahead / 8 behind**, merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`.
+- OneNav current-main exact head `7427f1bd4d1b2723e6cf5762b5dc01757f9c8052`: **24 ahead / 924 behind**, merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`.
+- OneNav enrichment exact head `8a3a7f7357886c96520a8a4ebd73ff0789849e0b`: **22 ahead / 1,136 behind**, merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`.
