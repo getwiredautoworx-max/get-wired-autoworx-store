@@ -3971,3 +3971,34 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 3. Keep PR #215 draft/review-only until exact-head source checks, independent visual/source review and the two globe conflicts are resolved or excluded.
 4. Preserve both audio branches and the sole audio editing worker.
 - No branch/PR edit, merge, product enrichment, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
+
+
+## Coordination and recovery monitor — 23 December 2026, 08:45 SAST
+
+### Authority and exact live refs
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from `main` first, then `HANDOVER_CURRENT.md` from `main`. Owner authority remains: public retail catalogue use, no ASC Buyers Guides, all supplier products customer-facing Price On Request (ASC exact wording `Price On Request due to Limited Stock and Availability`), and no production/live writes or publication without explicit approval.
+- Repository remains public; default branch is `main`. Exact live main SHA: `93a286f9a26e9f29b1d8a735ba9905df7c0e2e92` (confirmed from the main branch ref and latest scheduled main workflow checkouts). This supersedes the 22 Dec handover SHA `afcbacf4e36a8fb3787dfa5bfcd1907f9d6150cb`.
+- Live open PR inventory contains exactly one PR: #215, OPEN/DRAFT, base `main`, branch `work/storefront-recovery-2026-12-16`, exact head `a05e3106a34ce5684287ffb51dc59f1bc69030c4`. Compare current main...PR head: **5 ahead / 6 behind**, merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`, status diverged. Behind count increased from 5 on 22 Dec to 6. PR changed files include browser smoke workflow, store.html, ASC source-register/review datasets and tests. It remains review-only; no merge/rebase/edit.
+- PRs #178, #183, #185 and #189 are closed. No other open PRs were returned.
+
+### Latest scheduled release and browser evidence
+- Latest scheduled Live Release Gates run **51260555699** FAILED on exact main SHA `93a286f9a26e9f29b1d8a735ba9905df7c0e2e92`, job **158341380198**. Step “Verify live HTTPS, routes and deployed version marker” failed; Playwright/browser navigation and safe-checkout steps were skipped. Payment readiness step also failed. This confirms the release blocker persists on the newest main; the per-route hash comparison table was not present in the job-step summary, so exact mismatching paths/hashes remain unknown.
+- Latest scheduled Storefront Read-Only Browser Smoke QA run **51081931889** FAILED on the same main SHA, job **157729041064**. Setup and isolated Playwright install passed; read-only desktop/mobile smoke step failed. The available job-step summary does not expose the detailed browser results or resource URLs. Do not infer root status codes or missing-resource paths from this summary.
+- Earlier scheduled Live Release Gates run **51192466379** also failed on the same SHA. Category snapshot refresh **51029106899** succeeded, but is not storefront/browser/release QA. No workflow was rerun.
+
+### PR and audio branch divergence
+- PR #215: **5 ahead / 6 behind**, exact head above; not merge-ready.
+- `work/audio-one-nav-current-main-2026-11-11`: **24 ahead / 922 behind** current main; merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`.
+- `work/audio-one-nav-enrichment-2026-11-09`: **22 ahead / 1,134 behind** current main; merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`.
+- Branch compare endpoints resolve these branch names and report the ahead/behind counts; the exact branch-tip SHAs were not separately resolved in this run. Both branches remain unsuitable for wholesale integration. No audio/product edits, branch operations, cherry-picks or integration attempts were performed.
+
+### Audio worker automation status — critical coordination exception
+- The saved automation titled **“Advance Get Wired audio and video catalogue”** (automation ID `6aed6a45c2f881918fa463b65cd2c8c0`) is currently **disabled/paused**, contrary to the current monitor instruction's assumption that it is enabled. Last run: `f21a5faa-cf54-832f-89fb-353cafce952f`, started 16 Dec 2026 07:46:50 UTC and completed 07:47:24 UTC. Its recorded result identifies the Planetworld Car Audio pipeline schema mismatch: Kicker preparation emits 172 records without `getWiredSku`, Planetworld batch emits 521 with it, and final exclusion raises `KeyError: 'getWiredSku'`. No later run is recorded in this automation's history. Do not enable/restart it from this monitor because that would activate a separate editing worker without an explicit owner action; owner/automation administrator needs to re-enable the designated worker if continued scheduled editing is intended.
+
+### Next actions and restrictions
+1. Obtain the generated per-route/hash summary from release run 51260555699, if its artifact/log retains it; do not guess which public files differ.
+2. Retrieve the detailed browser output for run 51081931889 and capture failing resource URLs/statuses through the authorised read-only QA workflow; do not rerun blindly.
+3. Keep PR #215 draft/review-only until exact-head source checks, independent review and the two recorded globe source conflicts are resolved or excluded.
+4. Owner/automation administrator action: confirm whether to re-enable the paused “Advance Get Wired audio and video catalogue” task. Its last recorded execution remains blocked by the `getWiredSku` schema mismatch.
+5. Preserve the existing audio branches; no wholesale integration.
+- No workflow rerun, branch/PR edit, merge, product enrichment, automation state change, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
