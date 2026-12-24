@@ -4014,3 +4014,29 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - PR #215 exact head `a05e3106a34ce5684287ffb51dc59f1bc69030c4`: **5 ahead / 8 behind**, merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`.
 - OneNav current-main exact head `7427f1bd4d1b2723e6cf5762b5dc01757f9c8052`: **24 ahead / 924 behind**, merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`.
 - OneNav enrichment exact head `8a3a7f7357886c96520a8a4ebd73ff0789849e0b`: **22 ahead / 1,136 behind**, merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`.
+
+
+## Coordination and recovery monitor — 24 December 2026, 08:38 SAST
+
+### Authority and exact current repository state
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from `main` first, then `HANDOVER_CURRENT.md` from `main`. Binding owner rules remain: public retail catalogue use, no ASC Buyers Guides, all supplier products Price On Request (ASC exact wording `Price On Request due to Limited Stock and Availability`), review candidates DO NOT IMPORT, and no production/live changes or publication without explicit approval.
+- Repository remains public; default branch `main`. Exact live main SHA at this check: `32efa2a9f7e6978bdecf84f2bfad5dffd13655eb`. The latest scheduled release run checked out this exact SHA.
+- Live PR inventory: exactly one open PR, **#215**, OPEN/DRAFT, base `main`, exact head `a05e3106a34ce5684287ffb51dc59f1bc69030c4`, mergeable=false. Exact compare `main...work/storefront-recovery-2026-12-16`: **5 ahead / 9 behind**, merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`. PR remains review-only; its public package, hosted checkout and pricing remain unverified; GWAG-072 and GWAG-120 remain unresolved/exclude-before-release. No merge, rebase, edit or new PR.
+- PR #213 is CLOSED WITHOUT MERGE (closed 23 Nov); its draft reset proposal does not change main. PRs #178/#183/#189 are closed without merge; #185 merged only into the integration branch; #194 closed without merge; #190/#193/#199/#201 merged. No stale open-state assumptions carried forward.
+
+### Latest release and hosted browser evidence
+- Latest scheduled **Live Release Gates** run **51522185830** FAILED on exact main `32efa2a9f7e6978bdecf84f2bfad5dffd13655eb`; job **159228379434**. Job log confirms the public HTTPS route/content gate failed and `source_match=false`, ending `RELEASE_GATE_BLOCKED: live storefront files do not exactly match the repository source`. The run's generated per-route/hash table is not present in the downloadable job log, so the exact failing routes and hash pairs remain unavailable. Playwright navigation and checkout checks were skipped. Payment readiness also failed/unconfirmed: no PayFast/PayJustNow integration; direct EFT is the only configured method. No retry was run.
+- Latest available scheduled **Storefront Read-Only Browser Smoke QA** run **51352028974** FAILED on the same main SHA; job **158649854887**. Detailed job log confirms desktop root HTTP 200 and HTTPS canonical PASS, but desktop and iPhone 13 navigation both timed out waiting for `Auto Electrical`. Summary: **2 PASS / 2 FAIL / 0 BLOCKED**, **11 console HTTP 404 errors**, **0 page errors**, **0 failed requests**. The workflow records only generic console messages, not resource URLs; the exact 404 assets therefore remain unidentified. QA artifact upload was skipped. This is not a preview acceptance.
+- Scheduled Category Snapshot Refresh **51302566859** succeeded, but is not storefront/browser/release QA. Other latest scheduled release attempts on 23 Dec (51457553228 and 51346197648) also failed. No workflows were rerun.
+
+### Audio workstream and worker coordination
+- OneNav current-main branch exact tip `7427f1bd4d1b2723e6cf5762b5dc01757f9c8052`: **24 ahead / 925 behind** current main; merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`.
+- OneNav enrichment branch exact tip `8a3a7f7357886c96520a8a4ebd73ff0789849e0b`: **22 ahead / 1,137 behind** current main; merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`. Both branches remain unsuitable for wholesale integration. No audio/product edits or branch operations were performed by this monitor.
+- The saved automation **“Advance Get Wired audio and video catalogue”** (ID `6aed6a45c2f881918fa463b65cd2c8c0`) is **disabled/paused**; last run 16 Dec 2026 07:47 UTC. The recorded failure is the Planetworld candidate-exclusion schema mismatch (`KeyError: getWiredSku`; Kicker 172 records lacked the field while the Planetworld batch supplied it). The designated editing worker has not run again. The separate coordination monitor automation (ID `6aeeb2d32bec81918483ee4d551fde38`) remains enabled. Do not enable the audio worker or duplicate its edits from this monitor; owner/automation administrator action is required if the worker is to resume.
+
+### Next actions and controls
+1. Obtain the route/hash summary for run 51522185830 through a supported workflow summary/artifact source; do not guess the mismatching public paths.
+2. Correct future read-only browser diagnostics through the authorised storefront worker so each console 404 records its URL and response status; current smoke evidence cannot identify the 11 resources.
+3. Keep PR #215 draft/review-only until exact-head package/source checks, independent review, and the two globe exceptions are resolved or excluded.
+4. Owner/automation administrator must re-enable the designated audio worker if continued Planetworld editing is intended; its schema failure must be corrected by that worker before it can prepare a candidate.
+- No workflow rerun, branch/PR edit, merge, product enrichment, automation state change, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
