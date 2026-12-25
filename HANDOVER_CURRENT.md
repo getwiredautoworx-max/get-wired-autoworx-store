@@ -4040,3 +4040,28 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 3. Keep PR #215 draft/review-only until exact-head package/source checks, independent review, and the two globe exceptions are resolved or excluded.
 4. Owner/automation administrator must re-enable the designated audio worker if continued Planetworld editing is intended; its schema failure must be corrected by that worker before it can prepare a candidate.
 - No workflow rerun, branch/PR edit, merge, product enrichment, automation state change, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation or release-credit expenditure occurred. Production remains **HOLD**.
+
+
+## Coordination and recovery monitor — 25 December 2026, 08:42 SAST
+
+### Authority and exact current refs
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from `main` first, then `HANDOVER_CURRENT.md` from `main`. Owner controls remain: public retail catalogue use; no ASC Buyers Guides; all supplier products customer-facing Price On Request (ASC exact wording `Price On Request due to Limited Stock and Availability`); review-only/DO NOT IMPORT; no production, live-data, price, stock, payment, DNS or publication changes without explicit owner approval.
+- Repository is public (`private=false`), default branch `main`. Exact main ref at start of this check: `275a106d03bba52c8437130e67dc210d4dff2163`.
+- Live open-PR inventory: exactly PR #215, OPEN/DRAFT, base `main`, exact head `a05e3106a34ce5684287ffb51dc59f1bc69030c4`, mergeable=false. Exact comparison against start-of-run main `275a106d03bba52c8437130e67dc210d4dff2163`: **5 ahead / 10 behind**, diverged; merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`. Behind count increased from 9 in the 24 Dec handover. Keep review-only; no merge, rebase, edit or new PR.
+- Existing OneNav branch exact heads remain: current-main `7427f1bd4d1b2723e6cf5762b5dc01757f9c8052` (**24 ahead / 926 behind**); enrichment `8a3a7f7357886c96520a8a4ebd73ff0789849e0b` (**22 ahead / 1,138 behind**). Both diverged and unsuitable for wholesale integration. No branch/product edits made.
+
+### New scheduled release/browser failures on exact current main
+- Latest scheduled Live Release Gates run **51735254440**, created 25 Dec 2026 05:54 UTC, checked out exact main `275a106d03bba52c8437130e67dc210d4dff2163`, FAILED. Job **159933296912** failed at “Verify live HTTPS, routes and deployed version marker”; workflow set `source_match=false` and exited 1. The downloadable job log does not include the generated route/hash summary table, so exact mismatching paths and hash pairs remain unverified. Playwright navigation and safe-checkout steps were skipped. Payment readiness also failed: no PayFast/PayJustNow integration found; direct EFT remains the only configured checkout method. [Run 51735254440](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/51735254440).
+- Latest scheduled Storefront Read-Only Browser Smoke QA run **51601739331**, created 24 Dec 2026 14:10 UTC, checked out the same exact main SHA, FAILED. Job **159491929184** reports desktop homepage HTTP **404**, HTTPS canonical check PASS, desktop and iPhone 13 navigation timeouts waiting for “Auto Electrical”, one console HTTP 404, zero JavaScript page errors and zero failed network requests. Exact 404 resource URL is not captured. QA evidence upload skipped. [Run 51601739331](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/51601739331).
+- Scheduled Category Snapshot Refresh **51562919003** succeeded but is not storefront/browser/release QA. No workflow was rerun.
+
+### Audio worker coordination — critical state mismatch
+- The separate saved automation `Advance Get Wired audio and video catalogue`, ID `6aed6a45c2f881918fa463b65cd2c8c0`, is **disabled/paused**, not enabled. Last run `f21a5faa-cf54-832f-89fb-353cafce952f` completed 16 Dec 2026 07:47 UTC; no later run is recorded. Recorded blocker remains the Planetworld/Kicker candidate-exclusion schema mismatch: 172 Kicker records lack `getWiredSku`, while the 521 Planetworld records include it, causing `KeyError: getWiredSku`. This monitor did not enable/restart the separate editor and did not duplicate product work.
+- Coordination monitor automation ID `6aeeb2d32bec81918483ee4d551fde38` remains enabled. The audio task's paused state conflicts with the current instruction's description of it as enabled; owner/automation administrator action is required to re-enable the designated worker if scheduled audio editing is intended. Do not activate it from this monitor without explicit owner authorization.
+
+### Controls and next actions
+1. Obtain the per-route/hash summary for release run 51735254440 through an available artifact/step-summary source; do not guess the mismatching public files.
+2. Update authorised read-only browser diagnostics to record failed response URLs and status codes; current smoke evidence cannot isolate the 404 resource.
+3. Keep PR #215 draft/review-only until exact-head package/source checks, independent review, and GWAG-072/GWAG-120 exceptions are resolved or excluded.
+4. Owner/automation administrator: re-enable the designated audio editing task if work is to resume; its schema failure must be corrected by that worker before a confirmed batch is prepared.
+- No workflow rerun, branch/PR edit, merge, product enrichment, automation state change, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, or release-credit expenditure occurred. Production remains **HOLD**.
