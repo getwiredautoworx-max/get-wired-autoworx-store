@@ -54,6 +54,8 @@ jobs:
             consoleErrors: [],
             pageErrors: [],
             failedRequests: [],
+            httpErrors: [],
+            responses: [],
           };
           const add = (id, status, details) => report.checks.push({ id, status, details });
           (async () => {
@@ -116,6 +118,7 @@ jobs:
               fail: report.checks.filter(x => x.status === 'FAIL').length,
               blocked: report.checks.filter(x => x.status === 'BLOCKED').length,
               consoleErrorCount: report.consoleErrors.length,
+              httpErrorCount: report.httpErrors.length,
               pageErrorCount: report.pageErrors.length,
               failedRequestCount: report.failedRequests.length
             };
@@ -127,7 +130,7 @@ jobs:
           node "$RUNNER_TEMP/storefront-qa/smoke.cjs"
 
       - name: Upload QA evidence
-        if: always() && vars.ENABLE_BROWSER_QA_ARTIFACT_UPLOAD == 'true'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: storefront-smoke-evidence-${{ github.run_id }}

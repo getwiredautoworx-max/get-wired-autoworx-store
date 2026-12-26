@@ -39,8 +39,8 @@ jobs:
           set -euo pipefail
           base="https://www.getwiredauto.co.za"
           failed=0
-          work="$(mktemp -d)"
-          trap 'rm -rf "$work"' EXIT
+          work="$GITHUB_WORKSPACE/release-evidence"
+          mkdir -p "$work"
           {
             echo '## Public storefront route checks'
             echo '| Route | HTTP | Transport result |'
@@ -50,7 +50,7 @@ jobs:
           for path in / /index.html /store.html /category.html /checkout-v2.html /terms-and-conditions.html /returns-refunds.html /assets/category-tree.json /VERSION.txt; do
             file="$work/${path//\//_}"
             rc=0
-            code="$(curl --retry 2 --retry-all-errors --retry-delay 2 -sS -L --connect-timeout 10 --max-time 45 -o "$file" -w '%{http_code}' "$base$path" 2>/dev/null)" || rc=$?
+            code="$(curl --retry 2 --retry-all-errors --retry-delay 2 -sS -L --connect-timeout 10 --max-time 45 -o "$file" -w '%{http_code}' "$base$path" 2>>"$work/curl-errors.log")" || rc=$?
             case "$rc" in
               0) transport="HTTP response" ;;
               35|51|58|59|60|66|77|80|82|83|90|91) transport="TLS failure (curl $rc)" ;;
@@ -60,7 +60,7 @@ jobs:
             printf '| `%s` | %s | %s |\n' "$path" "${code:-unavailable}" "$transport" >> "$GITHUB_STEP_SUMMARY"
             if [[ "$path" != "/VERSION.txt" && "${status[$path]}" != "200:0" ]]; then failed=1; fi
           done
-          if ! grep -Eiq 'Get Wired AutoWorx' "$work/_"; then
+          if ! grep -Eiq 'Get Wired AutoWorx' "$work/_index.html"; then
             echo '- Homepage content check failed.' >> "$GITHUB_STEP_SUMMARY"
             failed=1
           fi
@@ -205,3 +205,12 @@ jobs:
             echo "RELEASE_GATE_BLOCKED: live storefront files do not exactly match the repository source."
             exit 1
           fi
+
+      - name: Persist public-route diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-release-route-diagnostics-${{ github.run_id }}
+          path: release-evidence/
+          if-no-files-found: ignore
+          retention-days: 14
