@@ -1,0 +1,14 @@
+{
+  "batch": 74,
+  "processed_rows": 246,
+  "classified": 246,
+  "held": 0,
+  "remaining_blank_applications": 0,
+  "candidate_rows": 4010,
+  "unique_public_skus": 4010,
+  "owner_instruction": "No part number means generic product family; absence of part number is not a reason to hold.",
+  "classification_scope": "Generic product-family classification based on source catalogue category/path only; no vehicle-specific fitment is claimed.",
+  "candidate_csv_sha256": "36ac2b586522932740d68b67cbc95db4efc550e33f803d6f4463e902d919ad17",
+  "package": "Electrocity_Part74_Candidate_Package.zip",
+  "safety": "DO NOT IMPORT. No live Supabase, main branch, or production changes."
+}
