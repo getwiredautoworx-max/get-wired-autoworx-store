@@ -4104,3 +4104,6 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 
 
 - 2026-12-26 Part 53: enriched Lucas starter clip kit `KIT 66240007` (Get Wired SKU `GW-02C7C47B`, Electrocity source SKU `ELPSSP007`). Probe Starter Catalog 2019 cross-references it to CK 001 / old MED RK1 / ElectroLog KST4060 and identifies it as an M35 clip kit with pin. Application is restricted to the Lucas/Prestolite M35 starter family; no vehicle makes/models are supported by this source. Candidate remains 4,010 rows; blank applications reduced to 1,276. Part 53 JSON and full candidate package are local only; catalogue binaries remain uncommitted, DO NOT IMPORT. No live mutation or deployment.
+
+
+- 2026-12-26 Part 54: classified `GW-039AD1E9` / `FUSEBOX 10B` (source reference 215750) from Electrocity's official catalogue as a 10-way blade fuse box. No vehicle-specific fitment inferred; voltage/current ratings, dimensions and terminal details remain unverified and are explicitly flagged for physical confirmation. Candidate remains 4,010 rows; blank application fields reduced to 1,275. Full Part 54 candidate package is local only; no binary catalogue upload, import, live mutation or deployment.
