@@ -1,0 +1,54 @@
+{
+  "batch": 64,
+  "processed_rows": 100,
+  "source_category_classified": 36,
+  "held_for_source_page_inspection": 64,
+  "remaining_blank_applications": 583,
+  "candidate_rows": 4010,
+  "unique_public_skus": 4010,
+  "candidate_csv_sha256": "5cbee5f884e66cf26896c6bab5e7799634612333bd2a72a8949c1e3d2aebb104",
+  "classification_scope": "Explicit catalogue wording only; generic category classification, not independently verified vehicle fitment.",
+  "safety": "DO NOT IMPORT. No live Supabase, main branch, or production changes.",
+  "records": [
+    {
+      "public_sku": "GW-2698F4AB",
+      "decision": "classified",
+      "source": "Workshop/binboxes.pdf (page 1)"
+    },
+    {
+      "public_sku": "GW-26EEEE0C",
+      "decision": "classified",
+      "source": "Workshop/binboxes.pdf (page 1)"
+    },
+    {
+      "public_sku": "GW-39D07D49",
+      "decision": "classified",
+      "source": "Electrical Accessories/circuitbreakers.pdf (page 1)"
+    },
+    {
+      "public_sku": "GW-424BB48B",
+      "decision": "classified",
+      "source": "Warning Triangles/warningtriangles.pdf (page 1)"
+    },
+    {
+      "public_sku": "GW-487612D7",
+      "decision": "classified",
+      "source": "Warning Triangles/warningtriangles.pdf (page 1)"
+    },
+    {
+      "public_sku": "GW-52B61FD2",
+      "decision": "classified",
+      "source": "Emplates/emplates.pdf (page 1)"
+    },
+    {
+      "public_sku": "GW-54B76F3D",
+      "decision": "classified",
+      "source": "Workshop/Spray/spray.pdf (page 1)"
+    },
+    {
+      "public_sku": "GW-60445FA5",
+      "decision": "classified",
+      "source": "Ignition Looms-Coils-Modules/IGNITION LOOMS.pdf (page 1)"
+    }
+  ]
+}
