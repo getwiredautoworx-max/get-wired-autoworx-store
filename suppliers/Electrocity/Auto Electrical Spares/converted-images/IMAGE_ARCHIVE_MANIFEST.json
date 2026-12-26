@@ -1,0 +1,42 @@
+{
+  "supplier": "Electrocity",
+  "source_images": 4016,
+  "converted_images": 4016,
+  "output_format": "PNG",
+  "dimensions": "800x800",
+  "background_handling": "Transparent canvas with original image backgrounds preserved; no automated background removal.",
+  "archive_parts": [
+    {
+      "file": "electrocity_images_png_800_part_01_of_05.zip",
+      "bytes": 180536848,
+      "sha256": "cdedd8400d7a2eaa3726bc35f857ccd46ef8642e2da2c6e5e748549820aca5ce",
+      "images": 774
+    },
+    {
+      "file": "electrocity_images_png_800_part_02_of_05.zip",
+      "bytes": 183909678,
+      "sha256": "a5ae92b4ddce46ae645f5c7343bcca03bd7bf0ae489b5afaeeef7c6358121d4d",
+      "images": 784
+    },
+    {
+      "file": "electrocity_images_png_800_part_03_of_05.zip",
+      "bytes": 182149935,
+      "sha256": "c9df3d7957af0c589b68474541e7bfba95a1f42ef79e9222bbf43bbe8d456bee",
+      "images": 823
+    },
+    {
+      "file": "electrocity_images_png_800_part_04_of_05.zip",
+      "bytes": 177089540,
+      "sha256": "80d1c19f240c6513b527071f81e4e6b4ffcc65a2790ffe2d0631845ea6ee48ec",
+      "images": 813
+    },
+    {
+      "file": "electrocity_images_png_800_part_05_of_05.zip",
+      "bytes": 182742609,
+      "sha256": "4cf9df970b830cb785fe5db6e68b115dd8345efdc4744cf65a78b83a9b8c6054",
+      "images": 822
+    }
+  ],
+  "github_upload_status": "Archive binaries not uploaded: each ZIP is approximately 177–184 MB. The available GitHub connector supports text-file commits but not Git LFS object upload or binary release-asset upload.",
+  "store_import_status": "Not approved for store import pending exact product-image review and independent supplier intake approval."
+}
