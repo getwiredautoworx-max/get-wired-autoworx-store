@@ -36,7 +36,7 @@ jobs:
               raise SystemExit(f"expected 6 overlay chunks, found {len(parts)}")
           patch_path = Path("correction-overlay.zip")
           patch_path.write_bytes(base64.b64decode("".join(p.read_text().strip() for p in parts), validate=True))
-          candidates = list(Path("baseline").rglob("Get-Wired-AutoWorx-Axxess-full-store.zip"))
+          candidates = [p for p in Path("baseline").rglob("Get-Wired-AutoWorx-Axxess-full-store.zip") if p.is_file()]
           if len(candidates) != 1:
               raise SystemExit(f"expected one original store zip, found {len(candidates)}")
           source = candidates[0]
