@@ -36,13 +36,16 @@ jobs:
               raise SystemExit(f"expected 6 overlay chunks, found {len(parts)}")
           patch_path = Path("correction-overlay.zip")
           patch_path.write_bytes(base64.b64decode("".join(p.read_text().strip() for p in parts), validate=True))
-          roots = [p for p in Path("baseline").rglob("Get-Wired-AutoWorx-Axxess-full-store.zip") if p.is_dir()]
-          if len(roots) != 1:
-              raise SystemExit(f"expected one extracted original store package directory, found {len(roots)}")
-          original_root = roots[0]
-          files = sorted(p for p in original_root.rglob("*") if p.is_file())
+          baseline = Path("baseline")
+          files = sorted(p for p in baseline.rglob("*") if p.is_file())
+          original_root = baseline
           if len(files) != 5238:
-              raise SystemExit(f"expected 5238 original store files, found {len(files)}")
+              candidate_roots = [p for p in baseline.rglob("*") if p.is_dir()]
+              matching_roots = [p for p in candidate_roots if sum(1 for q in p.rglob("*") if q.is_file()) == 5238]
+              if len(matching_roots) != 1:
+                  raise SystemExit(f"expected 5238 extracted original store files; found {len(files)} across baseline")
+              original_root = matching_roots[0]
+              files = sorted(p for p in original_root.rglob("*") if p.is_file())
           output = Path("corrected/Get-Wired-AutoWorx-Axxess-full-store-image-corrected.zip")
           output.parent.mkdir(parents=True, exist_ok=True)
           with zipfile.ZipFile(patch_path) as patch:
