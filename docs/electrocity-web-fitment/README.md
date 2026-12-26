@@ -17,3 +17,8 @@ The local CSV is approximately 3.3 MB and the latest batch ZIP approximately 448
 3. Reconcile every added application against the linked research JSON and manufacturer/OE cross-reference evidence.
 4. Upload the complete candidate and evidence package to this branch using a binary-capable route; verify downloaded bytes and hashes.
 5. Prepare a review-only PR. Do not merge or import without explicit owner approval.
+
+
+## Part 51 research update — 26 December 2026
+
+Three exact part-number records were enriched in the local candidate: Bosch 1127320316 (Bosch 300/339-series rectifier; equipment-family applications), Denso 0215804020 (Chrysler/Dodge/Plymouth applications; no-trio configuration explicitly retained), and Lucas 83166 (Lucas 17ACR family; broad make-level applications only). Source URLs and evidence scope are recorded in `Electrocity_Web_Fitment_Research_Part51.json` in the working package. Local candidate remains 4,010 rows and now has 1,278 blank `applications` fields. The CSV and Part 51 ZIP are still local working deliverables, not committed binary assets.
