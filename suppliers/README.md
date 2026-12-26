@@ -1,34 +1,28 @@
-# Supplier Catalogue Library
+# Supplier source policy
 
-This is the single parent folder for supplier catalogues and reference documents used by Get Wired AutoWorx.
+**Effective owner direction: 26 December 2026**
 
-**Owner confirmation (2026-10-27): all supplier folders currently listed here are authorised for catalogue use.** Use these sources proactively for catalogue review, extraction, matching, analysis and preparation while supplier IT teams work through technical integration. This permission does not itself authorise writes to live stock, prices, product listings, or production systems.
+Supplier source material must not be stored in or mixed into the application repository. This repository is for the Get Wired AutoWorx store application, approved customer-facing catalogue data, product media intended for the store, supplier-neutral mappings, tests and technical documentation.
 
-## Supplier folders
-- `Audio Connections/` — catalogues, price lists and reference documents.
-- `ASC/` — catalogues, monthly Buyer's Guides, price lists and reference documents; interim permission to use ASC catalogues has been granted to Get Wired AutoWorx as an authorised dealer while ASC's IT department works on a longer-term solution.
-- `Electrocity/` — catalogues, price lists and reference documents; interim permission to use Electrocity catalogues has been granted to Get Wired AutoWorx as an authorised dealer while Electrocity's IT department works on a longer-term solution.
-- `Planetworld/` — dealer price lists, catalogues and reference documents.
-- `Caelex/` — catalogues, price lists and reference documents.
+## Unified store catalogue
 
-## Handling rules
-- Upload supplier documents only into the matching supplier's subfolder.
-- ASC and Electrocity have granted interim permission to use their catalogues for authorised dealer work while their IT departments investigate a longer-term solution. This permits catalogue reference and analysis; it does not by itself authorise live stock, price, product-listing, or database writes.
-- Do not import or change live stock, prices, product listings, or catalogue data without explicit owner authorisation.
-- Do not upload passwords, API keys, customer personal information, or other secrets.
-- Keep supplier files and all work in this repository; do not create separate top-level supplier folders elsewhere.
+ASC and Electrocity products are to be incorporated into one customer-facing Get Wired AutoWorx catalogue. They remain separate source systems and must retain independent provenance:
 
+- **ASC** — preserve the original ASC supplier code, source description, dimensions, catalogue reference and any supplier-specific attributes.
+- **Electrocity** — preserve the original Electrocity supplier code, source description, dimensions, catalogue reference and any supplier-specific attributes.
+- **Get Wired identity** — assign/retain a unique Get Wired public SKU independently of either supplier's code.
+- **Matching** — do not merge records solely because names or descriptions appear similar. Require verified identity/specification equivalence; retain supplier-specific offers and traceability.
+- **Fitment** — generic product-family classification is acceptable when no part number or vehicle fitment is supplied. Never infer vehicle-specific fitment from a generic category.
 
-## Verified supplier-folder inventory — 2026-10-27
+## Repository boundary
 
-Recursive Git tree scan of the `main` branch (tree SHA `08b97bed8e05c18bd3696262593d4c12da8822e2`) found **44 tracked files** under `suppliers/`: 38 PDFs and 6 Markdown README files.
+Do not add supplier catalogues, buyer guides, price lists, source spreadsheets, supplier image dumps, source PDFs, or supplier ZIP packages to this repository. Keep originals in the separately controlled supplier-source archive/workspace. Only derived, reviewed store assets and the minimum required provenance metadata may be committed here.
 
-| Supplier folder | PDF files | README | Notes |
-|---|---:|---|---|
-| `ASC/` | 35 | Present | 35 supplier reference PDFs retained in the authorised ASC folder. |
-| `Audio Connections/` | 2 | Present | STARSOUND and Sony Mobile ES dealer price lists. |
-| `Caelex/` | 1 | Present | Halloween Week Deals PDF. |
-| `Electrocity/` | 0 | Present | Folder currently contains its README only; no catalogue/price-list PDFs are tracked yet. |
-| `Planetworld/` | 0 | Present | Folder currently contains its README only; no dealer price-list/catalogue PDFs are tracked yet. |
+Existing legacy files under `suppliers/` are **not yet cleared for deletion**. They must first be inventoried, verified against an external archive, and checked for workflow/build references. Until that migration is complete, do not add new source files to those folders. Their presence is legacy state, not approval to continue storing supplier documents here.
 
-The repository root currently has **zero tracked PDFs**; all 38 tracked supplier PDFs are inside their respective supplier subfolders. This is a path/file-type inventory only; PDF contents, duplicate editions, expiry, pricing accuracy, and SKU completeness have not been audited by this scan. Do not infer that empty Electrocity/Planetworld folders mean the suppliers are unauthorised; upload their approved source files to their named folders when available. Keep live product/stock/price imports on hold until explicitly approved by the owner.
+## Release and data safety
+
+- Candidate catalogue data remains review-only until validation and owner approval.
+- Do not change live stock, pricing, active flags, orders, Supabase, production hosting, or `main` without explicit approval.
+- Keep supplier attribution and original source references available for audit, but do not expose internal supplier documents to customers.
+- A unified storefront does not mean supplier records or source files are mixed together.
