@@ -4187,3 +4187,12 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Detailed per-record manifest: `docs/electrocity-web-fitment/part-62-manifest.json`.
 - Classifications are catalogue-category labels, not independently verified vehicle fitments. Candidate remains **DO NOT IMPORT**. No live Supabase, pricing, stock, main-branch or production changes.
 - The full candidate CSV is maintained locally; this documentation commit does not represent a binary CSV upload.
+
+
+## Electrocity catalogue review — Part 63
+
+- Processed the next 100 unresolved candidate rows on the review branch; 72 received conservative source-category classifications and 28 were held for original source-page inspection because the extracted text was absent or ambiguous.
+- These are catalogue-wording classifications only, not independently verified vehicle fitments. No live catalogue, pricing, stock, Supabase, main branch, or production deployment was changed.
+- Candidate CSV: 4,010 rows; 4,010 unique public SKUs; 619 rows still have blank applications after this batch.
+- Local candidate CSV SHA-256: 7808db2c92a2214f551b41d9e34304741d048cca2f41061ce21b2652cce5673b. The CSV binary remains a local deliverable; it has not been uploaded through the text-only GitHub file operation.
+- Full candidate package: Electrocity_Part63_Candidate_Package.zip (candidate CSV + Part 63 research JSON).
