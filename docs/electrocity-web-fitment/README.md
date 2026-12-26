@@ -112,3 +112,12 @@ One exact cross-reference record was enriched: Lucas `KIT 66240007` (`GW-02C7C47
 - Detailed per-record manifest: `docs/electrocity-web-fitment/part-62-manifest.json`.
 - Classifications are catalogue-category labels, not independently verified vehicle fitments. Candidate remains **DO NOT IMPORT**. No live Supabase, pricing, stock, main-branch or production changes.
 - The full candidate CSV is maintained locally; this documentation commit does not represent a binary CSV upload.
+
+
+## Part 63 checkpoint
+
+- Next 100 unresolved rows processed: 72 source-category classified; 28 held for source-page inspection.
+- Classification is based only on explicit catalogue wording. It does not establish vehicle-specific fitment.
+- Candidate integrity: 4,010 rows, 4,010 unique public SKUs; 619 blank application fields remain.
+- Local candidate CSV SHA-256: `7808db2c92a2214f551b41d9e34304741d048cca2f41061ce21b2652cce5673b`.
+- The candidate CSV is packaged locally, not uploaded as a binary to this repository.
