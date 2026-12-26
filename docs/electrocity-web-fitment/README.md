@@ -52,3 +52,13 @@ One exact cross-reference record was enriched: Lucas `KIT 66240007` (`GW-02C7C47
 - Candidate integrity: 4,010 rows; 4,010 unique public SKUs; 1,193 blank application fields after the batch.
 - Batch manifest: `docs/electrocity-web-fitment/part-56-manifest.json`.
 - Candidate remains **DO NOT IMPORT**. No live Supabase, pricing, stock, main branch or production changes. The CSV binary remains a local candidate package; this commit records the manifest and audit trail only.
+
+
+## Batch 57 — 2026-12-26 (100 records)
+
+- Reviewed the next 100 unresolved candidate records.
+- 93 records classified from explicit catalogue descriptions into starter/alternator components, bearings, lighting, fuse accessories, switches/controls, and wiring/terminal consumables.
+- 7 records held for original catalogue-page inspection because extracted text did not support a reliable classification.
+- Candidate integrity: 4,010 rows; 4,010 unique public SKUs; 1,100 blank application fields after this batch.
+- Detailed per-record audit: `docs/electrocity-web-fitment/part-57-manifest.json`.
+- Candidate remains **DO NOT IMPORT**. No live database, pricing, stock, main branch, or production deployment changes. The full CSV binary is a local deliverable and is not represented as committed to GitHub.
