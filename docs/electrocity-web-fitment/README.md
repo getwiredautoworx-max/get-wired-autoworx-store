@@ -22,3 +22,8 @@ The local CSV is approximately 3.3 MB and the latest batch ZIP approximately 448
 ## Part 51 research update — 26 December 2026
 
 Three exact part-number records were enriched in the local candidate: Bosch 1127320316 (Bosch 300/339-series rectifier; equipment-family applications), Denso 0215804020 (Chrysler/Dodge/Plymouth applications; no-trio configuration explicitly retained), and Lucas 83166 (Lucas 17ACR family; broad make-level applications only). Source URLs and evidence scope are recorded in `Electrocity_Web_Fitment_Research_Part51.json` in the working package. Local candidate remains 4,010 rows and now has 1,278 blank `applications` fields. The CSV and Part 51 ZIP are still local working deliverables, not committed binary assets.
+
+
+## Part 52 research update — 26 December 2026
+
+One exact part-number record was enriched in the local candidate: Denso 0280995740 starter drive (`GW-2E042ED1`). The cross-reference source lists 9 teeth, 18 splines, 34 mm gear OD, 11.2 mm bore ID and 23.5 mm length; cross-references are Denso 0280993380 / 0283005741 and Cargo 135003. Published applications include Kubota D1302, D1402 and V1502 engine families and Kubota L2202/L2602. This remains conditional fitment: verify the installed starter unit and physical drive dimensions before supply. Local candidate remains 4,010 rows with 1,277 blank `applications` fields. Part 52 research JSON/ZIP remain local; no catalogue binary has been committed and no live import or deployment occurred.
