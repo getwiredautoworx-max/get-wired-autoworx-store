@@ -27,3 +27,8 @@ Three exact part-number records were enriched in the local candidate: Bosch 1127
 ## Part 52 research update — 26 December 2026
 
 One exact part-number record was enriched in the local candidate: Denso 0280995740 starter drive (`GW-2E042ED1`). The cross-reference source lists 9 teeth, 18 splines, 34 mm gear OD, 11.2 mm bore ID and 23.5 mm length; cross-references are Denso 0280993380 / 0283005741 and Cargo 135003. Published applications include Kubota D1302, D1402 and V1502 engine families and Kubota L2202/L2602. This remains conditional fitment: verify the installed starter unit and physical drive dimensions before supply. Local candidate remains 4,010 rows with 1,277 blank `applications` fields. Part 52 research JSON/ZIP remain local; no catalogue binary has been committed and no live import or deployment occurred.
+
+
+## Part 53 research update — 26 December 2026
+
+One exact cross-reference record was enriched: Lucas `KIT 66240007` (`GW-02C7C47B`, source SKU `ELPSSP007`). Probe Starter Catalog 2019 identifies replacement 66240007 as CK 001 / old MED RK1 / ElectroLog KST4060, described as an M35 clip kit with pin. Fitment is intentionally limited to the Lucas/Prestolite M35 starter family; no vehicle models are inferred. Local candidate remains 4,010 rows with 1,276 blank `applications` fields. Part 53 research JSON and candidate ZIP are local only; no binary upload, live import, or deployment occurred.
