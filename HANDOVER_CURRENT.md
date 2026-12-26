@@ -4156,3 +4156,13 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Candidate remains 4,010 rows / 4,010 unique public SKUs; blank application fields now 930 (from 1,012 before this batch).
 - Detailed per-record manifest: `docs/electrocity-web-fitment/part-59-manifest.json`.
 - **DO NOT IMPORT**. This commit records review documentation only; the binary CSV remains local and is not represented as committed. No Supabase, main-branch, pricing/stock, or production changes.
+
+
+## Batch 60 — 2026-12-26 (100 records)
+
+- Reviewed 100 unresolved Electrocity candidate records.
+- 76 received catalogue-wording-based product/application classifications; 24 were held for original catalogue-page verification.
+- Blank application fields: 930 before batch; 854 after batch. Candidate remains 4,010 rows / 4,010 unique public SKUs.
+- Manifest: `docs/electrocity-web-fitment/part-60-manifest.json`.
+- Classifications are not asserted as vehicle-specific fitments unless supported by exact source evidence. Candidate remains **DO NOT IMPORT**.
+- The candidate CSV and ZIP are local deliverables; these documentation commits do not constitute a binary CSV upload. No live Supabase, pricing, stock, main-branch or production changes.
