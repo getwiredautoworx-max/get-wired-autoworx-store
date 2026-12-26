@@ -72,3 +72,12 @@ One exact cross-reference record was enriched: Lucas `KIT 66240007` (`GW-02C7C47
 - Candidate integrity: 4,010 rows; 4,010 unique public SKUs; 1,012 blank application fields after this batch (from 1,100 before).
 - Detailed record-by-record manifest: `docs/electrocity-web-fitment/part-58-manifest.json`.
 - The updated candidate CSV and ZIP are generated locally. This commit records the manifest and handover only; it does not commit the CSV binary. Candidate remains **DO NOT IMPORT**. No Supabase, production, main-branch or live pricing/stock changes.
+
+
+## Batch 59 — 2026-12-26 (100 unresolved records reviewed)
+
+- 100 unresolved candidate rows reviewed using available catalogue text.
+- 82 classified at product/component category level; 18 held for original catalogue-page verification due to insufficient or ambiguous source text.
+- Candidate remains 4,010 rows / 4,010 unique public SKUs; blank application fields now 930 (from 1,012 before this batch).
+- Detailed per-record manifest: `docs/electrocity-web-fitment/part-59-manifest.json`.
+- **DO NOT IMPORT**. This commit records review documentation only; the binary CSV remains local and is not represented as committed. No Supabase, main-branch, pricing/stock, or production changes.
