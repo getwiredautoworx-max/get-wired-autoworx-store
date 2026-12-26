@@ -39,8 +39,8 @@ jobs:
           set -euo pipefail
           base="https://www.getwiredauto.co.za"
           failed=0
-          work="$(mktemp -d)"
-          trap 'rm -rf "$work"' EXIT
+          work="$GITHUB_WORKSPACE/release-evidence"
+          mkdir -p "$work"
           {
             echo '## Public storefront route checks'
             echo '| Route | HTTP | Transport result |'
@@ -211,7 +211,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: live-release-route-diagnostics-${{ github.run_id }}
-          path: |
-            ${{ runner.temp }}/**/curl-errors.log
+          path: release-evidence/
           if-no-files-found: ignore
           retention-days: 14
