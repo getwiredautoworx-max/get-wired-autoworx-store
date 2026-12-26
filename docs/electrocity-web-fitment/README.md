@@ -101,3 +101,14 @@ One exact cross-reference record was enriched: Lucas `KIT 66240007` (`GW-02C7C47
 - Candidate integrity: 4,010 rows; 4,010 unique public SKUs; 776 blank application fields after this batch.
 - Manifest: `docs/electrocity-web-fitment/part-61-manifest.json`.
 - Candidate remains **DO NOT IMPORT**. No live database, pricing, stock, main-branch or production changes. The CSV binary is not included in this documentation commit.
+
+
+## Batch 62 — 2026-12-26 (100 records)
+
+- Reviewed 100 consecutive unresolved catalogue records.
+- 85 classified from explicit source catalogue wording into fuse, lighting, alternator rectifier, starter-drive, starter/alternator component, wiring consumable, switch/control, mounting/drive accessory or workshop-tool categories.
+- 15 held for original source-page inspection because extracted text did not support a reliable classification.
+- Candidate integrity: 4,010 rows; 4,010 unique public SKUs; 691 blank application fields after this batch (previously 776).
+- Detailed per-record manifest: `docs/electrocity-web-fitment/part-62-manifest.json`.
+- Classifications are catalogue-category labels, not independently verified vehicle fitments. Candidate remains **DO NOT IMPORT**. No live Supabase, pricing, stock, main-branch or production changes.
+- The full candidate CSV is maintained locally; this documentation commit does not represent a binary CSV upload.
