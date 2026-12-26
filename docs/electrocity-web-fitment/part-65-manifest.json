@@ -1,0 +1,12 @@
+{
+  "batch": 65,
+  "processed_rows": 100,
+  "source_category_classified": 56,
+  "held_for_source_page_inspection": 44,
+  "remaining_blank_applications": 527,
+  "candidate_rows": 4010,
+  "unique_public_skus": 4010,
+  "candidate_csv_sha256": "ff8c448c20e3b5f0edb775cc57279c15a87dc3485be4005ad41693f70cf7455e",
+  "classification_scope": "Explicit catalogue wording only; generic category classification, not independently verified vehicle fitment.",
+  "safety": "DO NOT IMPORT. No live Supabase, main branch, or production changes."
+}
