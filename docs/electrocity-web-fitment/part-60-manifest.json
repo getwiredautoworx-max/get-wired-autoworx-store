@@ -1,0 +1,14 @@
+{
+  "batch": "60",
+  "date": "2026-12-26",
+  "batch_size": 100,
+  "classified": 76,
+  "held_for_source_verification": 24,
+  "blank_applications_before": 930,
+  "blank_applications_after": 854,
+  "rows": 4010,
+  "unique_public_skus": 4010,
+  "status": "DO NOT IMPORT",
+  "note": "Catalogue-description classifications only; not vehicle-specific fitment claims.",
+  "candidate_csv_sha256": "See local Part60 research JSON."
+}
