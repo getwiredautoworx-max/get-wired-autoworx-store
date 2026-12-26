@@ -4256,3 +4256,13 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Candidate CSV SHA-256: `491011540e1234189c799569c6893abe86ad2334def0eb7f8898ae26843c4e70`.
 - Local package: `Electrocity_Part69_Candidate_Package.zip` (updated CSV + Part 69 research JSON). Binary CSV remains local; this GitHub update contains documentation/manifest only.
 - Safety: DO NOT IMPORT; no live Supabase, main branch, or production changes.
+
+
+## Electrocity catalogue review — Part 70
+
+- Processed the next 100 blank-application rows in the actual candidate CSV: 36 classified from readable product wording; 64 held for original source-page/image inspection.
+- Classification is generic product-family only, not independently verified vehicle fitment.
+- Candidate integrity: 4,010 rows; 4,010 unique public SKUs; 321 blank application fields remain.
+- Candidate CSV SHA-256: `50c2e2ef01aa74b463125d238dbaad83dc12732669b94e0ef9ebf36b37607038`.
+- Full local package: `Electrocity_Part70_Candidate_Package.zip` (updated candidate CSV + Part 70 research JSON). The CSV binary is not uploaded to GitHub by these text-file commits.
+- Safety: DO NOT IMPORT; no live Supabase, main branch, or production changes.
