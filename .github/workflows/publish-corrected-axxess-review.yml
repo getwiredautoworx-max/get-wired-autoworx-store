@@ -21,6 +21,7 @@ jobs:
           artifact-ids: 16970318225
           github-token: ${{ github.token }}
           path: baseline
+          merge-multiple: true
       - name: Reassemble verified image overlay and correct package
         id: build
         shell: bash
