@@ -171,3 +171,13 @@ One exact cross-reference record was enriched: Lucas `KIT 66240007` (`GW-02C7C47
 - Candidate CSV SHA-256: `34accd018449258044b5ed5be6893eb1755aa83211f46f9fbee7241d3072c1d3`.
 - Full local package: `Electrocity_Part68_Candidate_Package.zip` (updated candidate CSV + Part 68 research JSON). CSV binary is not uploaded to GitHub.
 - Safety: DO NOT IMPORT; no live Supabase, main branch, or production changes.
+
+
+## Electrocity catalogue review — Part 69
+
+- Processed the next 100 unresolved rows directly in the candidate CSV: 45 received conservative generic product-family classifications from explicit catalogue paths/readable source wording; 55 were held for original source-page/image inspection.
+- These classifications are not independently verified vehicle fitments. No vehicle model compatibility was inferred.
+- Candidate integrity after Part 69: 4,010 rows; 4,010 unique public SKUs; 357 blank application fields remain.
+- Candidate CSV SHA-256: `491011540e1234189c799569c6893abe86ad2334def0eb7f8898ae26843c4e70`.
+- Local package: `Electrocity_Part69_Candidate_Package.zip` (updated CSV + Part 69 research JSON). Binary CSV remains local; this GitHub update contains documentation/manifest only.
+- Safety: DO NOT IMPORT; no live Supabase, main branch, or production changes.
