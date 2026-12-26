@@ -4166,3 +4166,13 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 - Manifest: `docs/electrocity-web-fitment/part-60-manifest.json`.
 - Classifications are not asserted as vehicle-specific fitments unless supported by exact source evidence. Candidate remains **DO NOT IMPORT**.
 - The candidate CSV and ZIP are local deliverables; these documentation commits do not constitute a binary CSV upload. No live Supabase, pricing, stock, main-branch or production changes.
+
+
+## Batch 61 — 2026-12-26 (100 records)
+
+- Reviewed 100 consecutive unresolved Electrocity candidate rows.
+- 78 received conservative catalogue-category classifications (fuses, lighting, starter/alternator service components, wiring consumables, switches/controls, mounting accessories and workshop tools); these are not claimed as independently verified vehicle fitments.
+- 22 remain held for original catalogue-page/source verification.
+- Candidate integrity: 4,010 rows; 4,010 unique public SKUs; 776 blank application fields after this batch.
+- Manifest: `docs/electrocity-web-fitment/part-61-manifest.json`.
+- Candidate remains **DO NOT IMPORT**. No live database, pricing, stock, main-branch or production changes. The CSV binary is not included in this documentation commit.
