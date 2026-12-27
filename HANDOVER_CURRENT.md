@@ -4088,3 +4088,37 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 3. Owner/automation administrator: re-enable the sole audio editing automation if scheduled audio enrichment is intended; its worker must first correct the Kicker/Planetworld schema mismatch. No duplicate edits by this monitor.
 4. Keep PR #215 draft/review-only, audio branches isolated, catalogue candidates DO NOT IMPORT, supplier products Price On Request (ASC exact wording), and production HOLD.
 - No workflow rerun, PR/branch edit, merge, product enrichment, automation state change, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred.
+
+
+## Coordination and recovery monitor — 27 December 2026, 08:43 SAST
+
+### Authority and live refs
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from main first (blob SHA `7335e2c4ef60a7e4305fb42424b3342500b93700`), then this `HANDOVER_CURRENT.md` from main (pre-update blob SHA `8f206f6084cfaafea63cb625733bda4271c100d5`). Repository remains public; default branch main.
+- Current main SHA at inspection: `3787098934234899b3296f1ce1a69d6655402662`. Latest main commit is an owner upload of `suppliers/Electrocity/Auto Electrical Spares/Electrocity_Images_Part_06.zip`; this adds the sixth image archive part.
+- Current open PR inventory: PR #215 and newly opened PR #216. #215 remains OPEN/DRAFT, head `a05e3106a34ce5684287ffb51dc59f1bc69030c4`, 5 ahead / 20 behind main, mergeable=false; review-only. #216 is OPEN/DRAFT, head `ba36bbc79b601b8c0ca4377033ab3729c3128d8b`, base SHA exactly current main `3787098934234899b3296f1ce1a69d6655402662`, 10 ahead / 0 behind, mergeable=true. It is a clean-base review candidate, not approved for merge. No merge/rebase/PR edits performed.
+- PR #216 adds corrected release-gate response-file handling and transport diagnostics, browser response URL/status capture, a read-only Electrocity package audit, and ASC source-reset readiness notes. PR checks on its merge ref `c80c4cb7e617c2f41684098bfaa5faebc9666c89`: Public SKU Exposure Audit run 51963126540 SUCCESS; Electrocity Source Package Structural Audit run 51963126596 SUCCESS; Owner APK build run 51963126493 SUCCESS. These do not constitute a hosted storefront preview or live-release pass.
+- Exact branch tips: PR #216 `ba36bbc79b601b8c0ca4377033ab3729c3128d8b`; PR #215 `a05e3106a34ce5684287ffb51dc59f1bc69030c4`; OneNav current-main `7427f1bd4d1b2723e6cf5762b5dc01757f9c8052` (24 ahead / 936 behind); OneNav enrichment `8a3a7f7357886c96520a8a4ebd73ff0789849e0b` (22 ahead / 1,148 behind). Audio branches remain unsuitable for wholesale integration.
+
+### Electrocity source-package structural audit — PR #216, review only
+- Source CSV: 4,010 rows / 28 columns; 4,010 unique public SKUs; zero duplicate public SKUs. Workflow run 51963126596, job 160660724113, conclusion SUCCESS; artifact 17917024604 (302,895 bytes; SHA-256 digest `0fd57dae307143a4e6280072a7e153449b33c555ce34b1a79ed5fbd537db47ee`).
+- Catalogue data ZIP plus six image ZIP parts all passed ZIP CRC checks and are below 24,000,000 bytes each. 4,016 image members decoded with zero decode errors; all 4,016 are WEBP/RGB, none have alpha/transparency; 280 are 800x800, 3,736 other dimensions. Zero images meet the required 800x800 transparent-PNG criterion.
+- CSV-to-archive structural matching: 4,010 exact full-path matches, zero basename-only candidates, zero missing, zero ambiguous, zero CSV status conflicts. This is path/decoding validation only, not visual exact-model/product identity acceptance.
+- Product review exceptions: 324 rows lack source SKU; 197 distinct source-SKU values are reused across 466 rows; 59 rows carry duplicate-source-review status; 169 descriptions blank; 1,269 applications not detected; 189 part numbers not detected. All 4,010 remain draft/review status. No product is approved for import.
+- The prose report `reviews/catalogue-upload-readiness-2026-12-26/Electrocity-pre-upload-audit.md` claims 72 images are absent from the archive, but the actual successful structural-audit log reports 4,010/4,010 exact path matches and zero missing. Treat that report count as stale/contradictory; reconcile it before any upload decision. Structural pass does not override image-format/transparent-background, visual matching, source, description or fitment gates.
+- PR #216's ASC readiness note says the current ASC reset requires newly owner-supplied catalogue sources; historical ASC records/images are not to be reused. No ASC processing or import was performed.
+
+### Latest current-main release/browser failures
+- Scheduled Live Release Gates run 52063787421 on main SHA `3787098934234899b3296f1ce1a69d6655402662`, job 160982629344, FAILED. Public route/source gate returned `source_match=false`; browser and checkout steps skipped; payment readiness failed/unconfirmed. The log contains the gate script and failure but not the rendered per-route/hash table, so exact mismatch paths/hash pairs remain unknown.
+- Scheduled Storefront Read-Only Browser Smoke run 51954722767 on the same main SHA, job 160634348052, FAILED: desktop homepage HTTP 404; HTTPS canonical PASS; desktop and iPhone 13 navigation FAIL waiting for Auto Electrical; one console 404; zero JavaScript page errors; zero failed network requests. No QA artifact uploaded. This remains a critical storefront blocker.
+- PR #216's diagnostics are not on main and have not yet been validated against a permitted hosted preview. No workflow was rerun.
+
+### Audio worker coordination
+- Saved automation `Advance Get Wired audio and video catalogue`, ID `6aed6a45c2f881918fa463b65cd2c8c0`, is confirmed disabled/paused, last run `f21a5faa-cf54-832f-89fb-353cafce952f` on 16 December; no subsequent run is recorded. Failure remains `KeyError: getWiredSku` from mixed Kicker/Planetworld record schemas (172 Kicker records missing the field; 521 Planetworld records containing it). Do not activate this separate editor from the monitor or duplicate enrichment.
+- Coordination monitor automation `6aeeb2d32bec81918483ee4d551fde38` is enabled; current scheduled monitor execution was in progress at inspection.
+
+### Next actions and restrictions
+1. Independently review PR #216's workflow fixes and Electrocity audit, correct the contradictory 72-missing-image prose report, and require image conversion/transparent PNG and visual/source validation before any catalogue approval.
+2. Keep PR #216 draft pending review; despite 10 ahead / 0 behind and mergeable=true, do not merge without explicit owner approval.
+3. Obtain the exact route/hash evidence after diagnostics are validated; fix the live homepage/navigation only through an authorised no-credit path and retain exact-SHA desktop/mobile evidence.
+4. Owner/automation administrator action remains necessary to re-enable the designated audio editor; its schema defect must be fixed by that worker before enrichment resumes.
+- No PR/branch edits, merge, product enrichment, automation state changes, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred. Production remains **HOLD**.
