@@ -4122,3 +4122,28 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 3. Obtain the exact route/hash evidence after diagnostics are validated; fix the live homepage/navigation only through an authorised no-credit path and retain exact-SHA desktop/mobile evidence.
 4. Owner/automation administrator action remains necessary to re-enable the designated audio editor; its schema defect must be fixed by that worker before enrichment resumes.
 - No PR/branch edits, merge, product enrichment, automation state changes, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred. Production remains **HOLD**.
+
+
+## Coordination and recovery monitor — 28 December 2026, 08:15 SAST
+
+### Authority and live repository state
+- Read order completed on `main`: `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` first (blob `7335e2c4ef60a7e4305fb42424b3342500b93700`), then `HANDOVER_CURRENT.md` (pre-update blob `17c1b5334399766373f5259918d609dbd83a748c`). Repository remains public; default branch `main`.
+- Exact current main SHA: `fbe443f92277f9ceda39a8b55e6631a4faeb2c52` (commit records the 27 Dec monitor checkpoint). This supersedes the 27 Dec handover's main SHA `3787098934234899b3296f1ce1a69d6655402662`.
+- Live open PR inventory: exactly #215 and #216. PR #215 OPEN/DRAFT, head `a05e3106a34ce5684287ffb51dc59f1bc69030c4`, **5 ahead / 21 behind**, merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`, mergeable=false. PR #216 OPEN/DRAFT, head `ba36bbc79b601b8c0ca4377033ab3729c3128d8b`, **10 ahead / 1 behind**, merge base `3787098934234899b3296f1ce1a69d6655402662`, mergeable=true. Main advanced one commit beyond #216's base; keep both review-only. No merge/rebase/PR changes.
+- Exact audio branch tips rechecked: OneNav current-main `7427f1bd4d1b2723e6cf5762b5dc01757f9c8052`, **24 ahead / 937 behind**; OneNav enrichment `8a3a7f7357886c96520a8a4ebd73ff0789849e0b`, **22 ahead / 1,149 behind**. Both diverged; do not wholesale integrate or duplicate audio edits.
+
+### New current-main workflow evidence
+- Scheduled Live Release Gates run **52179184371** (run 220), on exact main SHA `fbe443f92277f9ceda39a8b55e6631a4faeb2c52`, FAILED; job **161352287393**. Its log confirms the public HTTPS/source gate failed with `source_match=false`; Playwright navigation and safe-checkout were skipped. The step summary route/hash table is not exposed in the downloadable job log, so exact mismatching files and hashes remain unavailable. The workflow's separate payment gate also failed: no PayFast/PayJustNow integration; direct EFT only. [Run 52179184371](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/52179184371).
+- Scheduled Storefront Read-Only Browser Smoke QA run **52117585625** (run 76), same main SHA, FAILED; job **161154707027**. The job failed in the read-only desktop/mobile smoke step; QA evidence upload was skipped. Detailed URL/status output was not retrieved in this check. [Run 52117585625](https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/52117585625).
+- Latest scheduled Live Release Gates run **52237959400** (run 221) was still `in_progress` at 08:15 SAST; do not infer its result. No rerun was triggered.
+- PR #216's three prior checks remain SUCCESS (Public SKU Exposure Audit **51963126540**, Electrocity Source Package Structural Audit **51963126596**, Owner APK build **51963126493**), but these are not storefront release or hosted-preview acceptance checks.
+
+### Audio editor automation status
+- The prior handover records the designated audio editor automation `Advance Get Wired audio and video catalogue` (ID `6aed6a45c2f881918fa463b65cd2c8c0`) as paused/disabled after the 16 Dec `KeyError: getWiredSku` schema failure. A direct automation-state lookup for that ID returned NOT_FOUND in this session; current enabled/paused state therefore cannot be independently verified here. Do not enable it or perform its product edits from this monitor. The coordination monitor's own saved automation lookup also returned NOT_FOUND; no automation state was changed.
+
+### Next actions and controls
+1. Wait for run 52237959400 to complete and inspect its actual result; do not rerun it.
+2. Retrieve the route/hash summary for 52179184371 from a supported step-summary/artifact source; retain exact per-route HTTP and source-hash evidence.
+3. Keep #215/#216 and both OneNav branches isolated; PR #216's base is now one commit behind main and is not an approved integration.
+4. Confirm the designated audio worker's saved automation state through the automation manager; if paused, owner/administrator action is needed to resume it, and the worker must fix its schema error before continuing.
+- No branch/PR edits, merge, product enrichment, automation state change, workflow rerun, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred. Production remains **HOLD**.
