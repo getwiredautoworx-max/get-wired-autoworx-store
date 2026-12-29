@@ -4147,3 +4147,28 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 3. Keep #215/#216 and both OneNav branches isolated; PR #216's base is now one commit behind main and is not an approved integration.
 4. Confirm the designated audio worker's saved automation state through the automation manager; if paused, owner/administrator action is needed to resume it, and the worker must fix its schema error before continuing.
 - No branch/PR edits, merge, product enrichment, automation state change, workflow rerun, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred. Production remains **HOLD**.
+
+
+## Coordination and recovery monitor — 29 December 2026, 08:06 SAST
+
+### Authority and live repository state
+- Read order followed on live `main`: `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` first, then `HANDOVER_CURRENT.md`. The owner-authoritative 5 Nov reset and later 9 Nov all-supplier Price On Request clarification remain controlling; the 5 Nov text's older RRP-supplier rule is superseded by the later owner clarification.
+- Repository remains public; default branch `main`. Exact live main SHA at inspection: `5af881dd9ac7f09b719e01146c2c201205d54c34`, a handover-only commit whose parent is `fbe443f92277f9ceda39a8b55e6631a4faeb2c52`.
+- Live open PR inventory remains exactly #215 and #216. PR #215 is OPEN/DRAFT, head `a05e3106a34ce5684287ffb51dc59f1bc69030c4`, **5 ahead / 22 behind**, mergeable=false. PR #216 is OPEN/DRAFT, head `ba36bbc79b601b8c0ca4377033ab3729c3128d8b`, **10 ahead / 2 behind**, mergeable=false (its base is now two commits behind main). Neither is approved; do not merge/rebase either or create another candidate.
+- Audio branches remain highly divergent: `work/audio-one-nav-current-main-2026-11-11` **24 ahead / 938 behind** (merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`); `work/audio-one-nav-enrichment-2026-11-09` **22 ahead / 1,150 behind** (merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`). No audio product files were edited by this monitor.
+
+### New current-main scheduled failures
+- Latest scheduled Live Release Gates run **52428064474**, exact main SHA `5af881dd9ac7f09b719e01146c2c201205d54c34`, FAILED. Job **162180418248** failed at “Verify live HTTPS, routes and deployed version marker”; Playwright desktop/mobile and safe-checkout steps were skipped. Payment readiness independently failed: checkout source has no PayFast/PayJustNow integration; direct EFT is the only configured method. The downloaded job log does not contain the GitHub step-summary route/hash table or persisted diagnostics artifact, so exact failed routes and SHA-256 pairs remain unverified. Do not infer them.
+- Latest scheduled Storefront Read-Only Browser Smoke QA run **52343026655**, same exact main SHA, FAILED. Job **161890964051**: desktop root HTTP **404**; HTTPS canonical check PASS; desktop and iPhone 13 navigation both timed out waiting for “Auto Electrical”; one console HTTP 404; zero page errors and zero failed requests. QA evidence upload was skipped. The current main workflow did not record response URLs/statuses, so the specific missing resource remains unknown.
+- Earlier scheduled Live Release Gates run **52339615344** also FAILED on this SHA, job **161879279736**, same route/source and payment gates. Scheduled Category Snapshot Refresh **52283506804** succeeded but is not storefront QA/release evidence. No workflows were rerun.
+
+### Audio worker state — confirmed pause, owner/administrator action required
+- Direct automation lookup confirms the sole audio editor, `Advance Get Wired audio and video catalogue`, ID `6aed6a45c2f881918fa463b65cd2c8c0`, is **disabled/paused**. Last run `f21a5faa-cf54-832f-89fb-353cafce952f`, completed 16 Dec 2026 07:47 UTC; no later run is recorded. The recorded worker failure is `KeyError: getWiredSku`: 172 Kicker records omit the field while 521 Planetworld records contain it. This monitor must not enable the worker or perform its product edits. Owner/automation administrator action is required to re-enable it; the worker must repair and test schema normalization before continuing.
+- The coordination monitor automation is enabled. Its 29 Dec run is in progress; its latest completed result is the 28 Dec checkpoint. This entry is based on the current run's independent GitHub and automation lookups.
+
+### Next actions and restrictions
+1. Retrieve the actual step-summary or artifact for run 52428064474 if GitHub exposes it; otherwise adjust the existing diagnostic proposal only after approved review, to persist per-route HTTP status, transport code and hashes. Do not guess mismatches.
+2. Use PR #216's response observer/route diagnostics only after independent review and owner approval; its base is now two commits behind main and mergeability is false. Do not merge or deploy it from this monitor.
+3. Owner/automation administrator: re-enable the designated audio worker if audio editing is intended to resume. The worker owns the schema repair and all audio enrichment; this monitor will not duplicate it.
+4. Keep catalogue candidates DO NOT IMPORT, all supplier customer prices at Price On Request (ASC exact wording), and production HOLD.
+- No branch/PR edit, merge, workflow rerun, automation state change, product enrichment, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred.
