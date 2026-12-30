@@ -4172,3 +4172,31 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 3. Owner/automation administrator: re-enable the designated audio worker if audio editing is intended to resume. The worker owns the schema repair and all audio enrichment; this monitor will not duplicate it.
 4. Keep catalogue candidates DO NOT IMPORT, all supplier customer prices at Price On Request (ASC exact wording), and production HOLD.
 - No branch/PR edit, merge, workflow rerun, automation state change, product enrichment, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred.
+
+## Coordination and recovery monitor — 30 December 2026, 08:22 SAST
+
+### Authority and exact live refs
+- Read AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md first and HANDOVER_CURRENT.md second from live main. Owner reset and later all-supplier Price On Request clarification remain controlling; ASC Buyers Guides remain excluded.
+- Repository remains public; default branch main. Latest commit search identifies exact main SHA c41e3e450b536e1ac99483fed2a752d8044786cd (commit “Record 29 Dec recovery monitor findings”, 2026-12-29 06:07:03 UTC), superseding prior main SHA 5af881dd9ac7f09b719e01146c2c201205d54c34.
+- PR #215 OPEN/DRAFT, head a05e3106a34ce5684287ffb51dc59f1bc69030c4; current main...head compare 5 ahead / 23 behind, merge base 770394a5a67d0e8453e9d9e90b690d5ab738bdf8, mergeable=false.
+- PR #216 OPEN/DRAFT, head ba36bbc79b601b8c0ca4377033ab3729c3128d8b; current main...head compare 10 ahead / 3 behind, merge base 3787098934234899b3296f1ce1a69d6655402662. PR metadata says mergeable=true, but draft and owner approval absent. No merge/rebase or branch changes.
+- Audio branches against current main: work/audio-one-nav-current-main-2026-11-11 24 ahead / 939 behind (merge base daf2d08f46306ee7ac666c61d57bdaff65676f07); work/audio-one-nav-enrichment-2026-11-09 22 ahead / 1,151 behind (merge base e6ddad26488710d3ce54efae50ab3ed9b7f6ab40). No product edits by monitor.
+
+### New current-main scheduled failures
+- Live Release Gates run 52692639922 (run 226) on exact main SHA c41e3e450b536e1ac99483fed2a752d8044786cd completed FAILURE on 30 Dec. Job 163072813077. Log confirms source_match=false and RELEASE_GATE_BLOCKED because live storefront files do not exactly match repository source.
+- Gate checks /, /index.html, /store.html, /category.html, /checkout-v2.html, /terms-and-conditions.html, /returns-refunds.html, /assets/category-tree.json and /VERSION.txt. Exact per-route HTTP and per-file SHA-256 tables are in the GitHub step summary, not downloadable job log. Artifact lookup returned zero artifacts. Exact mismatches therefore remain unknown; do not infer them.
+- Payment gate failed independently: no PayFast/PayJustNow references in checkout source; direct EFT is the only configured method. Payment readiness unconfirmed; no payment changes authorised.
+- Additional scheduled Live Release Gates failures on the same main SHA: run 52637262127, job 162890006267; run 52546556939, job 162577676667.
+- Latest scheduled Storefront Read-Only Browser Smoke QA run 52550368899 on the same SHA completed FAILURE; job 162590813659. Desktop root https://www.getwiredauto.co.za/ returned HTTP 404; HTTPS canonical check PASS; desktop and iPhone 13 navigation timed out waiting for visible “Auto Electrical”; one console HTTP 404, zero page errors and zero failed requests. QA artifact upload skipped. Missing resource is not identified.
+- Category Snapshot Refresh run 52504470091 was CANCELLED and is not storefront acceptance. No workflows rerun.
+
+### Audio worker automation lookup
+- Automations lookup for previously recorded audio worker ID 6aed6a45c2f881918fa463b65cd2c8c0 returned NOT_FOUND. Coordination monitor ID 6aeeb2d32bec81918483ee4d551fde38 also returned NOT_FOUND. Current automation enabled/paused state cannot be independently confirmed through the available connector in this run. Prior handover says the audio worker was disabled after KeyError: getWiredSku on 16 Dec; treat that as last verified state, not a new live confirmation. Do not enable it or duplicate edits.
+
+### Next actions and controls
+1. Obtain the actual GitHub step-summary table for run 52692639922; it is absent from the job log and artifact listing is empty. Identify exact route statuses and source/public hashes; do not guess or deploy.
+2. Diagnose the persistent root HTTP 404 and navigation timeout using exact hosted evidence; no hosted preview is accepted.
+3. Keep #215/#216 draft/review-only; #216 metadata mergeable=true does not override its 10/3 divergence, draft state or missing owner approval. Keep audio branches isolated.
+4. Automation administrator must restore visibility/access to the saved audio worker task and confirm its current state; the worker remains sole owner of schema repair and audio enrichment.
+5. Preserve supplier customer prices as Price On Request (ASC exact wording), catalogue candidates DO NOT IMPORT, and production HOLD.
+- No PR/branch edits, merge, product enrichment, workflow rerun, automation state change, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred.
