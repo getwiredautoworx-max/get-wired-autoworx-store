@@ -4200,3 +4200,30 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 4. Automation administrator must restore visibility/access to the saved audio worker task and confirm its current state; the worker remains sole owner of schema repair and audio enrichment.
 5. Preserve supplier customer prices as Price On Request (ASC exact wording), catalogue candidates DO NOT IMPORT, and production HOLD.
 - No PR/branch edits, merge, product enrichment, workflow rerun, automation state change, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred.
+
+## Coordination and recovery monitor — 31 December 2026, 08:13 SAST
+
+### Authority and live repository state
+- Read the live owner directives first (AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md, blob 7335e2c4ef60a7e4305fb42424b3342500b93700), then this handover from main (pre-update blob ae8212407bd0361cc168becc112939c8257af8fd). The later all-supplier Price On Request clarification remains controlling; ASC Buyers Guides remain excluded.
+- Repository remains public; default branch main. Exact main SHA at start of this check: d94b1e0165e8f6d42188227bbfd5c3a19a98dfa2.
+- Live open PR inventory: exactly #215 and #216. #215 OPEN/DRAFT, head a05e3106a34ce5684287ffb51dc59f1bc69030c4, 5 ahead / 24 behind, merge base 770394a5a67d0e8453e9d9e90b690d5ab738bdf8, mergeable=false. #216 OPEN/DRAFT, head ba36bbc79b601b8c0ca4377033ab3729c3128d8b, 10 ahead / 4 behind, merge base 3787098934234899b3296f1ce1a69d6655402662, mergeable=false. Neither is approved; do not merge, rebase or create another candidate.
+- Audio branches against main: work/audio-one-nav-current-main-2026-11-11 24 ahead / 940 behind, merge base daf2d08f46306ee7ac666c61d57bdaff65676f07; work/audio-one-nav-enrichment-2026-11-09 22 ahead / 1,152 behind, merge base e6ddad26488710d3ce54efae50ab3ed9b7f6ab40. Keep both isolated; no product edits by this monitor.
+
+### New scheduled workflow evidence
+- Latest scheduled Live Release Gates run 52913808043 (run 229), exact main SHA d94b1e0165e8f6d42188227bbfd5c3a19a98dfa2, was IN_PROGRESS at 08:13 SAST; job 163817315405 (Public HTTPS, live navigation and safe checkout) was also in progress. No outcome inferred and no rerun triggered.
+- Previous scheduled Live Release Gates run 52863030113 (run 228), same exact main SHA, completed FAILURE; job 163649106948. Its log confirms the live HTTP/content gate failed and source_match=false, followed by RELEASE_GATE_BLOCKED: live storefront files do not exactly match the repository source. The log contains the workflow script but not the step-summary route/hash table; exact mismatching routes and hashes remain unavailable. Payment gate independently reports no PayFast/PayJustNow integration; direct EFT is the only configured checkout method. https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/52863030113
+- Latest scheduled Storefront Read-Only Browser Smoke QA run 52771369915 (run 79), same exact main SHA, completed FAILURE; job 163336709831. Desktop root https://www.getwiredauto.co.za/ returned HTTP 404; HTTPS canonical check passed; desktop and iPhone 13 navigation timed out waiting for Auto Electrical; one console HTTP 404; zero page errors and zero failed requests. The missing resource URL is not captured in the report. https://github.com/getwiredautoworx-max/get-wired-autoworx-store/actions/runs/52771369915
+- Scheduled Category Snapshot Refresh 52732462268 succeeded but is not storefront or preview acceptance evidence.
+
+### Audio worker automation — confirmed disabled
+- Direct connected automation lookup for Advance Get Wired audio and video catalogue, ID 6aed6a45c2f881918fa463b65cd2c8c0, confirms is_enabled=false, schedule_status=paused. Last run f21a5faa-cf54-832f-89fb-353cafce952f, completed 16 Dec 2026 07:47 UTC; no later execution appears in its returned run history.
+- Its latest saved result records the KeyError: getWiredSku schema failure: 172 Kicker records omit the field while 521 Planetworld records contain it. The separate monitor's saved automation is enabled and its 31 Dec check is in progress.
+- This contradicts the assumption that the sole audio editing worker is currently enabled. Do not enable it from this monitor or duplicate its work. Owner/automation administrator must re-enable the existing worker if work is intended to resume; the worker remains responsible for schema normalization, regression tests and all audio enrichment.
+
+### Next actions and controls
+1. Allow run 52913808043 to finish and inspect its actual result on a later check; do not rerun it.
+2. Obtain the route/status and repository/public SHA-256 summary for run 52863030113 from the GitHub step summary if available; the job log does not expose it. Do not guess the mismatch.
+3. Diagnose the confirmed homepage HTTP 404 and navigation timeout from exact hosted evidence.
+4. Owner/automation administrator: re-enable the existing audio worker if audio catalogue work is to resume. Do not create a replacement automation; its own worker must fix and test the schema mismatch.
+5. Keep PRs #215/#216 and both OneNav branches review-only; keep catalogue candidates DO NOT IMPORT, all supplier products Price On Request (ASC exact wording), and production HOLD.
+- No branch/PR edits, merge, product enrichment, workflow rerun, automation state change, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred.
