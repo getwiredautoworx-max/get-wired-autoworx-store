@@ -4227,3 +4227,28 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 4. Owner/automation administrator: re-enable the existing audio worker if audio catalogue work is to resume. Do not create a replacement automation; its own worker must fix and test the schema mismatch.
 5. Keep PRs #215/#216 and both OneNav branches review-only; keep catalogue candidates DO NOT IMPORT, all supplier products Price On Request (ASC exact wording), and production HOLD.
 - No branch/PR edits, merge, product enrichment, workflow rerun, automation state change, production deployment, Axxess upload, DNS/payment change, live data/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred.
+
+## Coordination and recovery monitor — 1 January 2027, 08:09 SAST
+
+### Authority and live repository state
+- Read AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md first from main (blob 7335e2c4ef60a7e4305fb42424b3342500b93700), then HANDOVER_CURRENT.md (pre-update blob 2c73fa047e9c93bd7b5ac5771a57ae767ff9b66c). Owner rules remain controlling: public repository, all supplier customer-facing prices Price On Request (ASC exact wording), no ASC Buyers Guides, no production release or live writes without approval.
+- Live main SHA at check: 530a02a93be4959f137aaed94e57410e388dd321. Repository is public.
+- Open PRs exactly #215 and #216. #215 OPEN/DRAFT, head a05e3106a34ce5684287ffb51dc59f1bc69030c4; compare main...head 5 ahead / 25 behind; mergeable=false. #216 OPEN/DRAFT, head ba36bbc79b601b8c0ca4377033ab3729c3128d8b; compare main...head 10 ahead / 5 behind; GitHub PR metadata reports mergeable=true. Both remain unapproved; do not merge/rebase. #216's Cloudflare bot comment from 26 Dec reports a preview URL https://590f6a5e.get-wired-autoworx-store.pages.dev for commit ba36bbc, but separate Worker deployment row says Failed / Not deployed; this is not exact-current-main hosted staging acceptance and not owner preview signoff.
+- Audio branches against live main: work/audio-one-nav-current-main-2026-11-11 24 ahead / 941 behind, merge base daf2d08f46306ee7ac666c61d57bdaff65676f07; work/audio-one-nav-enrichment-2026-11-09 22 ahead / 1,153 behind, merge base e6ddad26488710d3ce54efae50ab3ed9b7f6ab40. Keep isolated; no product edits by monitor.
+
+### New scheduled release and browser evidence
+- Latest scheduled Live Release Gates run 53055774125 (run 231), exact main SHA 530a02a93be4959f137aaed94e57410e388dd321, completed FAILURE 31 Dec 2026 23:34 UTC. Job 164288624165. Step "Verify live HTTPS, routes and deployed version marker" failed; Playwright install, desktop/mobile navigation and safe checkout were skipped. Payment readiness separately failed: no PayFast/PayJustNow references; direct EFT only. Log reports source_match=false and RELEASE_GATE_BLOCKED. Exact route/hash table is written to GitHub step summary but is absent from downloaded job log; no hash mismatch is inferred.
+- Latest scheduled Storefront Read-Only Browser Smoke QA run 52984468624 (run 80), same main SHA, completed FAILURE 31 Dec 2026 14:48 UTC. Job 164051400804. Read-only desktop/mobile smoke checks failed; QA evidence upload was skipped. Detailed response report is not included in the job metadata response; do not invent specific URLs/statuses without its artifact/summary.
+- Latest run inventory also includes scheduled Live Release Gates 52981410730 (same SHA, FAILURE) and prior 52913808043 (older SHA d94b1e0165e8f6d42188227bbfd5c3a19a98dfa2, FAILURE). No workflow was rerun.
+
+### Audio worker automation — confirmed paused
+- Connected automation inventory confirms "Advance Get Wired audio and video catalogue", ID 6aed6a45c2f881918fa463b65cd2c8c0, is_enabled=false, schedule_status=paused. Last run f21a5faa-cf54-832f-89fb-353cafce952f, 16 Dec 2026 07:47 UTC. The monitor automation itself is enabled.
+- Last worker failure remains KeyError: getWiredSku (172 Kicker records omit the field; 521 Planetworld records contain it). No later audio run is recorded. Do not enable this worker from the monitor or duplicate enrichment. Owner/automation administrator must re-enable the existing task if work is to resume; the designated worker owns schema normalization and audio editing.
+
+### Next actions and controls
+1. Obtain the step-summary route/status and repository/public SHA-256 table for run 53055774125; it is not present in the downloaded job log. Identify the exact mismatch before any fix.
+2. Retrieve full browser failure evidence for run 52984468624; the job metadata confirms failure but does not expose detailed route response rows.
+3. Keep #215/#216 draft and both audio branches isolated; #216's mergeable=true flag does not satisfy draft/owner-approval or current-main preview gates.
+4. Owner/automation administrator: re-enable the existing audio worker; its own worker must fix and regression-test getWiredSku normalization. Do not create a replacement.
+5. Keep catalogue data review-only/DO NOT IMPORT, supplier prices quote-only, and production HOLD.
+- No PR/branch edits, merge, product enrichment, workflow rerun, automation state change, production deployment, Axxess upload, DNS/payment change, live database/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred.
