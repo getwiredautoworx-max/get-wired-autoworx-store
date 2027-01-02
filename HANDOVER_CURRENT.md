@@ -4252,3 +4252,28 @@ Exactly #184, #155 and #67 remain open after this checkpoint. The original 21-PR
 4. Owner/automation administrator: re-enable the existing audio worker; its own worker must fix and regression-test getWiredSku normalization. Do not create a replacement.
 5. Keep catalogue data review-only/DO NOT IMPORT, supplier prices quote-only, and production HOLD.
 - No PR/branch edits, merge, product enrichment, workflow rerun, automation state change, production deployment, Axxess upload, DNS/payment change, live database/catalogue/price/stock/active-flag write, supplier activation, publication or release-credit expenditure occurred.
+
+
+## Coordination and recovery monitor — 2 January 2027, 08:23 SAST
+
+### Authority and current repository state
+- Read `AI_HANDOVER_OWNER_DIRECTIVES_2026-11-05.md` from live main first (blob `7335e2c4ef60a7e4305fb42424b3342500b93700`), then `HANDOVER_CURRENT.md` from main (pre-update blob `e368637f3ae75035d90f0cbe67bc4f2f6111f7a0`). Owner rules remain controlling: public repository, all supplier products Price On Request (ASC exact wording), no ASC Buyers Guides, and production HOLD.
+- Repository remains public; default branch `main`. Exact current main head: `8cfc219fd7a4dac4fd44b04cd5e11c704ccb5279` (commit message: “Record 1 Jan recovery monitor evidence”). This supersedes the 1 Jan handover SHA `530a02a93be4959f137aaed94e57410e388dd321`.
+- Live open PR inventory remains exactly #215 and #216. #215 OPEN/DRAFT, head `a05e3106a34ce5684287ffb51dc59f1bc69030c4`, current main...head compare 5 ahead / 26 behind, merge base `770394a5a67d0e8453e9d9e90b690d5ab738bdf8`, mergeable=false. #216 OPEN/DRAFT, head `ba36bbc79b601b8c0ca4377033ab3729c3128d8b`, 10 ahead / 6 behind, merge base `3787098934234899b3296f1ce1a69d6655402662`, mergeable=false. Neither is an approved integration; do not merge/rebase or edit either.
+- Existing audio branches remain highly divergent against current main: `work/audio-one-nav-current-main-2026-11-11` 24 ahead / 942 behind, merge base `daf2d08f46306ee7ac666c61d57bdaff65676f07`; `work/audio-one-nav-enrichment-2026-11-09` 22 ahead / 1,154 behind, merge base `e6ddad26488710d3ce54efae50ab3ed9b7f6ab40`. Keep isolated; this monitor made no product edits.
+
+### New scheduled release and browser QA failures
+- Latest scheduled Live Release Gates run `53257297257` (run 234), created 2 Jan 2027 05:59:59 UTC, exact head SHA `8cfc219fd7a4dac4fd44b04cd5e11c704ccb5279`, completed FAILURE. Job `164928047017` failed at “Verify live HTTPS, routes and deployed version marker”; Playwright install, desktop/mobile navigation and safe-checkout steps were skipped. The job log confirms `source_match=false` and `RELEASE_GATE_BLOCKED: live storefront files do not exactly match the repository source`. The log contains the script but not the step-summary route/hash table; exact failing HTTP routes and SHA-256 mismatches remain unavailable. Do not infer which route/file differs.
+- Payment readiness independently failed: checkout source has no PayFast/PayJustNow integration; Direct EFT is the only configured checkout method. Payment readiness remains unconfirmed.
+- Previous scheduled Live Release Gates run `53190136705` on the same SHA also completed FAILURE. Latest scheduled Storefront Read-Only Browser Smoke QA run `53156928280` (run 81), same SHA, completed FAILURE; job `164608532846` failed at “Run read-only desktop and mobile smoke checks”; evidence upload was skipped. Detailed route evidence was not present in the job metadata fetched in this check. No workflow was rerun.
+
+### Sole audio worker — independently confirmed paused
+- Automation lookup confirms `Advance Get Wired audio and video catalogue`, ID `6aed6a45c2f881918fa463b65cd2c8c0`, is `is_enabled=false`, `schedule_status=paused`. Last run `f21a5faa-cf54-832f-89fb-353cafce952f`, completed 16 Dec 2026 07:47 UTC; no later execution appears in the returned 25-run history.
+- Its latest saved result records a schema failure: 172 Kicker records lack `getWiredSku`, while 521 Planetworld records contain it; the final exclusion stage assumes the field exists and fails with `KeyError: getWiredSku`. The designated worker must normalize both schemas and add regression coverage before resuming. This monitor did not enable it or edit audio products.
+
+### Next actions and restrictions
+1. Obtain the GitHub step-summary route/status and local/public SHA-256 table for run `53257297257`; the job log does not expose it. Diagnose exact source mismatch before proposing a fix.
+2. Retrieve detailed browser failure evidence for run `53156928280` if available; no route-level result was returned here.
+3. Owner/automation administrator must re-enable the existing audio worker if audio editing is to resume; the worker itself must repair and test the `getWiredSku` schema mismatch. Do not create a replacement worker or duplicate edits.
+4. Keep PR #215/#216 and both audio branches review-only/isolated; no merge, rebase, push, deployment or credit spend. Keep candidate catalogue data DO NOT IMPORT, all supplier prices quote-only, and production HOLD.
+- No branch/PR edits, merge, product enrichment, workflow rerun, automation state change, production deployment, Axxess upload, DNS/payment change, live database/catalogue/price/stock/active-flag write, supplier activation or publication occurred.
